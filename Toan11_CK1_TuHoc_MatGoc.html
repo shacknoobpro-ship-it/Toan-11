@@ -1,0 +1,2918 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Toán 11 CK1 — Tự Học Từ Mất Gốc</title>
+<style>
+  :root {
+    --bg: #f5f7fc;
+    --card: #ffffff;
+    --card-2: #f0f3fa;
+    --text: #1e293b;
+    --muted: #5b6b84;
+    --border: #dfe6f2;
+    --accent: #4f46e5;
+    --accent-soft: #eef2ff;
+    --accent-dark: #3730a3;
+    --teal: #0d9488;
+    --teal-soft: #e6f7f5;
+    --amber: #d97706;
+    --amber-soft: #fef5e7;
+    --rose: #be123c;
+    --rose-soft: #fff1f2;
+    --green: #059669;
+    --green-soft: #ecfdf5;
+    --shadow: 0 6px 24px rgba(15, 23, 42, 0.06);
+    --radius: 16px;
+    --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  [data-theme="dark"] {
+    --bg: #0f172a;
+    --card: #1e293b;
+    --card-2: #26334a;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --border: #334155;
+    --accent: #818cf8;
+    --accent-soft: rgba(99, 102, 241, 0.16);
+    --accent-dark: #a5b4fc;
+    --teal: #2dd4bf;
+    --teal-soft: rgba(20, 184, 166, 0.15);
+    --amber: #fbbf24;
+    --amber-soft: rgba(245, 158, 11, 0.15);
+    --rose: #fb7185;
+    --rose-soft: rgba(244, 63, 94, 0.14);
+    --green: #34d399;
+    --green-soft: rgba(16, 185, 129, 0.15);
+    --shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+  }
+  /* Inline math typography (100% offline) */
+  .frac {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    vertical-align: middle;
+    margin: 0 2px;
+    font-size: 0.9em;
+    line-height: 1.1;
+  }
+  .frac .num { border-bottom: 1.5px solid currentColor; padding: 0 3px 1px; }
+  .frac .den { padding: 1px 3px 0; }
+  .lim {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    vertical-align: middle;
+    margin-right: 3px;
+    line-height: 1;
+  }
+  .lim-top { font-weight: 700; font-size: 0.95em; }
+  .lim-sub { font-size: 0.65em; color: var(--muted); }
+  code {
+    background: var(--card-2);
+    padding: 2px 6px;
+    border-radius: 6px;
+    font-family: var(--font);
+    font-weight: 600;
+    font-size: 0.95em;
+    color: var(--accent-dark);
+  }
+
+  /* Header */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 2px 12px rgba(15,23,42,0.04);
+  }
+  .header-inner {
+    max-width: 1020px;
+    margin: 0 auto;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 800;
+    font-size: 1.05rem;
+    cursor: pointer;
+  }
+  .brand-badge {
+    width: 34px; height: 34px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--accent), var(--teal));
+    color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .icon-btn {
+    border: 1px solid var(--border);
+    background: var(--card-2);
+    color: var(--text);
+    padding: 6px 10px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: all 0.15s;
+  }
+  .icon-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* Tabs */
+  .nav-tabs {
+    max-width: 1020px;
+    margin: 0 auto;
+    padding: 0 12px;
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    padding: 11px 14px;
+    font-weight: 700;
+    font-size: 0.93rem;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    white-space: nowrap;
+    transition: all 0.15s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .tab-btn.active {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+  .badge-count {
+    background: var(--rose-soft);
+    color: var(--rose);
+    padding: 1px 7px;
+    border-radius: 99px;
+    font-size: 0.78rem;
+    font-weight: 800;
+  }
+
+  /* Layout */
+  main {
+    max-width: 1020px;
+    margin: 0 auto;
+    padding: 20px 16px 64px;
+  }
+  .view { display: none; animation: fadeIn 0.2s ease; }
+  .view.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* Cards & Buttons */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .btn {
+    border: none;
+    border-radius: 12px;
+    padding: 10px 16px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: transform 0.1s, opacity 0.15s, background 0.15s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: inherit;
+  }
+  .btn:active { transform: scale(0.98); }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-primary:hover { opacity: 0.92; }
+  .btn-teal { background: var(--teal); color: #fff; }
+  .btn-soft { background: var(--card-2); color: var(--text); border: 1px solid var(--border); }
+  .btn-soft:hover { border-color: var(--accent); }
+  .btn-amber { background: var(--amber-soft); color: var(--amber); border: 1px solid var(--amber); }
+  .btn-rose { background: var(--rose-soft); color: var(--rose); border: 1px solid var(--rose); }
+  .btn-sm { padding: 7px 12px; font-size: 0.85rem; border-radius: 10px; }
+
+  /* Hero */
+  .hero {
+    background: linear-gradient(135deg, var(--accent-soft), var(--teal-soft));
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 24px;
+    margin-bottom: 20px;
+  }
+  .hero h1 { margin: 0 0 6px; font-size: 1.55rem; line-height: 1.25; }
+  .hero p { margin: 0 0 14px; color: var(--muted); font-size: 0.97rem; }
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .stat-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px 16px;
+  }
+  .stat-val { font-size: 1.5rem; font-weight: 800; line-height: 1.1; }
+  .stat-lbl { color: var(--muted); font-size: 0.84rem; margin-top: 4px; }
+
+  /* Roadmap */
+  .roadmap-list { display: grid; gap: 12px; }
+  .lesson-tile {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 16px 18px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: border-color 0.15s;
+  }
+  .lesson-tile:hover { border-color: var(--accent); }
+  .tile-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .tile-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 30px; height: 30px;
+    border-radius: 9px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-weight: 800;
+    font-size: 0.9rem;
+    margin-right: 8px;
+  }
+  .tile-title { font-weight: 800; font-size: 1.07rem; }
+  .tile-meta { font-size: 0.85rem; color: var(--muted); display: flex; gap: 12px; flex-wrap: wrap; margin-top: 4px; }
+  .status-pill {
+    padding: 4px 10px;
+    border-radius: 99px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .st-new { background: var(--card-2); color: var(--muted); }
+  .st-doing { background: var(--accent-soft); color: var(--accent); }
+  .st-weak { background: var(--amber-soft); color: var(--amber); }
+  .st-done { background: var(--green-soft); color: var(--green); }
+  .why-box {
+    display: none;
+    background: var(--card-2);
+    border-left: 3px solid var(--teal);
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 0.92rem;
+    color: var(--text);
+  }
+  .why-box.open { display: block; }
+  .progress-bar {
+    height: 8px;
+    background: var(--card-2);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--teal));
+    transition: width 0.3s ease;
+  }
+
+  /* Lesson View */
+  .mode-switch {
+    display: inline-flex;
+    background: var(--card-2);
+    padding: 4px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    gap: 2px;
+    margin: 12px 0;
+  }
+  .mode-switch button {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    padding: 6px 12px;
+    border-radius: 9px;
+    font-weight: 700;
+    font-size: 0.86rem;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .mode-switch button.active {
+    background: var(--card);
+    color: var(--accent);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+  }
+  .theory-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  @media (min-width: 760px) {
+    .theory-grid.parallel { grid-template-columns: 1fr 1fr; }
+  }
+  .theory-box {
+    border-radius: 14px;
+    padding: 16px;
+    border: 1px solid var(--border);
+  }
+  .box-eli5 { background: var(--teal-soft); border-color: rgba(13, 148, 136, 0.25); }
+  .box-std { background: var(--accent-soft); border-color: rgba(79, 70, 229, 0.22); }
+  .box-trap { background: var(--amber-soft); border-color: rgba(217, 119, 6, 0.28); margin-top: 14px; }
+  .box-label {
+    font-size: 0.8rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 6px;
+    display: block;
+  }
+  .diagram-svg {
+    width: 100%;
+    max-width: 340px;
+    height: auto;
+    display: block;
+    margin: 12px auto 4px;
+  }
+  .svg-bg { fill: var(--card); stroke: var(--border); stroke-width: 1; }
+  .svg-circle { stroke: var(--text); opacity: 0.8; }
+  .svg-axis { stroke: var(--muted); }
+  .svg-ground { stroke: var(--text); }
+  .svg-lbl-sm { fill: var(--muted); font-size: 10px; font-weight: 600; }
+  .svg-axis-lbl { fill: var(--accent); font-size: 10px; font-weight: 800; }
+  .svg-q { fill: var(--text); font-size: 11px; font-weight: 800; }
+  .svg-q-sub { fill: var(--muted); font-size: 9.5px; font-weight: 600; }
+  .svg-accent-fill { fill: var(--accent); }
+  .svg-accent-stroke { stroke: var(--accent); }
+  .svg-accent-txt { fill: var(--accent); font-size: 10.5px; font-weight: 800; }
+  .svg-teal-fill { fill: var(--teal); }
+  .svg-teal-stroke { stroke: var(--teal); }
+  .svg-teal-txt { fill: var(--teal); font-size: 10.5px; font-weight: 800; }
+  .svg-amber-fill { fill: var(--amber); }
+  .svg-plane-fill { fill: rgba(79,70,229,0.22); stroke: var(--accent); }
+  .svg-bar-1 { fill: var(--card-2); stroke: var(--border); }
+  .svg-bar-2 { fill: var(--teal-soft); stroke: var(--teal); }
+  .svg-bar-3 { fill: var(--accent-soft); stroke: var(--accent); }
+  .svg-lbl-bar { fill: var(--text); font-size: 10.5px; font-weight: 800; }
+
+  .unclear-panel {
+    margin-top: 14px;
+    padding: 14px;
+    background: var(--card-2);
+    border-radius: 12px;
+    border: 1px dashed var(--border);
+  }
+  textarea, input[type="text"] {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.95rem;
+  }
+  textarea:focus, input[type="text"]:focus { outline: none; border-color: var(--accent); }
+
+  /* Question Card */
+  .q-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+    margin-bottom: 18px;
+  }
+  .q-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .q-tag {
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 99px;
+    background: var(--card-2);
+    color: var(--muted);
+  }
+  .q-type { background: var(--accent-soft); color: var(--accent); }
+  .q-prompt { font-size: 1.04rem; font-weight: 700; margin: 6px 0 14px; }
+  .opt-list { display: grid; gap: 8px; }
+  .opt-btn {
+    text-align: left;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 2px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    font-size: 0.96rem;
+    cursor: pointer;
+    font-family: inherit;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    transition: all 0.12s;
+  }
+  .opt-btn:hover:not(:disabled) { border-color: var(--accent); background: var(--accent-soft); }
+  .opt-btn.selected { border-color: var(--accent); background: var(--accent-soft); font-weight: 700; }
+  .opt-btn.correct { border-color: var(--green); background: var(--green-soft); }
+  .opt-btn.wrong { border-color: var(--rose); background: var(--rose-soft); }
+  .opt-letter {
+    min-width: 26px; height: 26px;
+    border-radius: 7px;
+    background: var(--card-2);
+    display: inline-flex;
+    align-items: center; justify-content: center;
+    font-weight: 800; font-size: 0.85rem;
+    flex-shrink: 0;
+  }
+
+  /* Confidence Check */
+  .conf-wrap {
+    margin-top: 14px;
+    padding: 12px;
+    background: var(--card-2);
+    border-radius: 12px;
+  }
+  .conf-title { font-size: 0.86rem; font-weight: 700; color: var(--muted); margin-bottom: 8px; }
+  .conf-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+  .conf-btn {
+    flex: 1;
+    min-width: 110px;
+    padding: 9px 10px;
+    border-radius: 10px;
+    border: 2px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .conf-btn:hover { border-color: var(--accent); }
+  .conf-btn.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+
+  /* Hints & Feedback */
+  .hint-area { margin-top: 12px; display: flex; flex-direction: column; gap: 8px; }
+  .hint-box {
+    background: var(--amber-soft);
+    border-left: 3px solid var(--amber);
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 0.92rem;
+  }
+  .feedback {
+    margin-top: 14px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    font-size: 0.94rem;
+  }
+  .fb-good { background: var(--green-soft); border: 1px solid rgba(5,150,105,0.3); }
+  .fb-warn { background: var(--amber-soft); border: 1px solid rgba(217,119,6,0.35); }
+  .fb-miss { background: var(--rose-soft); border: 1px solid rgba(190,18,60,0.28); }
+  .wrong-why {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--border);
+    font-size: 0.89rem;
+  }
+
+  /* Weakness Notebook */
+  .prompt-box {
+    background: var(--card-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.86rem;
+    white-space: pre-wrap;
+    max-height: 280px;
+    overflow-y: auto;
+    width: 100%;
+    color: var(--text);
+  }
+  .streak-dots { display: inline-flex; gap: 4px; vertical-align: middle; margin-left: 6px; }
+  .s-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--border); display: inline-block; }
+  .s-dot.on { background: var(--green); }
+  .weak-item {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    background: var(--card);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+  }
+  th, td {
+    text-align: left;
+    padding: 10px 8px;
+    border-bottom: 1px solid var(--border);
+  }
+  th { color: var(--muted); font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.03em; }
+
+  /* Flashcard */
+  .fc-scene { perspective: 1000px; max-width: 560px; margin: 16px auto; }
+  .fc-card {
+    position: relative;
+    width: 100%;
+    min-height: 250px;
+    transition: transform 0.45s;
+    transform-style: preserve-3d;
+    cursor: pointer;
+  }
+  .fc-card.flipped { transform: rotateY(180deg); }
+  .fc-face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    background: var(--card);
+    border: 2px solid var(--border);
+    border-radius: 20px;
+    padding: 26px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    overflow-y: auto;
+  }
+  .fc-back {
+    transform: rotateY(180deg);
+    background: linear-gradient(135deg, var(--teal-soft), var(--accent-soft));
+    border-color: var(--teal);
+  }
+
+  /* Toast & Modal */
+  .toast {
+    position: fixed;
+    bottom: 22px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: #1e293b;
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 99px;
+    font-weight: 700;
+    font-size: 0.92rem;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.25s;
+    z-index: 100;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.28);
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  .modal-backdrop {
+    position: fixed; inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    display: none; align-items: center; justify-content: center;
+    z-index: 80; padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 22px;
+    max-width: 440px;
+    width: 100%;
+    box-shadow: var(--shadow);
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand" onclick="switchTab('roadmap')">
+      <div class="brand-badge">∑</div>
+      <div>
+        <div>Toán 11 CK1 · Mất Gốc</div>
+        <div style="font-size:0.74rem; font-weight:600; color:var(--muted);">4 Đề ôn tập THPT Lương Văn Tri</div>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="icon-btn" onclick="exportProgress()" title="Tải file JSON lưu tiến độ">⬇️ Xuất JSON</button>
+      <button class="icon-btn" onclick="document.getElementById('importFile').click()" title="Nạp lại tiến độ từ file JSON">⬆️ Nhập JSON</button>
+      <input type="file" id="importFile" accept=".json" style="display:none" onchange="importProgress(event)" />
+      <button class="icon-btn" id="themeBtn" onclick="toggleTheme()">🌙 Tối</button>
+    </div>
+  </div>
+  <nav class="nav-tabs">
+    <button class="tab-btn active" data-tab="roadmap" onclick="switchTab('roadmap')">🗺️ Lộ trình</button>
+    <button class="tab-btn" data-tab="study" onclick="switchTab('study')">📖 Học bài</button>
+    <button class="tab-btn" data-tab="weak" onclick="switchTab('weak')">📒 Điểm yếu <span class="badge-count" id="weakBadge">0</span></button>
+    <button class="tab-btn" data-tab="flash" onclick="switchTab('flash')">🃏 Flashcard</button>
+    <button class="tab-btn" data-tab="quick" onclick="switchTab('quick')" id="quickTabBtn" style="display:none">⚡ Ôn nhanh 5 câu</button>
+  </nav>
+</header>
+
+<main>
+  <!-- 1. ROADMAP VIEW -->
+  <section id="view-roadmap" class="view active">
+    <div class="hero">
+      <h1>Học Toán 11 cuối kì I từ con số 0 🚀</h1>
+      <p>Không nhồi công thức khô khan! Toàn bộ kiến thức của cả 4 đề (Đề 1 → Đề 4, THPT Lương Văn Tri · Lạng Sơn) đã được băm thành <b>9 chặng siêu ngắn</b> dễ hiểu như kể chuyện — kèm bẫy thi thật và bộ bắt lỗi "hiểu ảo".</p>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button class="btn btn-primary" onclick="startQuick5()">⚡ Ôn nhanh 5 câu hay sai nhất</button>
+        <button class="btn btn-teal" onclick="openFirstUnfinished()">▶️ Học tiếp chặng tiếp theo</button>
+        <button class="btn btn-soft" onclick="switchTab('weak')">📋 Tạo Prompt vá lỗ hổng</button>
+      </div>
+    </div>
+
+    <div class="stats-grid" id="homeStats"></div>
+
+    <div class="card" style="padding:14px 18px; margin-bottom:16px;">
+      <div style="display:flex; justify-content:space-between; font-size:0.88rem; font-weight:700; margin-bottom:6px;">
+        <span>Tiến độ vững chắc toàn bộ 4 đề</span>
+        <span id="overallPct">0%</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="overallFill" style="width:0%"></div></div>
+      <div style="font-size:0.82rem; color:var(--muted); margin-top:6px;">
+        💡 Quy tắc chống "học ảo": Chỉ câu làm <b>ĐÚNG</b> với tâm thế <b>💪 Chắc chắn</b> mới được tính là vững. Một điểm yếu chỉ được gạch tên khi bạn làm đúng <b>2 lần liên tiếp</b> và đều chắc chắn!
+      </div>
+    </div>
+
+    <h2 style="font-size:1.18rem; margin:16px 4px 12px;">Lộ trình 9 chặng tuần tự</h2>
+    <div class="roadmap-list" id="roadmapList"></div>
+
+    <div style="text-align:center; margin-top:24px;">
+      <button class="btn btn-soft btn-sm" onclick="openResetModal()">🗑️ Xóa toàn bộ tiến độ học lại từ đầu</button>
+    </div>
+  </section>
+
+  <!-- 2. STUDY VIEW -->
+  <section id="view-study" class="view">
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:12px;">
+      <button class="btn btn-soft btn-sm" onclick="switchTab('roadmap')">← Về lộ trình</button>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn btn-soft btn-sm" id="prevLessonBtn" onclick="navigateLesson(-1)">← Chặng trước</button>
+        <button class="btn btn-primary btn-sm" id="nextLessonBtn" onclick="navigateLesson(1)">Chặng sau →</button>
+      </div>
+    </div>
+    <div id="lessonContainer"></div>
+  </section>
+
+  <!-- 3. WEAKNESS NOTEBOOK VIEW -->
+  <section id="view-weak" class="view">
+    <div class="card">
+      <h2 style="margin:0 0 6px;">📒 Sổ tay Điểm yếu & Bắt bệnh "Hiểu ảo"</h2>
+      <p style="margin:0; color:var(--muted); font-size:0.93rem;">
+        Hệ thống tự gom mọi câu bạn làm <b>chưa trúng</b>, các câu làm trúng nhưng <b>Đoán mò / Hơi lờ mờ</b>, và những đoạn lý thuyết bạn bấm <b>❓ Chỗ này em vẫn chưa hiểu</b>.
+      </p>
+      <div class="stats-grid" id="weakSummaryStats" style="margin-top:14px; margin-bottom:0;"></div>
+    </div>
+
+    <!-- PROMPT GENERATOR -->
+    <div class="card">
+      <h3 style="margin:0 0 6px;">🛠️ Tạo Prompt Vá Lỗ Hổng (copy gửi AI)</h3>
+      <p style="margin:0 0 12px; color:var(--muted); font-size:0.9rem;">
+        Chọn 1 trong 3 chế độ bên dưới → bấm <b>Copy Prompt</b> → dán sang ChatGPT / Gemini / Claude để vá đúng điểm yếu của bạn!
+      </p>
+      <div class="mode-switch" style="flex-wrap:wrap;">
+        <button class="active" data-pmode="1" onclick="setPromptMode(1)">1️⃣ Giảng lại từ số 0</button>
+        <button data-pmode="2" onclick="setPromptMode(2)">2️⃣ Tạo file HTML ôn tập mới</button>
+        <button data-pmode="3" onclick="setPromptMode(3)">3️⃣ Đóng vai Gia sư hỏi ngược</button>
+      </div>
+      <textarea id="promptOutput" class="prompt-box" rows="10" readonly></textarea>
+      <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-top:10px;">
+        <button class="btn btn-primary" onclick="copyWeakPrompt()">📋 Copy Prompt</button>
+        <button class="btn btn-soft btn-sm" onclick="selectManualPrompt()">🔍 Chọn toàn bộ chữ (copy tay)</button>
+        <span id="copyStatus" style="font-size:0.88rem; color:var(--green); font-weight:700;"></span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin:0 0 10px;">📊 Thống kê theo từng chặng (xếp chặng yếu nhất lên đầu)</h3>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Chặng</th>
+              <th>Tỷ lệ đúng thực</th>
+              <th>Sai</th>
+              <th>Hiểu ảo</th>
+              <th>Ghi chú kẹt</th>
+              <th>Hành động</th>
+            </tr>
+          </thead>
+          <tbody id="weakLessonTable"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin:0 0 10px;">🎯 Câu hỏi đang nằm trong danh sách Điểm yếu</h3>
+      <p style="margin:0 0 10px; font-size:0.86rem; color:var(--muted);">Gạch tên khỏi sổ khi đạt đủ 2 chấm xanh (<b>2 lần ĐÚNG liên tiếp</b> với độ tự tin 💪 Chắc chắn).</p>
+      <div id="weakQuestionsList"></div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin:0 0 10px;">❓ Đoạn lý thuyết bạn đã đánh dấu "Chưa hiểu"</h3>
+      <div id="weakNotesList"></div>
+    </div>
+  </section>
+
+  <!-- 4. FLASHCARD VIEW -->
+  <section id="view-flash" class="view">
+    <div class="card" style="text-align:center;">
+      <h2 style="margin:0 0 6px;">🃏 Kho Flashcard Ôn Nhanh (2 phút)</h2>
+      <p style="margin:0 0 12px; color:var(--muted); font-size:0.92rem;">Bấm vào thẻ để lật xem giải thích kiểu mất gốc!</p>
+      <div class="mode-switch">
+        <button class="active" id="fcScopeWeak" onclick="setFlashScope('weak')">Chỉ điểm yếu</button>
+        <button id="fcScopeAll" onclick="setFlashScope('all')">Tất cả 9 chặng</button>
+      </div>
+      <div id="fcMeta" style="font-size:0.86rem; color:var(--muted); font-weight:700;"></div>
+      <div id="fcArea"></div>
+    </div>
+  </section>
+
+  <!-- 5. QUICK 5 VIEW -->
+  <section id="view-quick" class="view">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+      <div>
+        <h2 style="margin:0;">⚡ Ôn nhanh 5 câu hay sai nhất</h2>
+        <div style="font-size:0.88rem; color:var(--muted);" id="quickSubtitle">Ưu tiên bốc câu bạn đang yếu nhất — chưa có lỗi thì bốc 5 câu trọng tâm nhất!</div>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button class="btn btn-teal btn-sm" onclick="startQuick5()">🔄 Đổi 5 câu khác</button>
+        <button class="btn btn-soft btn-sm" onclick="switchTab('roadmap')">← Về lộ trình</button>
+      </div>
+    </div>
+    <div id="quickContainer"></div>
+  </section>
+</main>
+
+<div class="toast" id="toast">Đã lưu!</div>
+
+<div class="modal-backdrop" id="resetModal">
+  <div class="modal">
+    <h3 style="margin:0 0 8px;">Bắt đầu lại từ đầu?</h3>
+    <p style="margin:0 0 16px; color:var(--muted); font-size:0.94rem;">Toàn bộ lịch sử làm bài, Sổ tay điểm yếu và ghi chú sẽ được xóa sạch. Bạn nên bấm <b>Xuất JSON</b> trước nếu muốn giữ bản sao lưu.</p>
+    <div style="display:flex; gap:10px; justify-content:flex-end;">
+      <button class="btn btn-soft" onclick="closeResetModal()">Hủy</button>
+      <button class="btn btn-rose" onclick="confirmReset()">Xóa & học lại</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// =====================================================================
+// DỮ LIỆU ĐẦU VÀO (CHỈNH SỬA DỄ DÀNG TẠI ĐÂY)
+// =====================================================================
+const APP_DATA = {
+  "meta": {
+    "title": "Toán 11 CK1 — Tự Học Từ Mất Gốc",
+    "subtitle": "Tổng hợp trọn vẹn 4 Đề ôn tập THPT Lương Văn Tri (Lạng Sơn · 2026–2027)",
+    "sourceFile": "Tong_hop_De_on_tap_CK1_Toan_11_De_1_den_4 (1).pdf",
+    "version": "1.0"
+  },
+  "lessons": [
+    {
+      "id": "L1",
+      "order": 1,
+      "title": "Lượng giác mất gốc: Đọc dấu trên 4 góc phần tư",
+      "duration": "3 phút",
+      "goal": "Nhìn bất kỳ khoảng góc nào (như π/2 < x < π hay -π/2 < x < 0) biết ngay sin, cos, tan, cot âm hay dương mà không cần học thuộc bảng.",
+      "whyPrev": "Đây là 'bảng chữ cái' của phần Lượng giác. Không đọc đúng dấu trên vòng tròn thì làm phương trình hay vòng quay Mặt Trời rất dễ sai dấu.",
+      "examRef": "Đề 1–4 · Phần I · Câu 4",
+      "eli5": "Hãy tưởng tượng một chiếc đồng hồ đặt tâm ở giữa thành phố: <strong>trục nằm ngang là COS</strong> (phía phải là Dương, trái là Âm), <strong>trục thẳng đứng là SIN</strong> (phía trên là Dương, dưới là Âm). Góc 0 ở hướng 3 giờ, đi ngược kim đồng hồ là đi tới π/2 (12 giờ), π (9 giờ), 3π/2 (6 giờ). Còn nếu đề ghi góc âm -π/2 thì cứ đi xuôi kim đồng hồ xuống 6 giờ!",
+      "svg": "<svg viewBox=\"0 0 280 220\" class=\"diagram-svg\" aria-label=\"Vòng tròn lượng giác 4 góc phần tư\">\n  <rect x=\"0\" y=\"0\" width=\"280\" height=\"220\" rx=\"14\" class=\"svg-bg\"/>\n  <circle cx=\"140\" cy=\"110\" r=\"72\" class=\"svg-circle\" fill=\"none\" stroke-width=\"2.5\"/>\n  <line x1=\"42\" y1=\"110\" x2=\"238\" y2=\"110\" class=\"svg-axis\" stroke-width=\"2\"/>\n  <line x1=\"140\" y1=\"22\" x2=\"140\" y2=\"198\" class=\"svg-axis\" stroke-width=\"2\"/>\n  <text x=\"220\" y=\"103\" class=\"svg-lbl-sm\">0 / 2π</text>\n  <text x=\"146\" y=\"32\" class=\"svg-lbl-sm\">π/2 (90°)</text>\n  <text x=\"38\" y=\"103\" class=\"svg-lbl-sm\">π (180°)</text>\n  <text x=\"146\" y=\"200\" class=\"svg-lbl-sm\">3π/2 (hoặc -π/2)</text>\n  <text x=\"218\" y=\"128\" class=\"svg-axis-lbl\">cos (+)</text>\n  <text x=\"108\" y=\"18\" class=\"svg-axis-lbl\">sin (+)</text>\n  <!-- Quadrant badges -->\n  <text x=\"163\" y=\"76\" class=\"svg-q\">I: NHẤT</text>\n  <text x=\"160\" y=\"92\" class=\"svg-q-sub\">Tất cả (+)</text>\n  <text x=\"77\" y=\"76\" class=\"svg-q\">II: NHÌ</text>\n  <text x=\"80\" y=\"92\" class=\"svg-q-sub\">sin (+)</text>\n  <text x=\"77\" y=\"142\" class=\"svg-q\">III: TAM</text>\n  <text x=\"80\" y=\"158\" class=\"svg-q-sub\">tan (+)</text>\n  <text x=\"163\" y=\"142\" class=\"svg-q\">IV: TỨ</text>\n  <text x=\"163\" y=\"158\" class=\"svg-q-sub\">cos (+)</text>\n  <text x=\"195\" y=\"108\" font-size=\"10\" class=\"svg-q-sub\">→</text>\n</svg>",
+      "standard": "<strong>Quy tắc 4 góc phần tư:</strong><br>• Góc I (0 &lt; x &lt; <span class=\"frac\"><span class=\"num\">π</span><span class=\"den\">2</span></span>): sin, cos, tan, cot đều &gt; 0.<br>• Góc II (<span class=\"frac\"><span class=\"num\">π</span><span class=\"den\">2</span></span> &lt; x &lt; π): chỉ <b>sin x &gt; 0</b> (còn lại &lt; 0).<br>• Góc III (π &lt; x &lt; <span class=\"frac\"><span class=\"num\">3π</span><span class=\"den\">2</span></span>): chỉ <b>tan x &gt; 0, cot x &gt; 0</b> (vì âm ÷ âm = dương).<br>• Góc IV (<span class=\"frac\"><span class=\"num\">3π</span><span class=\"den\">2</span></span> &lt; x &lt; 2π hoặc -<span class=\"frac\"><span class=\"num\">π</span><span class=\"den\">2</span></span> &lt; x &lt; 0): chỉ <b>cos x &gt; 0</b>.<br><em>Câu thần chú:</em> <strong>“Nhất cả — Nhì sin — Tam tan — Tứ cos”</strong>.",
+      "trap": "Rất nhiều bạn nhìn thấy số âm <code>-π/2 &lt; x &lt; 0</code> là hoảng rồi đoán bừa sin hay cos âm. Nhớ nhé: đi lùi từ 3 giờ xuống 6 giờ là nằm ở <strong>góc phần tư IV</strong> — nơi trục ngang cos đang ở bên phải (dương), trục đứng sin đang ở dưới (âm)!",
+      "questions": [
+        {
+          "id": "q1_1",
+          "type": "mcq",
+          "source": "Đề 1 · P.I Câu 4",
+          "prompt": "Cho góc lượng giác x thỏa mãn <span class=\"frac\"><span class=\"num\">π</span><span class=\"den\">2</span></span> &lt; x &lt; π. Khẳng định nào sau đây ĐÚNG?",
+          "options": [
+            "sin x > 0",
+            "cos x > 0",
+            "tan x > 0",
+            "cot x > 0"
+          ],
+          "answer": 0,
+          "hints": [
+            "Ẩn dụ đồng hồ: π/2 là hướng 12 giờ, π là hướng 9 giờ. Điểm giữa 12h và 9h nằm bên TRÁI và ở PHÍA TRÊN.",
+            "Trục đứng (sin) ở phía trên thì dấu gì? Thần chú: Nhất cả, Nhì sin, Tam tan, Tứ cos."
+          ],
+          "explain": "Khoảng từ π/2 đến π là góc phần tư thứ II (trên-trái). Ở đây chiều cao (sin) dương, còn sang trái (cos) âm.",
+          "explainWrong": {
+            "1": "cos nằm trên trục ngang; góc II nằm bên trái tâm nên cos x < 0.",
+            "2": "tan = sin/cos = (+)/(−) = âm, nên tan x < 0.",
+            "3": "cot = cos/sin = (−)/(+) = âm, nên cot x < 0."
+          }
+        },
+        {
+          "id": "q1_2",
+          "type": "mcq",
+          "source": "Đề 2 · P.I Câu 4",
+          "prompt": "Cho góc lượng giác x thỏa mãn π &lt; x &lt; <span class=\"frac\"><span class=\"num\">3π</span><span class=\"den\">2</span></span>. Khẳng định nào ĐÚNG?",
+          "options": [
+            "sin x > 0",
+            "cos x > 0",
+            "tan x < 0",
+            "tan x > 0"
+          ],
+          "answer": 3,
+          "hints": [
+            "π là hướng 9 giờ, 3π/2 là hướng 6 giờ. Điểm đang nằm góc DƯỚI-TRÁI (cả ngang và dọc đều âm).",
+            "tan = sin ÷ cos. Một số âm chia một số âm thì ra dấu gì?"
+          ],
+          "explain": "Góc phần tư thứ III có cả sin x < 0 lẫn cos x < 0. Vì tan x = sin x / cos x nên âm chia âm ra DƯƠNG (tan x > 0)!",
+          "explainWrong": {
+            "0": "Góc III nằm phía dưới trục ngang nên sin x < 0.",
+            "1": "Góc III nằm bên trái trục đứng nên cos x < 0.",
+            "2": "Bẫy! Nhiều bạn thấy cả sin và cos âm nên tưởng tan âm, nhưng (−)/(−) = (+)!"
+          }
+        },
+        {
+          "id": "q1_3",
+          "type": "mcq",
+          "source": "Đề 3 & 4 · P.I Câu 4",
+          "prompt": "Hai đề ghi khác nhau: <span class=\"frac\"><span class=\"num\">3π</span><span class=\"den\">2</span></span> &lt; x &lt; 2π (Đề 3) và -<span class=\"frac\"><span class=\"num\">π</span><span class=\"den\">2</span></span> &lt; x &lt; 0 (Đề 4). Trên vòng tròn, hai khoảng này cho kết quả giống nhau là gì?",
+          "options": [
+            "sin x > 0",
+            "tan x > 0",
+            "cos x > 0",
+            "cot x > 0"
+          ],
+          "answer": 2,
+          "hints": [
+            "Thử đứng ở hướng 3 giờ (góc 0). Đi ngược gần 1 vòng tới giữa 6h–3h hay đi lùi 1/4 vòng từ 3h xuống 6h đều đáp xuống đâu?",
+            "Cả hai đều là góc phần tư IV (dưới-phải): chỉ có trục ngang (cos) là dương!"
+          ],
+          "explain": "3π/2 đến 2π và −π/2 đến 0 thực chất là CÙNG MỘT MIẾNG BÁNH (góc phần tư thứ IV). Ở góc IV, điểm nằm bên phải nên cos x > 0.",
+          "explainWrong": {
+            "0": "Điểm đang ở dưới mặt ngang nên sin x < 0.",
+            "1": "tan = sin/cos = (−)/(+) nên tan x < 0.",
+            "3": "cot = cos/sin = (+)/(−) nên cot x < 0."
+          }
+        },
+        {
+          "id": "q1_4",
+          "type": "tf",
+          "source": "Câu AI tạo để hiểu sâu",
+          "prompt": "Phát biểu ĐÚNG hay SAI: “Nếu góc x nằm trong góc phần tư III thì sin x &lt; 0 và cos x &lt; 0, do đó tan x chắc chắn cũng phải &lt; 0.”",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "answer": 1,
+          "hints": [
+            "Nghĩ tới ví dụ đời thường: (−4) chia (−2) bằng +2 hay −2?",
+            "Hãy nhớ định nghĩa tan x = sin x / cos x."
+          ],
+          "explain": "SAI! Đây là phản trực giác cực phổ biến. Vì hai số âm chia cho nhau sẽ triệt tiêu dấu trừ thành số dương: tan x = (−)/(−) > 0.",
+          "explainWrong": {
+            "0": "Chưa trúng lắm! Cả sin và cos cùng âm nhưng phép CHIA hai số âm luôn cho ra số dương."
+          }
+        },
+        {
+          "id": "q1_5",
+          "type": "scenario",
+          "source": "Tình huống thực tế",
+          "prompt": "Một con bọ đứng trên vành đồng hồ ở vị trí 12 giờ (π/2). Nó bò ngược chiều kim đồng hồ thêm 100° nữa thì dừng lại. Lúc dừng, dấu của (sin, cos) tại vị trí đó là gì?",
+          "options": [
+            "sin (+), cos (+)",
+            "sin (+), cos (−)",
+            "sin (−), cos (−)",
+            "sin (−), cos (+)"
+          ],
+          "answer": 2,
+          "hints": [
+            "12 giờ là 90°. Bò ngược kim đồng hồ thêm 100° là tới góc 90° + 100° = 190°.",
+            "Mốc 9 giờ là 180°, vậy 190° đã qua mốc 9 giờ một chút — rơi vào góc phần tư thứ mấy?"
+          ],
+          "explain": "90° + 100° = 190°, nằm ngay dưới hướng 9 giờ (góc phần tư III). Vừa ở bên trái (cos âm), vừa ở phía dưới (sin âm)!",
+          "explainWrong": {
+            "0": "Góc I chỉ từ 0° đến 90° thôi, đây đã tới 190° rồi.",
+            "1": "Góc II kết thúc ở 180°. Con bọ đi tới 190° nên đã lọt xuống nửa dưới.",
+            "3": "Góc IV phải từ 270° đến 360°."
+          }
+        }
+      ]
+    },
+    {
+      "id": "L2",
+      "order": 2,
+      "title": "Công thức cộng & nhân đôi (Nhớ bằng thơ, khỏi học vẹt)",
+      "duration": "3 phút",
+      "goal": "Nhận diện đúng ngay 4 công thức vàng: sin(a+b), cos(a+b), sin 2a, cos 2a mà không bao giờ bị đảo dấu hoặc nhầm sin/cos.",
+      "whyPrev": "Trong đề thi cuối kì luôn có 1 câu nhận biết công thức lượng giác ở Câu 1. Dễ lấy điểm 0,25 nhưng cũng cực dễ mất oan vì nhầm dấu cộng/trừ!",
+      "examRef": "Đề 1–4 · Phần I · Câu 1",
+      "eli5": "Nhớ 2 tính cách cực vui của <strong>Sin</strong> và <strong>Cos</strong>:<br>• <strong>Sin thì dễ tính, thích trộn lẫn</strong>: đứng xen kẽ <code>sin·cos</code> rồi <code>cos·sin</code>, và giữ NGUYÊN dấu cộng/trừ ở giữa.<br>• <strong>Cos thì khó tính, thích ở riêng và đổi phe</strong>: gom <code>cos·cos</code> đi cùng nhau, <code>sin·sin</code> đi cùng nhau, và DẤU (+) đổi thành (−), dấu (−) đổi thành (+)!<br>Còn <strong>công thức nhân đôi (2a)</strong> chẳng qua là cho b = a rồi cộng lại thôi!",
+      "svg": "",
+      "standard": "<strong>4 công thức cốt lõi trong Đề 1–4:</strong><br>• <code>sin(a + b) = sin a cos b + cos a sin b</code><br>• <code>cos(a + b) = cos a cos b − sin a sin b</code><br>• <code>sin 2a = 2 sin a cos a</code><br>• <code>cos 2a = cos²a − sin²a = 2cos²a − 1 = 1 − 2sin²a</code><br><br><em>⚠️ Lưu ý soi đề:</em> Ở <strong>Đề 3 Phần I Câu 1</strong>, cả phương án <b>C</b> (<code>1 − 2sin²a</code>) và <b>D</b> (<code>2cos²a − 1</code>) đều là công thức ĐÚNG của <code>cos 2a</code>! (Lỗi gõ trùng đáp án của đề ôn gốc — nhớ cả 2 đều đúng nhé!)",
+      "trap": "Bẫy kinh điển nhất là quên số <strong>2</strong> trong <code>sin 2a = 2 sin a cos a</code>, hoặc quên đổi dấu khi gặp <code>cos(a + b)</code> (cứ thấy dấu + lại tưởng ở giữa cũng +).",
+      "questions": [
+        {
+          "id": "q2_1",
+          "type": "mcq",
+          "source": "Đề 1 · P.I Câu 1",
+          "prompt": "Mệnh đề nào sau đây ĐÚNG?",
+          "options": [
+            "sin 2a = sin a cos a",
+            "sin 2a = 2 sin a cos a",
+            "sin 2a = cos²a − sin²a",
+            "sin 2a = 2 sin a + 2 cos a"
+          ],
+          "answer": 1,
+          "hints": [
+            "Thử thay a = b vào công thức sin(a + b) = sin a cos b + cos a sin b xem được mấy cục giống nhau?",
+            "sin a cos a + cos a sin a là hai lần của sin a cos a."
+          ],
+          "explain": "Vì sin(a + a) = sin a cos a + cos a sin a = 2 sin a cos a. Có thể thử số a = 30°: sin 60° = √3/2 ≈ 0,866 và 2·sin30°·cos30° = 2·(1/2)·(√3/2) = √3/2 (khớp!).",
+          "explainWrong": {
+            "0": "Thiếu số 2 ở đằng trước rồi! Nếu a = 45° thì sin 90° = 1 nhưng sin45°cos45° chỉ bằng 0,5.",
+            "2": "Đây là công thức của cos 2a, KHÔNG phải sin 2a!",
+            "3": "Không bao giờ được tách dấu nhân 2a thành dấu cộng sin + cos kiểu này!"
+          }
+        },
+        {
+          "id": "q2_2",
+          "type": "mcq",
+          "source": "Đề 2 · P.I Câu 1",
+          "prompt": "Mệnh đề nào sau đây ĐÚNG về sin(a + b)?",
+          "options": [
+            "sin(a+b) = sin a cos b − cos a sin b",
+            "sin(a+b) = cos a cos b − sin a sin b",
+            "sin(a+b) = sin a cos b + cos a sin b",
+            "sin(a+b) = sin a sin b + cos a cos b"
+          ],
+          "answer": 2,
+          "hints": [
+            "Nhớ tính cách của SIN: thích trộn lẫn (sin cos) và giữ nguyên dấu.",
+            "Đề hỏi dấu CỘNG (a + b) nên ở giữa phải là dấu CỘNG!"
+          ],
+          "explain": "Sin thì 'sin cos cos sin' và cùng dấu: sin(a + b) = sin a cos b + cos a sin b.",
+          "explainWrong": {
+            "0": "Dấu trừ ở giữa là công thức của sin(a − b).",
+            "1": "Cos đi cùng cos, sin đi cùng sin và đổi dấu — đây là công thức của cos(a + b).",
+            "3": "Đây là công thức của cos(a − b) (viết đảo vế)."
+          }
+        },
+        {
+          "id": "q2_3",
+          "type": "mcq",
+          "source": "Đề 4 · P.I Câu 1",
+          "prompt": "Mệnh đề nào sau đây ĐÚNG về cos(a + b)?",
+          "options": [
+            "cos(a+b) = cos a cos b − sin a sin b",
+            "cos(a+b) = cos a cos b + sin a sin b",
+            "cos(a+b) = sin a cos b + cos a sin b",
+            "cos(a+b) = sin a cos b − cos a sin b"
+          ],
+          "answer": 0,
+          "hints": [
+            "COS khó tính: thích đứng riêng (cos cos, sin sin) và luôn ĐỔI DẤU ở giữa.",
+            "Trong ngoặc là (a + b), đổi dấu thành (−)."
+          ],
+          "explain": "cos(a + b) = cos a cos b − sin a sin b. Mẹo kiểm tra nhanh: cho a = 0°, b = 90° → cos 90° = 0; cos0·cos90 − sin0·sin90 = 0.",
+          "explainWrong": {
+            "1": "Bẫy quên đổi dấu! Dấu cộng ở giữa là của cos(a − b).",
+            "2": "Đây là sin(a + b).",
+            "3": "Đây là sin(a − b)."
+          }
+        },
+        {
+          "id": "q2_4",
+          "type": "mcq",
+          "source": "Đề 3 · P.I Câu 1 (Lưu ý đề lỗi in)",
+          "prompt": "Công thức nào sau đây SAI khi nói về cos 2a?",
+          "options": [
+            "cos 2a = 1 − 2sin²a",
+            "cos 2a = 2cos²a − 1",
+            "cos 2a = cos²a − sin²a",
+            "cos 2a = 2sin²a − 1"
+          ],
+          "answer": 3,
+          "hints": [
+            "Thử ngay một góc dễ nhẩm nhất: a = 0°! Khi a = 0° thì cos(2·0) = cos 0° = +1, sin 0° = 0.",
+            "Thay sin 0° = 0 vào cả 4 phương án, cái nào KHÔNG ra +1 là sai!"
+          ],
+          "explain": "Với a = 0°, cos 2a = 1. Nhưng 2sin²(0°) − 1 = −1 ≠ 1 nên D SAI! (Chính vì thế trong Đề 3 gốc, cả C: 1−2sin²a và D: 2cos²a−1 đều đúng, còn A và B ở đề gốc sai.)",
+          "explainWrong": {
+            "0": "Thử a = 0°: 1 − 0 = 1 (đúng). Đừng nhầm 1 − 2sin²a với 2sin²a − 1!",
+            "1": "Thử a = 0°: 2(1) − 1 = 1 (đúng).",
+            "2": "Thử a = 0°: 1 − 0 = 1 (đúng)."
+          }
+        },
+        {
+          "id": "q2_5",
+          "type": "short",
+          "source": "Câu AI tạo để hiểu sâu",
+          "prompt": "Mẹo siêu hay khi đi thi quên công thức: Cho a = 0° (vì sin 0° = 0, cos 0° = 1). Hãy tự giải thích bằng lời của bạn: Làm sao dùng góc a = 0° hoặc 45° để kiểm tra xem cos 2a có bằng 2sin²a − 1 hay không?",
+          "openEnded": true,
+          "sampleAnswer": "Thay a = 0°: vế trái là cos(2·0°) = cos 0° = 1. Vế phải là 2·(sin 0°)² − 1 = 2·0 − 1 = −1. Vì 1 ≠ −1 nên công thức sai ngay lập tức!",
+          "hints": [
+            "Chỉ cần chọn 1 góc thật dễ nhớ như 0° (sin = 0, cos = 1) để thay vào cả vế trái và vế phải.",
+            "So sánh 2 con số ra được xem có bằng nhau không."
+          ],
+          "explain": "Kỹ thuật 'thử số' (a = 0° hoặc 30°, 45°) giúp người mất gốc phát hiện công thức sai trong 5 giây mà không cần học vẹt căng não!"
+        }
+      ]
+    },
+    {
+      "id": "L3",
+      "order": 3,
+      "title": "Bài toán Vòng quay Mặt Trời & Guồng nước",
+      "duration": "4 phút",
+      "goal": "Lập được công thức độ cao h(t) và tìm đúng 2 thời điểm t trong 1 vòng quay khi cabin đạt độ cao đề yêu cầu.",
+      "whyPrev": "Đây là câu Tự luận 1,0 điểm chắc chắn có mặt ở cả 4 đề! Nắm công thức chung 3 bước là lấy trọn 1 điểm ngon ơ.",
+      "examRef": "Đề 1–4 · Phần IV · Câu 3",
+      "eli5": "Đứng trên vòng quay khổng lồ: <strong>độ cao của bạn = độ cao cái trục ở giữa + (độ nhô lên hoặc tụt xuống so với trục)</strong>. Khi bắt đầu ngồi ở đáy thấp nhất (t = 0), bạn đang <strong>tụt xuống dưới trục đúng bằng bán kính R</strong>, nên độ cao ban đầu là <code>Tâm − R</code>. Sau đúng nửa vòng, bạn leo lên đỉnh (<code>Tâm + R</code>). Đó chính là đồ thị hàm <code>−cos</code>!",
+      "svg": "<svg viewBox=\"0 0 300 220\" class=\"diagram-svg\" aria-label=\"Mô hình vòng quay Mặt Trời\">\n  <rect x=\"0\" y=\"0\" width=\"300\" height=\"220\" rx=\"14\" class=\"svg-bg\"/>\n  <!-- Ground -->\n  <line x1=\"20\" y1=\"196\" x2=\"280\" y2=\"196\" class=\"svg-ground\" stroke-width=\"3\"/>\n  <text x=\"26\" y=\"212\" class=\"svg-lbl-sm\">Mặt đất (h = 0)</text>\n  <!-- Wheel -->\n  <circle cx=\"150\" cy=\"108\" r=\"68\" fill=\"none\" class=\"svg-circle\" stroke-width=\"2.5\" stroke-dasharray=\"5,4\"/>\n  <!-- Center O -->\n  <circle cx=\"150\" cy=\"108\" r=\"4\" class=\"svg-accent-fill\"/>\n  <text x=\"158\" y=\"112\" class=\"svg-lbl-sm\">Tâm O (h = h_tâm)</text>\n  <!-- Vertical height line -->\n  <line x1=\"150\" y1=\"108\" x2=\"150\" y2=\"196\" class=\"svg-axis\" stroke-width=\"1.5\" stroke-dasharray=\"3,3\"/>\n  <!-- Radius to target height -->\n  <line x1=\"150\" y1=\"108\" x2=\"209\" y2=\"74\" class=\"svg-accent-stroke\" stroke-width=\"2.5\"/>\n  <circle cx=\"209\" cy=\"74\" r=\"6\" class=\"svg-accent-fill\"/>\n  <circle cx=\"91\" cy=\"74\" r=\"6\" class=\"svg-teal-fill\"/>\n  <!-- Target height line -->\n  <line x1=\"55\" y1=\"74\" x2=\"245\" y2=\"74\" class=\"svg-teal-stroke\" stroke-width=\"1.8\" stroke-dasharray=\"4,3\"/>\n  <text x=\"15\" y=\"70\" class=\"svg-teal-txt\">h cần tìm</text>\n  <!-- Starting point bottom -->\n  <circle cx=\"150\" cy=\"176\" r=\"6\" class=\"svg-amber-fill\"/>\n  <text x=\"160\" y=\"182\" class=\"svg-lbl-sm\">Bắt đầu t = 0 (thấp nhất)</text>\n  <text x=\"192\" y=\"100\" class=\"svg-accent-txt\">R</text>\n</svg>",
+      "standard": "<strong>Công thức tổng quát (bắt đầu từ vị trí thấp nhất):</strong><br><code>h(t) = h<sub>tâm</sub> − R · cos(<span class=\"frac\"><span class=\"num\">2π·t</span><span class=\"den\">T</span></span>)</code><br>Trong đó: <b>R</b> là bán kính, <b>h<sub>tâm</sub></b> là độ cao tâm O, <b>T</b> là thời gian quay HẾT 1 vòng (tính bằng giây).<br>• Chú ý tìm T: “1 vòng mỗi phút” ⇒ T = 60s. “2 vòng mỗi phút” ⇒ T = 30s.<br>• Trong 1 vòng đầu, nếu độ cao ở NỬA TRÊN (lớn hơn tâm): thường gặp <code>cos(...) = −<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span></code> ⇒ hai góc là <b><span class=\"frac\"><span class=\"num\">2π</span><span class=\"den\">3</span></span></b> và <b><span class=\"frac\"><span class=\"num\">4π</span><span class=\"den\">3</span></span></b> (tương ứng đúng <b><span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">3</span></span> vòng</b> và <b><span class=\"frac\"><span class=\"num\">2</span><span class=\"den\">3</span></span> vòng</b>!).",
+      "trap": "<strong>Hai bẫy cực nặng:</strong> (1) Quên quy đổi “2 vòng/phút” thành <code>T = 30s</code> (lại lấy T = 60s); (2) Chỉ ghi 1 đáp án lúc đi lên mà QUÊN đáp án thứ hai lúc vòng quay đi xuống!",
+      "questions": [
+        {
+          "id": "q3_1",
+          "type": "mcq",
+          "source": "Đề 1 · P.IV Câu 3",
+          "prompt": "Vòng quay bán kính R = 10 m, tâm cao 12 m, quay 1 vòng/phút (T = 60s). Bắt đầu từ đáy (t = 0). Sau bao nhiêu giây (trong 60s đầu) cabin đạt độ cao 17 m?",
+          "options": [
+            "t = 15s và t = 45s",
+            "t = 20s và t = 40s",
+            "t = 10s và t = 50s",
+            "Chỉ duy nhất t = 20s"
+          ],
+          "answer": 1,
+          "hints": [
+            "Giải h(t) = 12 − 10·cos(2πt/60) = 17. Suy ra 10·cos(...) = −5 ⇒ cos(...) = −1/2.",
+            "Mẹo nhẩm: cos bằng −1/2 ứng với góc 120° (2π/3) và 240° (4π/3) — tức là đúng 1/3 và 2/3 của 60 giây!"
+          ],
+          "explain": "12 − 10cos(πt/30) = 17 ⇔ cos(πt/30) = −1/2. Hai góc trên [0; 2π] là 2π/3 và 4π/3 ⇒ t = 20 giây (lúc leo lên) và t = 40 giây (lúc hạ xuống).",
+          "explainWrong": {
+            "0": "Tại 15s và 45s là đi được 1/4 và 3/4 vòng — cabin ngang đúng độ cao tâm (12 m), chưa tới 17 m.",
+            "2": "Tại 10s và 50s thì cos = +1/2 nên độ cao là 12 − 5 = 7 m (nửa dưới!).",
+            "3": "Thiếu nghiệm lúc cabin đi xuống rồi! Một vòng tròn cắt đường ngang y = 17 tại 2 điểm."
+          }
+        },
+        {
+          "id": "q3_2",
+          "type": "mcq",
+          "source": "Đề 2 · P.IV Câu 3",
+          "prompt": "Bánh xe điều tiết bán kính R = 2 m, tâm cao 2,5 m, quay 2 VÒNG mỗi phút. Bắt đầu từ đáy. Hỏi các thời điểm t ∈ [0; 30] (giây) để đạt độ cao 3,5 m?",
+          "options": [
+            "t = 20s và t = 40s",
+            "t = 5s và t = 25s",
+            "t = 10s và t = 20s",
+            "t = 7,5s và t = 22,5s"
+          ],
+          "answer": 2,
+          "hints": [
+            "Cẩn thận T! Quay 2 vòng trong 60 giây ⇒ 1 vòng hết bao nhiêu giây?",
+            "2,5 − 2cos(2πt/30) = 3,5 ⇒ cos(πt/15) = −1/2 ⇒ lấy 1/3 và 2/3 của T = 30 giây."
+          ],
+          "explain": "1 vòng hết T = 60/2 = 30 giây. Từ 2,5 − 2cos(πt/15) = 3,5 ⇒ cos(πt/15) = −1/2 ⇒ πt/15 = 2π/3 hoặc 4π/3 ⇒ t = 10s và t = 20s.",
+          "explainWrong": {
+            "0": "Bị bẫy T = 60s rồi! Đề bảo 2 vòng/phút và chỉ xét t ∈ [0; 30] giây.",
+            "1": "t = 5s và 25s cho độ cao 2,5 − 2(1/2) = 1,5 m (chưa lên quá tâm).",
+            "3": "Đây là vị trí ngang tâm (2,5 m)."
+          }
+        },
+        {
+          "id": "q3_3",
+          "type": "scenario",
+          "source": "Đề 3 & 4 · P.IV Câu 3",
+          "prompt": "Guồng nước Đề 3 (R = 4, tâm = 5, đạt cao 7 m) và đu quay Đề 4 (R = 12, tâm = 14, đạt cao 20 m) đều quay 1 vòng / 60 giây. Chuyện gì xảy ra với đáp án thời gian t của cả hai bài?",
+          "options": [
+            "Khác hẳn nhau vì bán kính 12 gấp 3 lần bán kính 4",
+            "Giống hệt nhau (đều t = 20s và 40s) vì cùng đi tới mức giữa tâm và đỉnh",
+            "Đu quay lớn hơn nên tốn nhiều thời gian hơn",
+            "Không có đáp án nào vì độ cao vượt quá bán kính"
+          ],
+          "answer": 1,
+          "hints": [
+            "Tính (h − h_tâm) chia R ở cả hai bài xem bằng bao nhiêu!",
+            "Đề 3: (7 − 5)/4 = 1/2. Đề 4: (20 − 14)/12 = ?"
+          ],
+          "explain": "Cả hai bài đều đòi đi lên đúng +R/2 trên tâm (nên cos = −1/2) và đều quay 1 vòng/60s! Do đó cả Đề 3 lẫn Đề 4 đều có đáp án t = 20s và t = 40s.",
+          "explainWrong": {
+            "0": "Tỉ lệ (h − h_tâm)/R mới quyết định góc quay, không phải kích thước tuyệt đối.",
+            "2": "Đề đã cố định tốc độ là 1 vòng mỗi 60 giây cho cả hai.",
+            "3": "Độ cao lớn nhất là h_tâm + R (9 m và 26 m), nên 7 m và 20 m hoàn toàn nằm trong tầm!"
+          }
+        },
+        {
+          "id": "q3_4",
+          "type": "tf",
+          "source": "Câu AI tạo để hiểu sâu",
+          "prompt": "ĐÚNG hay SAI: “Nếu cabin bắt đầu chuyển động từ vị trí thấp nhất thì việc vòng quay quay CÙNG chiều hay NGƯỢC chiều kim đồng hồ không làm thay đổi công thức độ cao h(t).”",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "answer": 0,
+          "hints": [
+            "Một người ở đáy đi lên bằng bên trái, người kia đi lên bằng bên phải với cùng tốc độ. Sau 10 giây độ cao hai người có bằng nhau không?",
+            "Vì hàm cos(−x) = cos(x) (đối xứng qua trục dọc)."
+          ],
+          "explain": "ĐÚNG! Do vòng tròn đối xứng trái-phải, dù quay thuận hay ngược chiều kim đồng hồ từ đáy thì cùng một góc θ vẫn cho độ cao y hệt nhau (cos(−θ) = cos θ). Đề 1 quay xuôi, Đề 2–4 quay ngược đều dùng chung 1 công thức h(t)!",
+          "explainWrong": {
+            "1": "Chưa đúng đâu! Hãy hình dung 2 cabin cùng rời đáy với tốc độ đều, 1 bên trái 1 bên phải — chúng luôn ở cùng một độ cao!"
+          }
+        },
+        {
+          "id": "q3_5",
+          "type": "short",
+          "source": "Tự kiểm tra hiểu sâu",
+          "prompt": "Nếu một vòng quay có R = 10 m, tâm ở độ cao 12 m và quay 1 vòng/phút. Hỏi tại thời điểm t = 30 giây, cabin đang ở độ cao bao nhiêu mét? (Chỉ nhập số)",
+          "answerText": [
+            "22",
+            "22.0",
+            "22,0"
+          ],
+          "hints": [
+            "1 vòng là 60 giây. Vậy 30 giây là đi được đúng nửa vòng!",
+            "Xuất phát ở vị trí THẤP NHẤT, đi nửa vòng sẽ lên tới vị trí CAO NHẤT (h_tâm + R)."
+          ],
+          "explain": "Sau 30 giây (nửa vòng), cabin lên đỉnh cao nhất: h(30) = 12 − 10·cos(π) = 12 − 10·(−1) = 12 + 10 = 22 m."
+        }
+      ]
+    },
+    {
+      "id": "L4",
+      "order": 4,
+      "title": "Dãy số tăng/giảm & Cấp số cộng (CSC) cơ bản",
+      "duration": "3 phút",
+      "goal": "Nhận diện ngay dãy tăng/giảm thực thụ, tính nhanh số hạng u₂ và tìm bất kỳ số hạng uₙ nào khi biết 2 số hạng bất kì.",
+      "whyPrev": "Trước khi làm bài toán đếm ghế rạp phim hay trồng cây (Chặng 5), bạn cần vững công thức 'đi từng bậc cầu thang' của cấp số cộng.",
+      "examRef": "Đề 1–4 · P.I Câu 2, 6 & P.IV Câu 1a",
+      "eli5": "<strong>Cấp số cộng</strong> giống hệt leo cầu thang đều nhịp: mỗi bước tăng (hoặc giảm) đúng một con số cố định gọi là <strong>công sai d</strong>. Muốn nhảy từ bậc <code>u₃</code> lên bậc <code>u₇</code> là nhảy đúng <code>7 − 3 = 4</code> bậc, nên lấy <code>(u₇ − u₃) ÷ 4</code> là ra độ cao 1 bậc <b>d</b>!",
+      "svg": "",
+      "standard": "• <b>Dãy tăng</b>: MỌI số sau lớn hơn số liền trước (<code>u<sub>n+1</sub> &gt; u<sub>n</sub></code>). Chỉ cần 1 chỗ khựng lại (bằng nhau) hoặc tụt xuống là KHÔNG phải dãy tăng.<br>• <b>Cấp số cộng</b>: <code>u<sub>n+1</sub> = u<sub>n</sub> + d</code>.<br>• <b>Số hạng tổng quát</b>: <code>u<sub>n</sub> = u<sub>1</sub> + (n − 1)·d</code>.<br>• <b>Mẹo tính nhanh d giữa 2 số hạng</b>: <code>d = <span class=\"frac\"><span class=\"num\">u<sub>k</sub> − u<sub>m</sub></span><span class=\"den\">k − m</span></span></code>.<br>• Sau đó <code>u<sub>n</sub> = u<sub>m</sub> + (n − m)·d</code> (khỏi cần phải tìm u₁ cũng xong!).",
+      "trap": "Bẫy số 1: Tưởng <code>u₁₅ = u₁ + 15d</code> (sai! phải là <strong>14d</strong> vì từ bậc 1 lên bậc 15 chỉ bước 14 bước).<br>Bẫy số 2: Thấy <code>d = −3</code> rồi lại lấy <code>u₁ − d</code> thành cộng 3. Luôn nhớ: <code>u₂ = u₁ + d</code>!",
+      "questions": [
+        {
+          "id": "q4_1",
+          "type": "mcq",
+          "source": "Đề 1 & 2 · P.I Câu 2",
+          "prompt": "Dãy số nào sau đây là dãy số TĂNG?",
+          "options": [
+            "10; 8; 6; 4",
+            "2; 5; 4; 7",
+            "1; 4; 7; 10",
+            "6; 6; 5; 4"
+          ],
+          "answer": 2,
+          "hints": [
+            "Dãy tăng phải đi lên liên tục từng bước một, không được phép tụt xuống dù chỉ 1 lần!",
+            "Kiểm tra cặp 5 → 4 ở đáp án B có bị tụt không?"
+          ],
+          "explain": "1 < 4 < 7 < 10 nên mọi số sau đều lớn hơn số trước — đây là dãy tăng thực thụ.",
+          "explainWrong": {
+            "0": "Đây là dãy GIẢM (tụt dần đều 2 đơn vị).",
+            "1": "Bẫy! Đang tăng 2→5 lại tụt xuống 4, rồi mới lên 7 — không phải dãy tăng.",
+            "3": "Bị bằng nhau ở 6; 6 rồi giảm dần — không phải dãy tăng."
+          }
+        },
+        {
+          "id": "q4_2",
+          "type": "mcq",
+          "source": "Đề 3 & 4 · P.I Câu 2",
+          "prompt": "Trong các dãy sau, dãy nào là dãy số GIẢM?",
+          "options": [
+            "1; 1; 2; 3",
+            "12; 9; 11; 8",
+            "3; 6; 9; 12",
+            "20; 14; 8; 2"
+          ],
+          "answer": 3,
+          "hints": [
+            "Dãy giảm: số sau luôn BÉ HƠN hẳn số ngay trước.",
+            "Loại ngay phương án có 9 → 11 (tăng ngược lên)."
+          ],
+          "explain": "20 > 14 > 8 > 2 — tụt đều 6 đơn vị mỗi bước nên chắc chắn là dãy giảm.",
+          "explainWrong": {
+            "0": "Đang đi lên chứ không giảm.",
+            "1": "9 lên 11 là tăng lên — không phải dãy giảm.",
+            "2": "Đây là dãy tăng."
+          }
+        },
+        {
+          "id": "q4_3",
+          "type": "mcq",
+          "source": "Đề 1 · P.I Câu 6",
+          "prompt": "Cho cấp số cộng (uₙ) có u₁ = 7 và công sai d = −3. Số hạng thứ hai u₂ là:",
+          "options": [
+            "10",
+            "4",
+            "−21",
+            "−4"
+          ],
+          "answer": 1,
+          "hints": [
+            "Cấp số CỘNG nghĩa là lấy số trước CỘNG thêm công sai d (giữ nguyên dấu âm của d).",
+            "7 + (−3) = ?"
+          ],
+          "explain": "u₂ = u₁ + d = 7 + (−3) = 4. (Tương tự: Đề 2: −2 + 6 = 4; Đề 3: 12 + (−5) = 7; Đề 4: −5 + 4 = −1.)",
+          "explainWrong": {
+            "0": "Bạn bị nhầm phép trừ 7 − (−3) = 10 rồi!",
+            "2": "Bạn bị nhân 7 × (−3) — đó là cấp số NHÂN, không phải cấp số cộng.",
+            "3": "Sai dấu kết quả: 7 lớn hơn 3 nên kết quả phải là dương 4."
+          }
+        },
+        {
+          "id": "q4_4",
+          "type": "short",
+          "source": "Đề 1 · P.IV Câu 1a",
+          "prompt": "Cho cấp số cộng có u₃ = 5 và u₇ = 17. Hãy tính số hạng thứ 15 (u₁₅). (Chỉ nhập số)",
+          "answerText": [
+            "41"
+          ],
+          "hints": [
+            "Từ u₃ lên u₇ là 7 − 3 = 4 bước. Chênh lệch là 17 − 5 = 12. Vậy 1 bước (d) bằng mấy?",
+            "Có d = 3 rồi, từ u₇ (17) bước thêm 15 − 7 = 8 bước nữa!"
+          ],
+          "explain": "d = (17 − 5) / (7 − 3) = 12 / 4 = 3. Khi đó u₁ = 5 − 2·3 = −1, và u₁₅ = −1 + 14·3 = 41 (hoặc nhanh hơn: u₁₅ = u₇ + 8d = 17 + 24 = 41!)."
+        },
+        {
+          "id": "q4_5",
+          "type": "short",
+          "source": "Đề 3 · P.IV Câu 1a",
+          "prompt": "Cho cấp số cộng có u₂ = 11 và u₆ = −5. Hãy tính số hạng thứ 18 (u₁₈). (Cẩn thận dấu âm! Chỉ nhập số)",
+          "answerText": [
+            "-53"
+          ],
+          "hints": [
+            "Từ bậc 2 đến bậc 6 (4 bước), giá trị tụt từ 11 xuống −5. Độ tụt là −5 − 11 = −16.",
+            "Vậy d = −16 / 4 = −4. Từ u₆ = −5 đi thêm 12 bước (mỗi bước −4)."
+          ],
+          "explain": "d = (−5 − 11) / (6 − 2) = −16 / 4 = −4. Suy ra u₁ = 15, và u₁₈ = 15 + 17·(−4) = −53 (kiểm tra nhanh: u₆ + 12d = −5 − 48 = −53)."
+        },
+        {
+          "id": "q4_6",
+          "type": "mcq",
+          "source": "Đề 2 & 4 · P.IV Câu 1a",
+          "prompt": "Một học sinh giải câu Đề 4 (u₂ = −4, u₈ = 20) tìm u₂₀ như sau: “d = 24/6 = 4, u₁ = −8, nên u₂₀ = −8 + 20×4 = 72”. Bạn ấy sai ở đâu?",
+          "options": [
+            "Sai khi tính công sai d",
+            "Sai khi tính u₁",
+            "Quên trừ 1 trong công thức (n − 1)·d, phải là 19×4",
+            "Bạn ấy làm đúng hoàn toàn"
+          ],
+          "answer": 2,
+          "hints": [
+            "Từ người đứng thứ 1 đến người đứng thứ 20 có 20 khoảng cách hay chỉ có 19 khoảng cách?",
+            "So sánh u₂₀ = u₁ + 19d và u₁ + 20d."
+          ],
+          "explain": "Bạn ấy dính bẫy kinh điển nhất của CSC! Số bước từ u₁ đến u₂₀ là 20 − 1 = 19 bước, nên đáp án đúng là u₂₀ = −8 + 19·4 = 68 (còn ở Đề 2: u₄=−7, u₉=13 → d=4, u₁=−19, u₂₅=−19+24·4=77).",
+          "explainWrong": {
+            "0": "(20 − (−4)) / (8 − 2) = 24 / 6 = 4 — đúng rồi!",
+            "1": "u₁ = u₂ − d = −4 − 4 = −8 — đúng rồi!",
+            "3": "Sai ở số bước nhân với d (phải là 19 chứ không phải 20)."
+          }
+        }
+      ]
+    },
+    {
+      "id": "L5",
+      "order": 5,
+      "title": "Thực chiến CSC: Rạp chiếu, Tường gạch, Vườn cây, Giá sách",
+      "duration": "4 phút",
+      "goal": "Xử lý gọn gàng cả 4 ý a, b, c, d của Phần II Câu 1 — đặc biệt là ý d (tối đa N cái, tách tổng hàng chẵn/lẻ).",
+      "whyPrev": "Phần II Câu 1 chiếm nguyên 1,0 điểm Đúng/Sai trên cả 4 đề. Điểm mấu chốt nằm ở ý c (tính tổng Sₙ) và ý d (tách riêng các hàng chẵn).",
+      "examRef": "Đề 1–4 · Phần II · Câu 1 (a,b,c,d)",
+      "eli5": "Tổng Sₙ của cấp số cộng cực dễ nhớ kiểu ông Gauss: lấy <strong>(Hàng đầu + Hàng cuối) × Số hàng ÷ 2</strong>. Còn khi đề bảo <em>“chỉ lấy các hàng CHẴN: hàng 2, 4, 6, ...”</em> thì hãy xem riêng dãy hàng chẵn đó là một <strong>cấp số cộng MỚI</strong> bắt đầu từ <code>u₂</code> và bước nhảy <strong>gấp đôi lên (<code>2d</code>)</strong>!",
+      "svg": "",
+      "standard": "• Tổng n số hạng đầu: <code>S<sub>n</sub> = <span class=\"frac\"><span class=\"num\">n · (2u<sub>1</sub> + (n − 1)·d)</span><span class=\"den\">2</span></span></code>.<br>• Tìm số hàng tối đa với ngân sách <b>M</b>: giải bất phương trình <code>S<sub>n</sub> ≤ M</code> (hoặc thử nhanh vài giá trị n quanh mốc!). Lấy <b>n nguyên lớn nhất</b> thỏa mãn.<br>• <b>Mẹo tính tổng hàng chẵn</b> trong n hàng: chỉ lấy các hàng <code>2, 4, 6, ...</code> (có <code>k = ⌊n/2⌋</code> hàng chẵn), với số hạng đầu <code>v₁ = u₂</code> và công sai mới <code>d' = 2d</code>.",
+      "trap": "Ở ý d, có bạn lấy luôn <code>Sₙ ÷ 2</code> làm số ghế hàng chẵn — <strong>SAI NGAY!</strong> Vì số ghế ở các hàng chẵn (khi n chẵn) luôn NHIỀU HƠN hàng lẻ do hàng sau luôn đông hơn hàng trước! Còn khi n lẻ (ví dụ n = 19 ở Đề 2) thì hàng lẻ nhiều hơn số lượng hàng (10 hàng lẻ so với 9 hàng chẵn).",
+      "questions": [
+        {
+          "id": "q5_1",
+          "type": "tf",
+          "source": "Đề 1 · P.II Câu 1b",
+          "prompt": "Rạp chiếu phim có hàng 1 là 12 ghế, mỗi hàng sau thêm 3 ghế (u₁ = 12, d = 3). Đúng hay Sai: “Số ghế ở hàng thứ 10 là 42 ghế.”",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "answer": 1,
+          "hints": [
+            "Dùng công thức u₁₀ = u₁ + 9·d (nhớ trừ 1!).",
+            "12 + 9 × 3 bằng 39 hay 42?"
+          ],
+          "explain": "SAI! u₁₀ = 12 + (10 − 1)·3 = 12 + 27 = 39 ghế. Đề cố tình lấy 12 + 10·3 = 42 để bẫy các bạn quên trừ 1!",
+          "explainWrong": {
+            "0": "Bạn bị dính bẫy quên trừ 1 (12 + 10×3 = 42)! Đúng là 12 + 9×3 = 39."
+          }
+        },
+        {
+          "id": "q5_2",
+          "type": "tf",
+          "source": "Đề 1 · P.II Câu 1c",
+          "prompt": "Vẫn rạp phim trên (u₁ = 12, d = 3). Đúng hay Sai: “Tổng số ghế của 12 hàng ghế đầu tiên là 342 ghế.”",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "answer": 0,
+          "hints": [
+            "Hàng thứ 12 có u₁₂ = 12 + 11·3 = 45 ghế.",
+            "Lấy (hàng đầu + hàng cuối) × số hàng ÷ 2 = (12 + 45) × 12 ÷ 2."
+          ],
+          "explain": "ĐÚNG! S₁₂ = 12·(12 + 45)/2 = 6·57 = 342 ghế.",
+          "explainWrong": {
+            "1": "Tính lại xem: 6 × (12 + 45) = 6 × 57 = 342 — hoàn toàn chính xác!"
+          }
+        },
+        {
+          "id": "q5_3",
+          "type": "tf",
+          "source": "Đề 2 · P.II Câu 1c",
+          "prompt": "Tường gạch có hàng 1 là 5 viên, mỗi hàng sau thêm 4 viên (u₁ = 5, d = 4). Đúng hay Sai: “Tổng số gạch xếp đủ 15 hàng đầu tiên là 500 viên.”",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "answer": 1,
+          "hints": [
+            "Hàng 15 có u₁₅ = 5 + 14·4 = 61 viên.",
+            "Tính S₁₅ = 15 × (5 + 61) ÷ 2."
+          ],
+          "explain": "SAI! S₁₅ = 15 × 66 / 2 = 15 × 33 = 495 viên (không phải 500!). Đề làm tròn số rất dễ đánh lừa cảm giác.",
+          "explainWrong": {
+            "0": "500 chỉ là số tròn để bẫy! Kết quả thật là 15 × 33 = 495."
+          }
+        },
+        {
+          "id": "q5_4",
+          "type": "mcq",
+          "source": "Đề 1 · P.II Câu 1d",
+          "prompt": "Rạp phim (u₁ = 12, d = 3) lắp tối đa 600 ghế. Thử tính được S₁₆ = 552 và S₁₇ = 612. Số ghế ở các hàng CHẴN (2, 4, ..., 16) nhiều nhất là bao nhiêu?",
+          "options": [
+            "276 ghế (vì lấy 552 ÷ 2)",
+            "288 ghế",
+            "264 ghế",
+            "300 ghế"
+          ],
+          "answer": 1,
+          "hints": [
+            "Trong 16 hàng có 8 hàng chẵn (2, 4, ..., 16). Hàng 2 là u₂ = 15, hàng 16 là u₁₆ = 12 + 15·3 = 57.",
+            "Cộng dãy 8 số đó: 8 × (15 + 57) ÷ 2!"
+          ],
+          "explain": "Chỉ lắp tối đa được 16 hàng (552 ghế ≤ 600). Tám hàng chẵn bắt đầu từ u₂ = 15 và kết thúc ở u₁₆ = 57 ⇒ Tổng = 8·(15 + 57)/2 = 4·72 = 288 ghế! (Khẳng định d ở Đề 1 là ĐÚNG.)",
+          "explainWrong": {
+            "0": "Bẫy cực kinh điển! Hàng chẵn (2, 4, 6...) luôn đứng sau hàng lẻ (1, 3, 5...) nên đông ghế hơn hàng lẻ!",
+            "2": "264 ghế là tổng của các hàng LẺ (xanh), không phải hàng chẵn (đỏ)!",
+            "3": "600 ghế không xếp chẵn hàng được (S₁₆ = 552, thêm hàng 17 là vọt lên 612)."
+          }
+        },
+        {
+          "id": "q5_5",
+          "type": "short",
+          "source": "Đề 3 & 4 · P.II Câu 1d",
+          "prompt": "Vườn cây / Giá sách có u₁ = 8, d = 4, tối đa 700. Biết S₁₇ = 680 ≤ 700 < S₁₈ = 756. Có bao nhiêu hàng CHẴN trong 17 hàng đó, và tổng số cây/sách ở các hàng chẵn là bao nhiêu? (Nhập TỔNG số cây/sách)",
+          "answerText": [
+            "320"
+          ],
+          "hints": [
+            "Từ 1 đến 17 có các số chẵn: 2, 4, 6, ..., 16 (tổng cộng 8 hàng chẵn).",
+            "u₂ = 12, u₁₆ = 8 + 15·4 = 68. Tính 8 × (12 + 68) ÷ 2."
+          ],
+          "explain": "Có 8 hàng chẵn (từ hàng 2 đến hàng 16). Hàng đầu chẵn u₂ = 12, hàng cuối chẵn u₁₆ = 68 ⇒ Tổng = 8·(12 + 68)/2 = 320. (Chú ý: ở Đề 2 tường gạch u₁=5, d=4, tối đa 800 → S₁₉=779, 9 hàng chẵn từ u₂=9 đến u₁₈=73 → tổng = 9·82/2 = 369!)"
+        }
+      ]
+    },
+    {
+      "id": "L6",
+      "order": 6,
+      "title": "Cấp số nhân, Lãi kép & Giới hạn dãy số",
+      "duration": "4 phút",
+      "goal": "Giải gọn 3 dạng bài: tăng trưởng gấp bội (tảo/bèo/user), lãi kép ngân hàng và giới hạn phân thức lim.",
+      "whyPrev": "Chặng này gom trọn 1,5 điểm từ P.I Câu 3, 5; P.III Câu 2, 3 và P.IV Câu 1b trên cả 4 đề!",
+      "examRef": "Đề 1–4 · P.I Câu 3,5 · P.III Câu 2,3 · P.IV Câu 1b",
+      "eli5": "<strong>1. Giới hạn lim (n tiến tới vô cùng ∞):</strong> Chia 5 cái bánh cho 1 tỷ tỷ người thì mỗi người nhận… <strong>0</strong>! Nhân một số nhỏ hơn 1 (như 2/3 hay −3/4) với chính nó vô hạn lần thì nó teo dần về <strong>0</strong>! Còn phân thức bậc nhất trên bậc nhất kiểu <code>(8n+3)/(2n−1)</code>: khi n cực khổng lồ, mấy số lẻ +3 hay −1 như hạt cát — vứt hết, chỉ lấy <code>8n / 2n = 4</code>!<br><strong>2. Cấp số nhân & Lãi kép:</strong> Cứ mỗi nhịp lại NHÂN với cùng một số <b>q</b> (hoặc <code>1 + lãi suất</code>). Chú ý cực kỹ câu chữ: <em>“ban đầu”</em> (t = 0) thì mũ <code>t</code>; còn <em>“ngày thứ nhất / tuần đầu tiên”</em> (n = 1) thì mũ <code>n − 1</code>!",
+      "svg": "",
+      "standard": "• <b>Giới hạn cơ bản:</b> <span class=\"lim\"><span class=\"lim-top\">lim</span><span class=\"lim-sub\">n→+∞</span></span> <span class=\"frac\"><span class=\"num\">c</span><span class=\"den\">n<sup>k</sup></span></span> = 0 (k ≥ 1); <span class=\"lim\"><span class=\"lim-top\">lim</span><span class=\"lim-sub\">n→+∞</span></span> q<sup>n</sup> = 0 nếu |q| &lt; 1.<br>• <b>Giới hạn hữu hạn:</b> lim(uₙ ± vₙ) = lim uₙ ± lim vₙ; lim(uₙ·vₙ) = lim uₙ · lim vₙ.<br>• <b>Phân thức cùng bậc:</b> <span class=\"lim\"><span class=\"lim-top\">lim</span><span class=\"lim-sub\">n→+∞</span></span> <span class=\"frac\"><span class=\"num\">an + b</span><span class=\"den\">cn + d</span></span> = <span class=\"frac\"><span class=\"num\">a</span><span class=\"den\">c</span></span>.<br>• <b>Lãi kép:</b> <code>A = P · (1 + r)<sup>n</sup></code> (r là lãi suất 1 KỲ, n là số KỲ).<br><em>⚠️ Lưu ý quy ước Đề 1 & 2:</em> Lãi suất ghi theo NĂM (7,2%/năm; 6,6%/năm) nhưng kỳ gửi tính bằng THÁNG (15 tháng, 12 tháng): chia đều lãi suất năm cho 12 tháng (r = 0,6%/tháng ở Đề 1; r = 0,55%/tháng ở Đề 2) để ra đáp án lãi kép theo tháng 131,266 tr và 213,607 tr. (Nếu tính gộp đúng 1 lần/năm thì Đề 2 ra 213,200 tr.)",
+      "trap": "<strong>Bẫy số 1:</strong> Quên đọc yêu cầu cuối câu lim (đề hỏi biểu thức <code>T = 2a − 3</code> chứ không phải chỉ hỏi <code>a</code>!).<br><strong>Bẫy số 2:</strong> Nhầm số mũ <code>n</code> và <code>n − 1</code> ở bài “ngày thứ nhất có 150 người”. Cứ kiểm tra lại bằng cách thay n = 1 xem có đúng 150 không!",
+      "questions": [
+        {
+          "id": "q6_1",
+          "type": "mcq",
+          "source": "Đề 1–4 · P.I Câu 3",
+          "prompt": "Trong 4 giới hạn: <span class=\"lim\"><span class=\"lim-top\">lim</span><span class=\"lim-sub\">n→+∞</span></span> <span class=\"frac\"><span class=\"num\">5</span><span class=\"den\">n³</span></span>, <span class=\"lim\"><span class=\"lim-top\">lim</span><span class=\"lim-sub\">n→+∞</span></span> (2/3)ⁿ, <span class=\"lim\"><span class=\"lim-top\">lim</span><span class=\"lim-sub\">n→+∞</span></span> <span class=\"frac\"><span class=\"num\">−7</span><span class=\"den\">n²</span></span>, <span class=\"lim\"><span class=\"lim-top\">lim</span><span class=\"lim-sub\">n→+∞</span></span> (−3/4)ⁿ. Điểm chung của CẢ 4 giới hạn này là gì?",
+          "options": [
+            "Mỗi cái ra một số khác nhau",
+            "Tất cả đều bằng 0",
+            "Cái thứ 3 ra −∞ vì tử số âm",
+            "Cái thứ 4 không tồn tại vì (−3/4) bị âm"
+          ],
+          "answer": 1,
+          "hints": [
+            "n tiến ra vô cực thì n³ và n² khổng lồ vô tận — chia cho vô tận thì bằng mấy?",
+            "Còn |2/3| < 1 và |−3/4| = 0,75 < 1. Nhân mãi với số bé hơn 1 thì nhỏ dần về đâu?"
+          ],
+          "explain": "Cả 4 giới hạn đều bằng 0! Dù tử số là 5 hay −7, hay cơ số âm như −3/4 miễn độ lớn |q| < 1 thì càng mũ cao càng tiến sát về 0.",
+          "explainWrong": {
+            "0": "Không đâu — 4 đề chỉ đổi số thôi chứ bản chất đều tiến về 0!",
+            "2": "Mẫu n² tiến về +∞ lớn vô cùng, −7 chia cho vô cùng lớn vẫn bằng 0 (chỉ bé hơn 0 tí xíu rồi sát 0).",
+            "3": "Dấu (−) chỉ khiến dãy nhảy qua lại âm/dương nhưng biên độ thu nhỏ dần về đúng 0."
+          }
+        },
+        {
+          "id": "q6_2",
+          "type": "mcq",
+          "source": "Đề 1, 3, 4 · P.I Câu 5",
+          "prompt": "Cho lim uₙ = 6 và lim vₙ = −3. Khi đó giá trị của lim (uₙ − vₙ) bằng:",
+          "options": [
+            "3",
+            "−9",
+            "−18",
+            "9"
+          ],
+          "answer": 3,
+          "hints": [
+            "Cẩn thận dấu trừ kép!",
+            "6 − (−3) = ?"
+          ],
+          "explain": "lim(uₙ − vₙ) = 6 − (−3) = 6 + 3 = 9. (Đề 1 cộng: 5 + (−2) = 3; Đề 2 cộng: −4 + 7 = 3; Đề 4 nhân: (−3)·4 = −12.)",
+          "explainWrong": {
+            "0": "Đây là phép CỘNG 6 + (−3), không phải phép trừ!",
+            "1": "Sai dấu rồi: lấy 6 trừ đi (−3) phải tăng lên thành 9.",
+            "2": "Đây là phép NHÂN 6 × (−3)."
+          }
+        },
+        {
+          "id": "q6_3",
+          "type": "short",
+          "source": "Đề 1 · P.III Câu 3",
+          "prompt": "Biết <span class=\"lim\"><span class=\"lim-top\">lim</span><span class=\"lim-sub\">n→+∞</span></span> <span class=\"frac\"><span class=\"num\">8n + 3</span><span class=\"den\">2n − 1</span></span> = a. Tính giá trị của biểu thức T = 2a − 3. (Chỉ nhập số)",
+          "answerText": [
+            "5"
+          ],
+          "hints": [
+            "Khi n cực lớn, +3 và −1 không đáng kể. Chia 8n cho 2n để tìm a.",
+            "Đừng dừng ở a = 4! Thay a = 4 vào T = 2a − 3."
+          ],
+          "explain": "a = 8 / 2 = 4. Sau đó T = 2·4 − 3 = 5. (Kiểm tra nhanh 3 đề kia: Đề 2: a = 12/3 = 4 ⇒ P = 4² + 3·4 = 28; Đề 3: a = 15/5 = 3 ⇒ M = 9 − 6 + 5 = 8; Đề 4: a = 15/3 = 5 ⇒ Q = 25 − 10 = 15.)"
+        },
+        {
+          "id": "q6_4",
+          "type": "short",
+          "source": "Đề 1 · P.III Câu 2",
+          "prompt": "Tảo xanh ban đầu có 200 tế bào. Sau mỗi giờ số tế bào tăng gấp 3 lần. Hỏi ít nhất sau bao nhiêu GIỜ thì số tảo vượt quá 100 000 tế bào? (Chỉ nhập số nguyên)",
+          "answerText": [
+            "6"
+          ],
+          "hints": [
+            "Lập bảng nhân 3 liên tục từ giờ 0: 200 → 600 → 1800 → 5400 → ...",
+            "Dừng lại ngay khi con số lớn hơn 100 000."
+          ],
+          "explain": "200 × 3⁵ = 48 600 (chưa vượt), 200 × 3⁶ = 145 800 > 100 000. Vậy ít nhất sau 6 giờ!"
+        },
+        {
+          "id": "q6_5",
+          "type": "mcq",
+          "source": "Đề 2 · P.III Câu 2",
+          "prompt": "Chiến dịch app: NGÀY ĐẦU TIÊN có 150 người đăng kí. Mỗi ngày sau tăng gấp đôi. Hỏi ít nhất đến NGÀY THỨ BAO NHIÊU thì vượt 50 000 người?",
+          "options": [
+            "Ngày thứ 8",
+            "Ngày thứ 9",
+            "Ngày thứ 10",
+            "Ngày thứ 11"
+          ],
+          "answer": 2,
+          "hints": [
+            "CHÚ Ý SỐ MŨ: Ngày thứ 1 là 150 (150·2⁰), Ngày thứ 2 là 300 (150·2¹), nên Ngày thứ n là 150·2ⁿ⁻¹!",
+            "Thử 150 × 2⁸ = 38 400 (ngày 9). Còn ngày 10 thì sao?"
+          ],
+          "explain": "Ngày thứ 9: 150 × 2⁸ = 38 400 (chưa vượt 50 000). Ngày thứ 10: 150 × 2⁹ = 76 800 > 50 000 ⇒ Ngày thứ 10! (Tương tự Đề 3: tuần 1 = 250, gấp 1,5 → tuần 11 mới vượt 10 000; Đề 4: ban đầu 3 m², sau 10 tuần mới vượt 150 m².)",
+          "explainWrong": {
+            "0": "Ngày 8 mới có 19 200 người thôi.",
+            "1": "Bẫy n và n−1! 150 × 2⁹ = 76 800 đúng là mũ 9, nhưng mũ 9 là của NGÀY THỨ 10!",
+              "3": "Ngày thứ 10 đã đạt 76 800 > 50 000 rồi, đề hỏi ÍT NHẤT nên không đợi tới ngày 11."
+          }
+        },
+        {
+          "id": "q6_6",
+          "type": "short",
+          "source": "Đề 3 & 4 · P.IV Câu 1b",
+          "prompt": "Gửi tiết kiệm 150 triệu đồng, lãi kép 0,5%/tháng. Sau 18 tháng thu về cả vốn lẫn lãi bao nhiêu triệu đồng? (Làm tròn hàng phần nghìn, ví dụ 164,089)",
+          "answerText": [
+            "164.089",
+            "164,089"
+          ],
+          "hints": [
+            "0,5% đổi ra số thập phân là 0,005 (CHIA 100 chứ không phải 0,05!).",
+            "Công thức: 150 × (1 + 0,005)¹⁸ = 150 × 1,005¹⁸."
+          ],
+          "explain": "A = 150 · (1,005)¹⁸ ≈ 164,089 triệu đồng. (Ghi nhớ Đề 1: 120 · (1 + 0,072/12)¹⁵ = 120 · 1,006¹⁵ ≈ 131,266 triệu đồng; Đề 2 theo tháng: 200 · (1 + 0,066/12)¹² ≈ 213,607 triệu đồng.)"
+        }
+      ]
+    },
+    {
+      "id": "L7",
+      "order": 7,
+      "title": "Quả bóng nảy vô hạn (Tổng CSN lùi vô hạn)",
+      "duration": "3 phút",
+      "goal": "Tính đúng 100% tổng quãng đường quả bóng nảy tới lúc dừng hẳn bằng mẹo siêu gọn, không bao giờ quên nhân 2!",
+      "whyPrev": "Cả 4 đề đều hỏi đúng 1 kịch bản quả bóng nảy ở P.IV Câu 4 (0,5 điểm). Một công thức 1 dòng giải quyết hết!",
+      "examRef": "Đề 1–4 · Phần IV · Câu 4",
+      "eli5": "Hãy nhìn đường đi của quả bóng như quay chậm: <strong>lần đầu tiên</strong>, quả bóng chỉ rơi từ trên tay xuống mặt đất (đi <strong>1 lần</strong> h₀). Từ sau cú đập đất đầu tiên đó trở đi, MỖI lần nảy nó đều phải <strong>bay LÊN rồi lại rơi XUỐNG</strong> đúng bằng độ cao ấy (đi <strong>2 lần</strong>!). Rất nhiều bạn quên mất chữ 'nhân 2' này!",
+      "svg": "<svg viewBox=\"0 0 320 185\" class=\"diagram-svg\" aria-label=\"Quả bóng nảy lên rơi xuống\">\n  <rect x=\"0\" y=\"0\" width=\"320\" height=\"185\" rx=\"14\" class=\"svg-bg\"/>\n  <line x1=\"15\" y1=\"155\" x2=\"305\" y2=\"155\" class=\"svg-ground\" stroke-width=\"3\"/>\n  <!-- First drop (only once!) -->\n  <line x1=\"40\" y1=\"30\" x2=\"40\" y2=\"155\" class=\"svg-accent-stroke\" stroke-width=\"3\"/>\n  <circle cx=\"40\" cy=\"30\" r=\"8\" class=\"svg-accent-fill\"/>\n  <text x=\"16\" y=\"18\" class=\"svg-accent-txt\">h₀ (1 lần!)</text>\n  <!-- Bounce 1 (up & down) -->\n  <path d=\"M 40 155 Q 75 68 110 155\" fill=\"none\" class=\"svg-teal-stroke\" stroke-width=\"2.5\"/>\n  <circle cx=\"75\" cy=\"72\" r=\"5\" class=\"svg-teal-fill\"/>\n  <text x=\"56\" y=\"60\" class=\"svg-teal-txt\">h₁ (×2!)</text>\n  <!-- Bounce 2 -->\n  <path d=\"M 110 155 Q 140 94 170 155\" fill=\"none\" class=\"svg-teal-stroke\" stroke-width=\"2.5\"/>\n  <circle cx=\"140\" cy=\"96\" r=\"4.5\" class=\"svg-teal-fill\"/>\n  <text x=\"122\" y=\"84\" class=\"svg-teal-txt\">h₂ (×2!)</text>\n  <!-- Bounce 3 -->\n  <path d=\"M 170 155 Q 195 112 220 155\" fill=\"none\" class=\"svg-teal-stroke\" stroke-width=\"2.2\"/>\n  <text x=\"179\" y=\"106\" class=\"svg-teal-txt\">h₃</text>\n  <!-- Bounce 4 -->\n  <path d=\"M 220 155 Q 240 126 260 155\" fill=\"none\" class=\"svg-teal-stroke\" stroke-width=\"2\"/>\n  <path d=\"M 260 155 Q 275 136 290 155\" fill=\"none\" class=\"svg-teal-stroke\" stroke-width=\"1.5\" stroke-dasharray=\"2,2\"/>\n  <text x=\"16\" y=\"174\" class=\"svg-lbl-sm\">Nhịp đầu chỉ RƠI (1 lần) • Các nhịp sau đều NẢY LÊN + RƠI XUỐNG (2 lần)</text>\n</svg>",
+      "standard": "Nếu thả từ độ cao <b>h₀</b>, mỗi lần nảy lên bằng <b>q</b> lần độ cao trước (0 &lt; q &lt; 1):<br>Tổng các độ cao nảy lên tạo thành CSN lùi vô hạn: <code>h₁ + h₂ + ... = <span class=\"frac\"><span class=\"num\">h₀·q</span><span class=\"den\">1 − q</span></span></code>.<br><b>Tổng quãng đường cả đời quả bóng:</b><br><code>S = h₀ + 2 · <span class=\"frac\"><span class=\"num\">h₀·q</span><span class=\"den\">1 − q</span></span></code> (hoặc thu gọn siêu nhanh: <code>S = h₀ · <span class=\"frac\"><span class=\"num\">1 + q</span><span class=\"den\">1 − q</span></span></code>).",
+      "trap": "Bẫy 1: Quên nhân 2 các nhịp sau (chỉ tính rơi xuống mà quên lúc nảy lên).<br>Bẫy 2: Lại nhân 2 luôn cả h₀ ban đầu (bóng có bay lên từ đất tới tay bạn đâu!).",
+      "questions": [
+        {
+          "id": "q7_1",
+          "type": "short",
+          "source": "Đề 1 · P.IV Câu 4",
+          "prompt": "Bóng bàn thả từ độ cao 8 m, mỗi lần nảy cao bằng 2/3 lần trước. Tính tổng quãng đường đến khi dừng hẳn (mét). (Chỉ nhập số)",
+          "answerText": [
+            "40"
+          ],
+          "hints": [
+            "Nhịp thả đầu đi 8 m (1 lần). Nhịp nảy đầu lên cao 8 × 2/3 = 16/3 m.",
+            "Dùng công thức siêu nhanh: S = h₀ × (1 + q) / (1 − q) với h₀ = 8, q = 2/3."
+          ],
+          "explain": "S = 8 + 2 × (8·2/3) / (1 − 2/3) = 8 + 2 × (16/3) / (1/3) = 8 + 32 = 40 m. Dùng mẹo gọn: 8 × (5/3)/(1/3) = 8 × 5 = 40 m!"
+        },
+        {
+          "id": "q7_2",
+          "type": "short",
+          "source": "Đề 2 · P.IV Câu 4",
+          "prompt": "Bóng tennis thả từ độ cao 15 m, mỗi lần nảy cao bằng 3/5 lần trước. Tổng quãng đường quả bóng đi được là bao nhiêu mét?",
+          "answerText": [
+            "60"
+          ],
+          "hints": [
+            "1 + 3/5 = 8/5; 1 − 3/5 = 2/5.",
+            "Nhân h₀ = 15 với (8/5 ÷ 2/5) = 4."
+          ],
+          "explain": "S = 15 + 2 × (15·3/5) / (1 − 3/5) = 15 + 2 × 9 / 0,4 = 15 + 45 = 60 m!"
+        },
+        {
+          "id": "q7_3",
+          "type": "mcq",
+          "source": "Đề 3 & 4 · P.IV Câu 4",
+          "prompt": "Bóng cao su (Đề 3) thả từ 12 m và bóng rổ (Đề 4) thả từ 10 m, cả hai đều có hệ số nảy q = 3/4. Bộ đôi đáp án tổng quãng đường lần lượt là:",
+          "options": [
+            "48 m và 40 m",
+            "84 m và 70 m",
+            "96 m và 80 m",
+            "36 m và 30 m"
+          ],
+          "answer": 1,
+          "hints": [
+            "Với q = 3/4, tính hệ số (1 + q)/(1 − q) = (7/4)/(1/4) = 7!",
+            "Chỉ cần lấy độ cao ban đầu nhân 7!"
+          ],
+          "explain": "Với q = 3/4: S = h₀ × (1 + 3/4)/(1 − 3/4) = 7·h₀. Vậy 12 m → 84 m; 10 m → 70 m!",
+          "explainWrong": {
+            "0": "48 và 40 là do bạn QUÊN nhân 2 các nhịp nảy (chỉ lấy h₀/(1−q) = 4·h₀).",
+            "2": "96 và 80 là do bạn nhân 2 nhầm cả độ cao thả ban đầu h₀!",
+            "3": "36 và 30 mới chỉ là quãng đường đi xuống của các nhịp nảy sau (chưa cộng h₀ và lúc nảy lên)."
+          }
+        },
+        {
+          "id": "q7_4",
+          "type": "scenario",
+          "source": "Câu AI tạo để hiểu sâu",
+          "prompt": "Thay vì thả rơi từ trên cao xuống, một người ĐÁ QUẢ BÓNG TỪ MẶT ĐẤT thẳng lên trời tới độ cao h₀ = 10 m rồi để nó tự nảy vô hạn (q = 3/4). Tổng quãng đường mới so với bài thả rơi (70 m) thay đổi thế nào?",
+          "options": [
+            "Giảm đi 10 m (còn 60 m)",
+            "Giữ nguyên 70 m",
+            "Tăng thêm 10 m (thành 80 m) vì thêm 1 lần bay lên h₀ ban đầu",
+            "Tăng gấp đôi thành 140 m"
+          ],
+          "answer": 2,
+          "hints": [
+            "So với việc thả từ độ cao 10 m, cú đá từ mặt đất đi thêm đoạn nào ở ngay đầu?",
+            "Nó phải bay lên 10 m trước rồi mới rơi xuống 10 m!"
+          ],
+          "explain": "Rất sắc! Khi đá từ đất lên, quả bóng đi thêm 1 lượt LÊN 10 m trước khi rơi xuống giống bài cũ ⇒ 70 + 10 = 80 m (= 2·h₀/(1−q)).",
+          "explainWrong": {
+            "0": "Đi thêm quãng bay lên chứ không bớt đi.",
+            "1": "Phải cộng thêm đoạn bay lên từ đất lên độ cao 10 m.",
+            "3": "Các nhịp nảy sau vẫn y như cũ, chỉ nhịp đầu tiên được nhân đôi thôi."
+          }
+        }
+      ]
+    },
+    {
+      "id": "L8",
+      "order": 8,
+      "title": "Thống kê ghép nhóm: Giá trị đại diện, Trung vị & Q₃",
+      "duration": "4 phút",
+      "goal": "Tính cực nhanh Giá trị đại diện, xác định Nhóm chứa trung vị Mₑ và tính chuẩn mốc Top 25% (tứ phân vị Q₃).",
+      "whyPrev": "Phần này chiếm tới 1,0 điểm (P.I Câu 7, 8 + P.III Câu 4) trên cả 4 đề — dễ nhớ hơn cả hình học!",
+      "examRef": "Đề 1–4 · P.I Câu 7,8 · P.III Câu 4",
+      "eli5": "Khi bảng ghi khoảng <code>[52; 58)</code> nghĩa là ta chỉ biết học sinh nặng đâu đó giữa 52 và 58 kg, nên ta cử <strong>điểm nằm chính giữa (55 kg)</strong> làm “đại diện”.<br>Còn khi <strong>40 học sinh</strong> xếp hàng theo thứ tự tăng dần:<br>• Bạn đứng chính giữa hàng (vị trí thứ <strong>20</strong>) là <strong>Trung vị (Mₑ)</strong>.<br>• Người chặn cửa nhóm <strong>25% cao nhất / dài nhất</strong> đứng ở vị trí thứ <strong>30</strong> (vì 3/4 của 40 là 30) — đó là <strong>Tứ phân vị thứ 3 (Q₃)</strong>!",
+      "svg": "<svg viewBox=\"0 0 320 155\" class=\"diagram-svg\" aria-label=\"Chia 40 học sinh thành 4 phần để tìm Trung vị và Q3\">\n  <rect x=\"0\" y=\"0\" width=\"320\" height=\"155\" rx=\"14\" class=\"svg-bg\"/>\n  <text x=\"20\" y=\"25\" class=\"svg-lbl-sm\">Xếp hàng N = 40 bạn từ ít → nhiều:</text>\n  <!-- Bar 100% -->\n  <rect x=\"20\" y=\"42\" width=\"70\" height=\"36\" rx=\"4\" class=\"svg-bar-1\"/>\n  <rect x=\"92\" y=\"42\" width=\"70\" height=\"36\" rx=\"4\" class=\"svg-bar-1\"/>\n  <rect x=\"164\" y=\"42\" width=\"70\" height=\"36\" rx=\"4\" class=\"svg-bar-2\"/>\n  <rect x=\"236\" y=\"42\" width=\"64\" height=\"36\" rx=\"4\" class=\"svg-bar-3\"/>\n  <text x=\"41\" y=\"65\" class=\"svg-lbl-bar\">25%</text>\n  <text x=\"113\" y=\"65\" class=\"svg-lbl-bar\">25%</text>\n  <text x=\"185\" y=\"65\" class=\"svg-lbl-bar\">25%</text>\n  <text x=\"247\" y=\"65\" class=\"svg-lbl-bar\">TOP 25%</text>\n  <!-- Markers -->\n  <line x1=\"163\" y1=\"80\" x2=\"163\" y2=\"108\" class=\"svg-teal-stroke\" stroke-width=\"2.5\"/>\n  <text x=\"115\" y=\"122\" class=\"svg-teal-txt\">Mₑ (N/2 = 20)</text>\n  <text x=\"118\" y=\"136\" class=\"svg-lbl-sm\">Trung vị</text>\n  <line x1=\"235\" y1=\"80\" x2=\"235\" y2=\"108\" class=\"svg-accent-stroke\" stroke-width=\"2.5\"/>\n  <text x=\"208\" y=\"122\" class=\"svg-accent-txt\">Q₃ (3N/4 = 30)</text>\n  <text x=\"210\" y=\"136\" class=\"svg-lbl-sm\">Mốc 25% cao nhất</text>\n</svg>",
+      "standard": "• <b>Giá trị đại diện</b> của nhóm [a; b): <code>c = <span class=\"frac\"><span class=\"num\">a + b</span><span class=\"den\">2</span></span></code>.<br>• <b>Nhóm chứa trung vị Mₑ</b>: tính tần số tích lũy (cộng dồn từ trái sang phải). Nhóm ĐẦU TIÊN đạt mức ≥ <b><span class=\"frac\"><span class=\"num\">N</span><span class=\"den\">2</span></span></b> (với N=40 là ≥ 20) chính là nhóm chứa trung vị.<br>• <b>Tứ phân vị Q₃ (mốc ít nhất của nhóm 25% cao nhất):</b><br>Tìm nhóm đầu tiên có cộng dồn ≥ <b><span class=\"frac\"><span class=\"num\">3N</span><span class=\"den\">4</span></span></b> (với N=40 là ≥ 30). Áp dụng:<br><code>Q₃ = u<sub>m</sub> + <span class=\"frac\"><span class=\"num\">3N/4 − C</span><span class=\"den\">n<sub>m</sub></span></span> · (u<sub>m+1</sub> − u<sub>m</sub>)</code><br><em>(C là cộng dồn ngay TRƯỚC nhóm chứa Q₃; nₘ là số học sinh của nhóm chứa Q₃).</em>",
+      "trap": "Bẫy 1: Nhầm <strong>giá trị đại diện</strong> với <strong>độ rộng nhóm</strong> (b − a). Ví dụ [52; 58) có đại diện là 55, KHÔNG phải 6!<br>Bẫy 2: Thấy “nhóm 25% nhiều nhất” lại dùng Q₁ (25% từ dưới lên). Nhớ: 25% CAO NHẤT nằm ở cuối hàng (vượt qua 75% phía dưới = 3N/4)!",
+      "questions": [
+        {
+          "id": "q8_1",
+          "type": "mcq",
+          "source": "Đề 1 & 4 · P.I Câu 7",
+          "prompt": "Giá trị đại diện của nhóm tuổi thọ bóng đèn [1200; 1400) là bao nhiêu?",
+          "options": [
+            "1200",
+            "1400",
+            "200",
+            "1300"
+          ],
+          "answer": 3,
+          "hints": [
+            "Lấy con số nằm ĐÚNG CHÍNH GIỮA 1200 và 1400.",
+            "(1200 + 1400) ÷ 2 = ?"
+          ],
+          "explain": "(1200 + 1400) / 2 = 1300 giờ. (Tương tự Đề 1: [52; 58) → 55; Đề 2: [156; 162) → 159; Đề 3: [24; 28) → 26.)",
+          "explainWrong": {
+            "0": "1200 chỉ là đầu mút trái của nhóm.",
+            "1": "1400 chỉ là đầu mút phải của nhóm.",
+            "2": "Bẫy! 200 là ĐỘ DÀI nhóm (1400 − 1200), không phải giá trị đại diện!"
+          }
+        },
+        {
+          "id": "q8_2",
+          "type": "mcq",
+          "source": "Đề 2 · P.I Câu 8",
+          "prompt": "Thời gian dùng Internet của 40 HS: [0;4): 5 HS | [4;8): 8 HS | [8;12): 6 HS | [12;16): 12 HS | [16;20): 9 HS. Nhóm chứa trung vị là:",
+          "options": [
+            "[4; 8)",
+            "[8; 12)",
+            "[12; 16)",
+            "[16; 20)"
+          ],
+          "answer": 2,
+          "hints": [
+            "N = 40 ⇒ cần chạm mốc N/2 = 20.",
+            "Cộng dồn từ trái qua: 5 → 13 → 19 (CHƯA đủ 20!) → 31 (VƯỢT 20 rồi!)."
+          ],
+          "explain": "Cộng dồn hết nhóm [8;12) mới là 5 + 8 + 6 = 19 (thiếu 1 bạn nữa mới tới vị trí 20!). Sang nhóm [12;16) cộng dồn lên 31 ≥ 20 ⇒ nhóm chứa trung vị là [12; 16)!",
+          "explainWrong": {
+            "0": "Mới có 5 + 8 = 13 học sinh.",
+            "1": "Suýt đúng — bẫy kinh điển! 5 + 8 + 6 = 19 < 20, vẫn thiếu đúng 1 bạn!",
+            "3": "Mốc 20 đã nằm trọn trong nhóm trước đó rồi."
+          }
+        },
+        {
+          "id": "q8_3",
+          "type": "tf",
+          "source": "Câu AI tạo để hiểu sâu",
+          "prompt": "ĐÚNG hay SAI: “Nhóm chứa trung vị lúc nào cũng là nhóm có cột tần số (số học sinh) đông nhất.”",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "answer": 1,
+          "hints": [
+            "Giả sử lớp 40 bạn: 25 bạn học 0–1 giờ, 15 bạn học 2–3 giờ. Trung vị rơi vào đâu? Còn nếu 10 bạn học [0;1), 10 bạn [1;2), 15 bạn [4;5)...",
+            "Nhóm đông nhất là nhóm chứa MỐT (Mode), KHÔNG phải lúc nào cũng là trung vị!"
+          ],
+          "explain": "SAI! Nhóm đông nhất là nhóm chứa Mốt (Mo). Trung vị dựa vào vị trí giữa (50% dữ liệu) — ví dụ nếu 18 bạn học [0;1), 2 bạn học [1;2), và 20 bạn học [2;3) thì trung vị (bạn thứ 20) rơi vào [1;2) vốn là nhóm ít người nhất!",
+          "explainWrong": {
+            "0": "Chưa trúng lắm! Chỉ tính cộng dồn đạt N/2, không phải cứ nhìn cột số to nhất mà khoanh!"
+          }
+        },
+        {
+          "id": "q8_4",
+          "type": "short",
+          "source": "Đề 1 · P.III Câu 4",
+          "prompt": "Quãng đường chạy (40 HS): [0;5): 5 | [5;10): 9 | [10;15): 12 | [15;20): 10 | [20;25): 4. Nhóm 25% chạy dài nhất cần chạy ít nhất bao nhiêu km?",
+          "answerText": [
+            "17",
+            "17.0",
+            "17,0"
+          ],
+          "hints": [
+            "Top 25% nghĩa là vượt qua 75% lớp: 3N/4 = 30. Cộng dồn: 5 → 14 → 26 → 36 (chứa ở [15; 20)).",
+            "Q₃ = 15 + [(30 − 26) / 10] × (20 − 15)."
+          ],
+          "explain": "C = 26, nₘ = 10, độ rộng = 5. Q₃ = 15 + (4/10)×5 = 15 + 2 = 17,0 km!"
+        },
+        {
+          "id": "q8_5",
+          "type": "short",
+          "source": "Đề 2 · P.III Câu 4",
+          "prompt": "Dùng điện thoại (40 HS): [0;30): 4 | [30;60): 9 | [60;90): 15 | [90;120): 8 | [120;150): 4. Nhóm 25% dùng nhiều nhất dùng ít nhất bao nhiêu phút? (Làm tròn 1 chữ số thập phân)",
+          "answerText": [
+            "97.5",
+            "97,5"
+          ],
+          "hints": [
+            "Cộng dồn tới 30: 4 → 13 → 28 → 36. Vậy rơi vào nhóm [90; 120).",
+            "Q₃ = 90 + [(30 − 28) / 8] × 30."
+          ],
+          "explain": "C = 28, nₘ = 8, độ rộng = 30. Q₃ = 90 + (2/8)×30 = 90 + 7,5 = 97,5 phút! (Ghi nhớ Đề 3: chi tiêu Q₃ = 120 + (3/9)×40 ≈ 133,3 nghìn đồng; Đề 4: số bước Q₃ = 8 + (4/10)×2 = 8,8 nghìn bước.)"
+        }
+      ]
+    },
+    {
+      "id": "L9",
+      "order": 9,
+      "title": "Hình học không gian: Song song, Giao tuyến & Tỉ số",
+      "duration": "5 phút",
+      "goal": "Làm chủ toàn bộ 4 câu P.I (Câu 9–12), P.II Câu 2 (hình thang), P.III Câu 1 (trọng tâm), và P.IV Câu 2 (Thales đảo).",
+      "whyPrev": "Đây là 'mỏ điểm' lớn nhất đề (chiếm gần 3 điểm!), nhưng thực ra 100% chỉ xoay quanh vài hình mẫu lặp đi lặp lại trong cả 4 đề!",
+      "examRef": "Đề 1–4 · P.I 9–12 · P.II 2 · P.III 1 · P.IV 2",
+      "eli5": "Đừng nhìn hình không gian như đống dây điện rối rắm — hãy tưởng tượng nó là <strong>một cái nhà nhiều tầng</strong>:<br>• <strong>Hình chiếu song song</strong> (Câu 9): Chiếu đèn dọc theo cột nhà MM' từ điểm P xuống nền nhà bên dưới ⇒ bóng rơi trúng chân cột <b>P'</b>.<br>• <strong>Hình hộp</strong> (Câu 10): Giống hộp giày — tường TRƯỚC song song tường SAU, tường TRÁI song song tường PHẢI, trần song song sàn.<br>• <strong>Giao tuyến</strong> (Câu 11): Chỗ 2 bức tường giao nhau là cái nẹp thẳng — chỉ cần tìm <b>2 điểm CHUNG</b> (1 điểm là đỉnh S, điểm còn lại nằm ngay trên đáy!).<br>• <strong>Tầng cắt song song</strong> (Câu 12 & P.IV Câu 2): Nếu cắt các cạnh bên xuất phát từ cùng 1 đỉnh ở <b>CÙNG 1 tỉ lệ</b> (ví dụ trung điểm 1:1 hay tỉ lệ 3:1) thì mặt cắt song song y hệt mặt đối diện!<br>• <strong>Mẹo trọng tâm (P.III Câu 1)</strong>: Trong tam giác có trọng tâm G/I, cứ vẽ mặt song song qua I cắt cạnh đáy từ đỉnh đối diện → tỉ số luôn là <b>2/3 (≈ 0,67)</b> tính từ đỉnh đó, hoặc <b>1/3 (≈ 0,33)</b> nếu đề hỏi ngược từ đầu kia!",
+      "svg": "<svg viewBox=\"0 0 320 190\" class=\"diagram-svg\" aria-label=\"Hình chóp và mặt phẳng song song qua trung điểm\">\n  <rect x=\"0\" y=\"0\" width=\"320\" height=\"190\" rx=\"14\" class=\"svg-bg\"/>\n  <!-- Base ABCD -->\n  <polygon points=\"60,152 135,168 265,148 195,124\" fill=\"none\" class=\"svg-axis\" stroke-width=\"1.8\" stroke-dasharray=\"4,3\"/>\n  <line x1=\"60\" y1=\"152\" x2=\"135\" y2=\"168\" class=\"svg-circle\" stroke-width=\"2.2\"/>\n  <line x1=\"135\" y1=\"168\" x2=\"265\" y2=\"148\" class=\"svg-circle\" stroke-width=\"2.2\"/>\n  <!-- Pyramid edges from S(155, 22) -->\n  <line x1=\"155\" y1=\"22\" x2=\"60\" y2=\"152\" class=\"svg-circle\" stroke-width=\"2\"/>\n  <line x1=\"155\" y1=\"22\" x2=\"135\" y2=\"168\" class=\"svg-circle\" stroke-width=\"2\"/>\n  <line x1=\"155\" y1=\"22\" x2=\"265\" y2=\"148\" class=\"svg-circle\" stroke-width=\"2\"/>\n  <line x1=\"155\" y1=\"22\" x2=\"195\" y2=\"124\" class=\"svg-axis\" stroke-width=\"1.6\" stroke-dasharray=\"4,3\"/>\n  <!-- Midpoint triangle IJK -->\n  <polygon points=\"107.5,87 145,95 210,85\" class=\"svg-plane-fill\" stroke-width=\"2\"/>\n  <circle cx=\"107.5\" cy=\"87\" r=\"4\" class=\"svg-accent-fill\"/>\n  <circle cx=\"145\" cy=\"95\" r=\"4\" class=\"svg-accent-fill\"/>\n  <circle cx=\"210\" cy=\"85\" r=\"4\" class=\"svg-accent-fill\"/>\n  <!-- Labels -->\n  <text x=\"150\" y=\"16\" class=\"svg-lbl-sm\">S</text>\n  <text x=\"45\" y=\"156\" class=\"svg-lbl-sm\">M</text>\n  <text x=\"130\" y=\"182\" class=\"svg-lbl-sm\">N</text>\n  <text x=\"270\" y=\"152\" class=\"svg-lbl-sm\">P</text>\n  <text x=\"198\" y=\"121\" class=\"svg-lbl-sm\">Q</text>\n  <text x=\"90\" y=\"84\" class=\"svg-accent-txt\">I</text>\n  <text x=\"136\" y=\"110\" class=\"svg-accent-txt\">J</text>\n  <text x=\"217\" y=\"83\" class=\"svg-accent-txt\">K</text>\n  <text x=\"18\" y=\"34\" class=\"svg-teal-txt\">(IJK) ∥ (MNPQ)</text>\n  <text x=\"18\" y=\"50\" class=\"svg-lbl-sm\">3 trung điểm → cùng 1 \"tầng\"</text>\n</svg>",
+      "standard": "• <b>(d) ∥ (P)</b>: d ⊄ (P) và d song song với 1 đường nằm trong (P).<br>• <b>(P) ∥ (Q)</b>: mặt (P) chứa 2 đường cắt nhau cùng song song với (Q).<br>• <b>Đề 1–4 P.II Câu 2 (hình thang đáy lớn = 2 đáy nhỏ):</b><br>  - a) Đường trung bình PQ ∥ EF ∥ GH → <b>ĐÚNG</b>.<br>  - b) PQ ∥ GH ⊂ (SGH) → PQ ∥ (SGH) → <b>ĐÚNG</b>.<br>  - c) Cạnh bên (EH) hoặc đường chéo (AC) luôn CẮT mặt đối diện trong đáy → <b>SAI</b>.<br>  - d) Đề 1: <code><span class=\"frac\"><span class=\"num\">PJ</span><span class=\"den\">EF</span></span> = <span class=\"frac\"><span class=\"num\">3</span><span class=\"den\">4</span></span> ≠ 1</code> (<b>SAI</b>); Đề 2 & 3: EI ∥ PQ ⇒ ∥ (SPQ) (<b>ĐÚNG</b>); Đề 4: (MBI) ∥ (SCD) vì MI ∥ SD và BI ∥ CD (<b>ĐÚNG</b>).<br>• <b>Đề 1–4 P.III Câu 1 (hình bình hành + trọng tâm I):</b><br>  - Đề 1 (MK/MP), Đề 2 (EK/EG), Đề 3 (AK/AC) đều bằng <b><span class=\"frac\"><span class=\"num\">2</span><span class=\"den\">3</span></span> ≈ 0,67</b>.<br>  - Đề 4 hỏi ngược (MJ/MK) nên bằng <b><span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">3</span></span> ≈ 0,33</b>!<br>• <b>Đề 1–4 P.IV Câu 2 (Thales đảo):</b> Tỉ số bằng nhau ở 3 cạnh xuất phát từ cùng 1 đỉnh (F, M, P, C) ⇒ 2 cặp cạnh song song ⇒ 2 mặt phẳng song song.",
+      "trap": "<strong>Bẫy ác nhất toàn đề ở P.III Câu 1:</strong> Đề 1, 2, 3 hỏi tỉ số tính TỪ đỉnh chung (ra <code>0,67</code>), nhưng <strong>Đề 4 đảo đầu mút hỏi MJ/MK</strong> nên đáp án là <code>0,33</code>! Quá quen tay làm theo đề trước là mất ngay 0,5 điểm!",
+      "questions": [
+        {
+          "id": "q9_1",
+          "type": "mcq",
+          "source": "Đề 1–4 · P.I Câu 9",
+          "prompt": "Cho lăng trụ tứ giác MNPQ.M'N'P'Q'. Hình chiếu song song của điểm P lên mặt phẳng (M'N'P'Q') theo phương đường thẳng MM' là điểm nào?",
+          "options": [
+            "M'",
+            "N'",
+            "P'",
+            "Q'"
+          ],
+          "answer": 2,
+          "hints": [
+            "Các cột trụ MM', NN', PP', QQ' của lăng trụ đều SONG SONG với nhau.",
+            "Kéo thẳng một tia từ P song song với cột MM' thì đi dọc theo cạnh nào xuống đáy dưới?"
+          ],
+          "explain": "Vì PP' ∥ MM' và P' nằm trên mặt đáy (M'N'P'Q'), nên bóng của P rơi đúng vào P'! (Tương tự Đề 2: H→H'; Đề 3: Q→Q'; Đề 4: D→D'.)",
+          "explainWrong": {
+            "0": "M' là chân cột của M, không phải của P.",
+            "1": "N' là chân cột của N.",
+            "3": "Q' là chân cột của Q."
+          }
+        },
+        {
+          "id": "q9_2",
+          "type": "mcq",
+          "source": "Đề 1 & 4 · P.I Câu 10",
+          "prompt": "Cho hình hộp ABCD.A'B'C'D'. Mặt phẳng (ADD'A') song song với mặt phẳng nào sau đây?",
+          "options": [
+            "(BCC'B')",
+            "(ABCD)",
+            "(ABB'A')",
+            "(A'B'C'D')"
+          ],
+          "answer": 0,
+          "hints": [
+            "Tưởng tượng hộp giày! (ADD'A') là bức tường bên trái.",
+            "Mặt nào KHÔNG có chung bất kỳ chữ cái (A, D, A', D') nào với nó?"
+          ],
+          "explain": "Mẹo siêu nhanh cho hình hộp: mặt đối diện song song là mặt KHÔNG chung đỉnh nào với mặt đang xét! (ADD'A') đối diện (BCC'B').",
+          "explainWrong": {
+            "1": "Chung cạnh AD nên cắt nhau.",
+            "2": "Chung cạnh AA' nên cắt nhau.",
+            "3": "Chung cạnh A'D' nên cắt nhau."
+          }
+        },
+        {
+          "id": "q9_3",
+          "type": "mcq",
+          "source": "Đề 1–4 · P.I Câu 11",
+          "prompt": "Cho hình chóp S.EFG. Lấy điểm K nằm giữa E và G. Giao tuyến của hai mặt phẳng (SFK) và (SEG) là:",
+          "options": [
+            "EF",
+            "FK",
+            "SG",
+            "SK"
+          ],
+          "answer": 3,
+          "hints": [
+            "Điểm chung đầu tiên thấy ngay trong tên hai mặt: chữ S.",
+            "K nằm giữa E và G nên K thuộc đoạn EG ⊂ (SEG), mà K lại có mặt trong (SFK)!"
+          ],
+          "explain": "Hai điểm chung phân biệt là S và K ⇒ giao tuyến chính là SK! (Mẹo nhìn nhanh: S là chung, điểm K nằm trên cạnh EG cũng thuộc (SEG) nên nối S với K!)",
+          "explainWrong": {
+            "0": "F không nằm trong (SEG) nên EF không phải giao tuyến.",
+            "1": "F không nằm trong (SEG).",
+            "2": "G không nằm trong (SFK) vì K chỉ nằm giữa E và G."
+          }
+        },
+        {
+          "id": "q9_4",
+          "type": "mcq",
+          "source": "Đề 1–4 · P.I Câu 12",
+          "prompt": "Cho hình chóp S.MNPQ. Gọi I, J, K lần lượt là trung điểm của SM, SN, SP. Mặt phẳng (IJK) song song với mặt nào?",
+          "options": [
+            "(SMQ)",
+            "(MNPQ)",
+            "(SMN)",
+            "(SNP)"
+          ],
+          "answer": 1,
+          "hints": [
+            "3 điểm I, J, K giống như bạn dùng dao cắt ngang ở ĐÚNG ĐỘ CAO GIỮA của hình chóp.",
+            "Nhát cắt ngang song song với mặt nào của hình chóp?"
+          ],
+          "explain": "IJ là đường trung bình ΔSMN ⇒ IJ ∥ MN; JK ∥ NP. Hai đường cắt nhau song song với mặt đáy nên (IJK) ∥ (MNPQ)!",
+          "explainWrong": {
+            "0": "(SMQ) chứa cạnh SM nên cắt (IJK) tại I.",
+            "2": "(SMN) chứa cả hai điểm I và J.",
+            "3": "(SNP) chứa cả hai điểm J và K."
+          }
+        },
+        {
+          "id": "q9_5",
+          "type": "tf",
+          "source": "Đề 1 · P.II Câu 2c & 2d",
+          "prompt": "Hình chóp S.EFGH có đáy hình thang (EF ∥ GH, EF = 2GH). P, Q là trung điểm SE, SF; K là trọng tâm ΔSFG; J = HK ∩ (SEF). Đúng hay Sai: “Cả EH ∥ (SFG) VÀ tỉ số PJ/EF = 1 đều đúng.”",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "answer": 1,
+          "hints": [
+            "Xem đáy hình thang: hai đáy là EF và GH song song, còn EH và FG là hai cạnh BÊN (có song song không?).",
+            "EH cắt FG tại 1 điểm nằm trong (SFG) nên EH cắt (SFG)! Ngoài ra PJ/EF thật ra chỉ bằng 3/4 (= 0,75)."
+          ],
+          "explain": "SAI cả hai vế! (1) EH là cạnh bên hình thang nên kéo dài sẽ cắt FG ⊂ (SFG), không thể song song (SFG); (2) Trong mặt phụ chứa HK, tính theo tỉ lệ trọng tâm cho ra PJ/EF = 3/4 = 0,75 ≠ 1!",
+          "explainWrong": {
+            "0": "Bạn bị nhầm cạnh bên hình thang là song song nhau rồi! Chỉ 2 đáy EF và GH mới song song."
+          }
+        },
+        {
+          "id": "q9_6",
+          "type": "short",
+          "source": "Đề 4 · P.III Câu 1 (Coi chừng bẫy ngược!)",
+          "prompt": "Chóp S.KLMN đáy hình bình hành. I là trọng tâm ΔSKL, J thuộc KM sao cho IJ ∥ (SMN). Đề 4 hỏi tỉ số MJ / MK (làm tròn 2 chữ số thập phân)?",
+          "answerText": [
+            "0.33",
+            "0,33"
+          ],
+          "hints": [
+            "Gọi O là giao điểm chéo (hoặc gọi E là trung điểm KL). Đường SE chia SI/SE = 2/3.",
+            "Mặt phẳng qua I song song (SMN) cắt đoạn KM tại J cho ra KJ/KM = 2/3. Đọc kỹ đề hỏi MJ/MK chứ không phải KJ/KM!"
+          ],
+          "explain": "Từ K sang M: vì I là trọng tâm ΔSKL nên SI/SE = 2/3 ⇒ qua phép chiếu song song (SMN) ta có KJ/KM = 2/3 ≈ 0,67. Do đó MJ/MK = 1 − 2/3 = 1/3 ≈ 0,33! (Còn Đề 1, 2, 3 đều hỏi phía từ đầu có trọng tâm nên là 0,67!)"
+        },
+        {
+          "id": "q9_7",
+          "type": "short",
+          "source": "Đề 1–4 · P.IV Câu 2",
+          "prompt": "Cho hình chóp S.DEF. Lấy I ∈ SF, J ∈ DF, K ∈ EF sao cho SI/IF = DJ/JF = EK/KF = 3. Khi đó chứng minh (IJK) ∥ (SDE) cần dùng định lí nổi tiếng nào để chứng minh IJ ∥ SD và JK ∥ DE?",
+          "openEnded": true,
+          "sampleAnswer": "Dùng định lí Thales đảo trong ΔFSD (vì FI/IS = FJ/JD = 1/3 ⇒ IJ ∥ SD) và trong ΔFDE (vì FJ/JD = FK/KE = 1/3 ⇒ JK ∥ DE). Có 2 đường cắt nhau IJ, JK nằm trong (IJK) cùng song song với (SDE) nên (IJK) ∥ (SDE).",
+          "hints": [
+            "Trong một tam giác, nếu một đường chia 2 cạnh theo cùng tỉ lệ thì nó song song với cạnh còn lại — đó là định lí gì?",
+            "Liệt kê 2 cặp cạnh song song cắt nhau để suy ra 2 mặt phẳng song song."
+          ],
+          "explain": "Rất gọn! Đề 1–4 P.IV Câu 2 đều y hệt nhau (chỉ đổi đỉnh chung F, M, P, C và tỉ lệ 3, 4, 2, 2): chỉ cần áp dụng định lí Thales đảo 2 lần rồi kết luận 2 mặt phẳng song song!"
+        }
+      ]
+    }
+  ]
+};
+
+// =====================================================================
+// KHỞI TẠO TRẠNG THÁI & LƯU TRỮ LOCALSTORAGE
+// =====================================================================
+const STORAGE_KEY = "toan11_ck1_matgoc_v1";
+
+function createDefaultState() {
+  return {
+    theme: "light",
+    theoryView: "parallel", // 'eli5' | 'parallel' | 'std'
+    currentLessonId: APP_DATA.lessons[0].id,
+    // per question: { attempts, wrongCount, luckyCount, lastWrongChoice, lastCorrect, lastConfidence, streakSure }
+    qStats: {},
+    // active weaknesses map: questionId -> { reason: 'wrong'|'lucky', wrongAnswerLabel, addedAt, streakSure }
+    weakQuestions: {},
+    // unclear theory notes: lessonId -> { unclear: bool, note: string, updatedAt }
+    lessonNotes: {},
+    // visited lessons
+    visitedLessons: {},
+    // flashcard box (1 = cần lặp lại, 2 = khá nhớ, 3 = rất nhớ)
+    fcBoxes: {}
+  };
+}
+
+let state = loadState();
+let tempSelections = {};     // qid -> chosen option index or text
+let tempConfidence = {};     // qid -> 'guess' | 'unsure' | 'sure'
+let tempHintsShown = {};     // qid -> 0 | 1 | 2
+let tempFeedback = {};       // qid -> rendered feedback state
+let tempOpenRevealed = {};   // qid -> bool
+let promptMode = 1;
+let quickIds = [];
+let fcScope = "weak";
+let fcIndex = 0;
+let fcFlipped = false;
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return createDefaultState();
+    const parsed = JSON.parse(raw);
+    return Object.assign(createDefaultState(), parsed);
+  } catch (e) {
+    return createDefaultState();
+  }
+}
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+  updateWeakBadge();
+}
+
+// Lookup helper
+const ALL_QUESTIONS = [];
+const Q_MAP = {};
+const L_MAP = {};
+APP_DATA.lessons.forEach(l => {
+  L_MAP[l.id] = l;
+  l.questions.forEach(q => {
+    const item = Object.assign({}, q, { lessonId: l.id, lessonOrder: l.order, lessonTitle: l.title });
+    ALL_QUESTIONS.push(item);
+    Q_MAP[q.id] = item;
+  });
+});
+
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => el.classList.remove("show"), 2300);
+}
+
+function applyTheme() {
+  document.documentElement.setAttribute("data-theme", state.theme);
+  document.getElementById("themeBtn").textContent = state.theme === "dark" ? "☀️ Sáng" : "🌙 Tối";
+}
+function toggleTheme() {
+  state.theme = state.theme === "dark" ? "light" : "dark";
+  applyTheme();
+  saveState();
+}
+
+// =====================================================================
+// TÍNH TRẠNG THÁI CHẶNG & ĐIỂM YẾU
+// =====================================================================
+function getLessonStatus(lesson) {
+  const total = lesson.questions.length;
+  let answered = 0, mastered = 0, weakInLesson = 0;
+  lesson.questions.forEach(q => {
+    const st = state.qStats[q.id];
+    if (st && st.attempts > 0) answered++;
+    if (st && st.lastCorrect && st.lastConfidence === "sure" && !state.weakQuestions[q.id]) mastered++;
+    if (state.weakQuestions[q.id]) weakInLesson++;
+  });
+  const noteObj = state.lessonNotes[lesson.id];
+  const hasUnclear = noteObj && noteObj.unclear;
+  if (!state.visitedLessons[lesson.id] && answered === 0 && !hasUnclear) return { code: "new", label: "Chưa học", cls: "st-new" };
+  if (weakInLesson > 0 || hasUnclear) return { code: "weak", label: "Cần ôn lại", cls: "st-weak" };
+  if (mastered === total) return { code: "done", label: "Đã vững ✓", cls: "st-done" };
+  return { code: "doing", label: "Đang học", cls: "st-doing" };
+}
+
+function countAllWeakItems() {
+  const wq = Object.keys(state.weakQuestions).length;
+  const wn = Object.values(state.lessonNotes).filter(n => n && n.unclear).length;
+  return wq + wn;
+}
+
+function updateWeakBadge() {
+  document.getElementById("weakBadge").textContent = countAllWeakItems();
+}
+
+// =====================================================================
+// CHUYỂN TAB
+// =====================================================================
+function switchTab(tab) {
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+  document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+  document.getElementById("view-" + tab).classList.add("active");
+  if (tab === "roadmap") renderRoadmap();
+  if (tab === "study") renderLesson(state.currentLessonId);
+  if (tab === "weak") renderWeakView();
+  if (tab === "flash") renderFlashcards();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function openLesson(lessonId, focusQid) {
+  state.currentLessonId = lessonId;
+  state.visitedLessons[lessonId] = true;
+  saveState();
+  switchTab("study");
+  if (focusQid) {
+    setTimeout(() => {
+      const el = document.getElementById("qcard-" + focusQid);
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+    }, 120);
+  }
+}
+
+function openFirstUnfinished() {
+  for (const l of APP_DATA.lessons) {
+    const st = getLessonStatus(l);
+    if (st.code !== "done") { openLesson(l.id); return; }
+  }
+  openLesson(APP_DATA.lessons[0].id);
+}
+
+function navigateLesson(dir) {
+  const idx = APP_DATA.lessons.findIndex(l => l.id === state.currentLessonId);
+  const next = idx + dir;
+  if (next >= 0 && next < APP_DATA.lessons.length) openLesson(APP_DATA.lessons[next].id);
+}
+
+// =====================================================================
+// RENDER 1: LỘ TRÌNH HỌC (ROADMAP)
+// =====================================================================
+function renderRoadmap() {
+  const totalQ = ALL_QUESTIONS.length;
+  let masteredQ = 0, answeredQ = 0, totalWrong = 0, totalLucky = 0;
+  ALL_QUESTIONS.forEach(q => {
+    const st = state.qStats[q.id];
+    if (st) {
+      if (st.attempts > 0) answeredQ++;
+      if (st.lastCorrect && st.lastConfidence === "sure" && !state.weakQuestions[q.id]) masteredQ++;
+      totalWrong += st.wrongCount || 0;
+      totalLucky += st.luckyCount || 0;
+    }
+  });
+  const pct = totalQ ? Math.round((masteredQ / totalQ) * 100) : 0;
+  document.getElementById("overallPct").textContent = `${masteredQ}/${totalQ} câu vững (${pct}%)`;
+  document.getElementById("overallFill").style.width = pct + "%";
+
+  const doneLessons = APP_DATA.lessons.filter(l => getLessonStatus(l).code === "done").length;
+  document.getElementById("homeStats").innerHTML = `
+    <div class="stat-box"><div class="stat-val" style="color:var(--accent)">${doneLessons}/${APP_DATA.lessons.length}</div><div class="stat-lbl">Chặng đã vững</div></div>
+    <div class="stat-box"><div class="stat-val" style="color:var(--green)">${masteredQ}/${totalQ}</div><div class="stat-lbl">Câu đúng chắc chắn</div></div>
+    <div class="stat-box"><div class="stat-val" style="color:var(--rose)">${Object.keys(state.weakQuestions).length}</div><div class="stat-lbl">Điểm yếu cần vá</div></div>
+    <div class="stat-box"><div class="stat-val" style="color:var(--amber)">${totalLucky}</div><div class="stat-lbl">Lần bắt được "hiểu ảo"</div></div>
+  `;
+
+  document.getElementById("roadmapList").innerHTML = APP_DATA.lessons.map(l => {
+    const st = getLessonStatus(l);
+    let mCount = 0;
+    l.questions.forEach(q => {
+      const qs = state.qStats[q.id];
+      if (qs && qs.lastCorrect && qs.lastConfidence === "sure" && !state.weakQuestions[q.id]) mCount++;
+    });
+    const lp = Math.round((mCount / l.questions.length) * 100);
+    return `
+      <div class="lesson-tile">
+        <div class="tile-top">
+          <div style="flex:1; min-width:220px;">
+            <div style="display:flex; align-items:center;">
+              <span class="tile-num">${l.order}</span>
+              <span class="tile-title">${l.title}</span>
+            </div>
+            <div class="tile-meta">
+              <span>⏱️ ${l.duration}</span>
+              <span>📝 ${l.questions.length} câu hiểu sâu</span>
+              <span>📄 ${l.examRef}</span>
+            </div>
+          </div>
+          <span class="status-pill ${st.cls}">${st.label}</span>
+        </div>
+        <div style="font-size:0.93rem;"><b>Mục tiêu:</b> ${l.goal}</div>
+        <div class="progress-bar" style="height:6px;"><div class="progress-fill" style="width:${lp}%"></div></div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+          <button class="btn btn-primary btn-sm" onclick="openLesson('${l.id}')">${st.code === 'new' ? 'Bắt đầu học' : 'Vào học / Làm lại'}</button>
+          <button class="btn btn-soft btn-sm" onclick="toggleWhy('${l.id}')">🤔 Vì sao phải học chặng này trước?</button>
+          <span style="font-size:0.82rem; color:var(--muted); margin-left:auto;">${mCount}/${l.questions.length} câu vững</span>
+        </div>
+        <div class="why-box" id="why-${l.id}">${l.whyPrev}</div>
+      </div>
+    `;
+  }).join("");
+}
+
+function toggleWhy(lessonId) {
+  document.getElementById("why-" + lessonId).classList.toggle("open");
+}
+
+// =====================================================================
+// RENDER 2: CHI TIẾT BÀI HỌC & CÂU HỎI TƯƠNG TÁC
+// =====================================================================
+function setTheoryView(mode) {
+  state.theoryView = mode;
+  saveState();
+  renderLesson(state.currentLessonId);
+}
+
+function renderLesson(lessonId) {
+  const lesson = L_MAP[lessonId] || APP_DATA.lessons[0];
+  const idx = APP_DATA.lessons.findIndex(l => l.id === lesson.id);
+  document.getElementById("prevLessonBtn").disabled = idx <= 0;
+  document.getElementById("nextLessonBtn").disabled = idx >= APP_DATA.lessons.length - 1;
+
+  const noteObj = state.lessonNotes[lesson.id] || { unclear: false, note: "" };
+  const tv = state.theoryView || "parallel";
+  const showEli5 = tv === "eli5" || tv === "parallel";
+  const showStd = tv === "std" || tv === "parallel";
+
+  const st = getLessonStatus(lesson);
+
+  const html = `
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px; flex-wrap:wrap;">
+        <div>
+          <div style="font-size:0.82rem; font-weight:800; color:var(--accent); text-transform:uppercase;">Chặng ${lesson.order} / ${APP_DATA.lessons.length} · ${lesson.examRef}</div>
+          <h2 style="margin:4px 0 6px;">${lesson.title}</h2>
+          <div style="font-size:0.93rem; color:var(--muted);">⏱️ ${lesson.duration} · 🎯 ${lesson.goal}</div>
+        </div>
+        <span class="status-pill ${st.cls}">${st.label}</span>
+      </div>
+
+      <div class="mode-switch">
+        <button class="${tv==='eli5'?'active':''}" onclick="setTheoryView('eli5')">🌱 Chỉ ELI5</button>
+        <button class="${tv==='parallel'?'active':''}" onclick="setTheoryView('parallel')">↔️ Song song</button>
+        <button class="${tv==='std'?'active':''}" onclick="setTheoryView('std')">📘 Bản chuẩn thi</button>
+      </div>
+
+      <div class="theory-grid ${tv==='parallel'?'parallel':''}">
+        ${showEli5 ? `
+          <div class="theory-box box-eli5">
+            <span class="box-label" style="color:var(--teal);">🌱 Giải thích kiểu mất gốc (ELI5)</span>
+            <div>${lesson.eli5}</div>
+            ${lesson.svg || ""}
+          </div>` : ""}
+        ${showStd ? `
+          <div class="theory-box box-std">
+            <span class="box-label" style="color:var(--accent);">📘 Bản chuẩn theo đề (để đi thi/áp dụng)</span>
+            <div>${lesson.standard}</div>
+          </div>` : ""}
+      </div>
+
+      <div class="theory-box box-trap">
+        <span class="box-label" style="color:var(--amber);">⚠️ Bẫy hay sai nhất của người mới</span>
+        <div>${lesson.trap}</div>
+      </div>
+
+      <div class="unclear-panel">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:8px;">
+          <button class="btn btn-sm ${noteObj.unclear ? 'btn-amber' : 'btn-soft'}" onclick="toggleUnclear('${lesson.id}')">
+            ${noteObj.unclear ? '✅ Đã đưa vào Điểm yếu (bấm để bỏ)' : '❓ Chỗ này em vẫn chưa hiểu'}
+          </button>
+          <span style="font-size:0.82rem; color:var(--muted);">Gõ thắc mắc bên dưới để tự đưa vào Prompt hỏi lại AI</span>
+        </div>
+        <textarea id="note-${lesson.id}" rows="2" placeholder="Ví dụ: Em chưa hiểu tại sao cos(π/2 < x < π) lại âm..." oninput="updateLessonNote('${lesson.id}', this.value)">${escapeHtml(noteObj.note || "")}</textarea>
+      </div>
+    </div>
+
+    <h3 style="margin:20px 4px 10px;">🎮 Luyện ${lesson.questions.length} câu hỏi hiểu bản chất</h3>
+    <div id="lessonQuestions">
+      ${lesson.questions.map((q, qi) => renderQuestionCard(Q_MAP[q.id], qi + 1, "study")).join("")}
+    </div>
+  `;
+  document.getElementById("lessonContainer").innerHTML = html;
+}
+
+function toggleUnclear(lessonId) {
+  const cur = state.lessonNotes[lessonId] || { unclear: false, note: "" };
+  cur.unclear = !cur.unclear;
+  cur.updatedAt = new Date().toISOString();
+  state.lessonNotes[lessonId] = cur;
+  saveState();
+  showToast(cur.unclear ? "Đã ghi chặng này vào Sổ tay Điểm yếu!" : "Đã bỏ đánh dấu chưa hiểu!");
+  renderLesson(lessonId);
+}
+function updateLessonNote(lessonId, val) {
+  const cur = state.lessonNotes[lessonId] || { unclear: false, note: "" };
+  cur.note = val;
+  if (val.trim().length > 0) cur.unclear = true;
+  cur.updatedAt = new Date().toISOString();
+  state.lessonNotes[lessonId] = cur;
+  saveState();
+}
+
+// =====================================================================
+// RENDER CÂU HỎI (DÙNG CHUNG CHO HỌC BÀI & ÔN NHANH 5 CÂU)
+// =====================================================================
+function typeLabel(q) {
+  if (q.type === "tf") return "Đúng / Sai";
+  if (q.type === "scenario") return "Tình huống thực tế";
+  if (q.type === "short") return q.openEnded ? "Tự giải thích" : "Tự điền số";
+  return "Trắc nghiệm bản chất";
+}
+
+function renderQuestionCard(q, numLabel, context) {
+  const sel = tempSelections[q.id];
+  const conf = tempConfidence[q.id];
+  const hCount = tempHintsShown[q.id] || 0;
+  const fb = tempFeedback[q.id];
+  const wObj = state.weakQuestions[q.id];
+  const streak = wObj ? (wObj.streakSure || 0) : 0;
+
+  let bodyHtml = "";
+  if (q.type === "short" && !q.openEnded) {
+    bodyHtml = `
+      <input type="text" id="input-${q.id}" value="${sel !== undefined ? escapeHtml(String(sel)) : ''}"
+        placeholder="Nhập đáp số của bạn (ví dụ: 40 hoặc 0,67)..."
+        oninput="tempSelections['${q.id}'] = this.value" />
+    `;
+  } else if (q.type === "short" && q.openEnded) {
+    bodyHtml = `
+      <textarea id="input-${q.id}" rows="3" placeholder="Tự viết giải thích bằng lời của bạn (rồi bấm so sánh đáp án mẫu)..."
+        oninput="tempSelections['${q.id}'] = this.value">${sel !== undefined ? escapeHtml(String(sel)) : ''}</textarea>
+      <div style="margin-top:8px;">
+        <button class="btn btn-soft btn-sm" onclick="revealOpenSample('${q.id}', '${context}')">👀 Xem đáp án mẫu & tự chấm</button>
+      </div>
+      ${tempOpenRevealed[q.id] ? `
+        <div class="hint-box open-sample-box" style="margin-top:8px; background:var(--teal-soft); border-color:var(--teal);">
+          <b>Đáp án mẫu:</b> ${q.sampleAnswer}
+        </div>` : ""}
+    `;
+  } else {
+    const letters = ["A", "B", "C", "D"];
+    bodyHtml = `<div class="opt-list">
+      ${q.options.map((opt, idx) => {
+        let cls = "opt-btn";
+        if (fb) {
+          if (idx === q.answer) cls += " correct";
+          else if (idx === sel && !fb.isCorrect) cls += " wrong";
+        } else if (sel === idx) cls += " selected";
+        return `<button class="${cls}" onclick="selectOption('${q.id}', ${idx}, '${context}')" ${fb ? 'disabled' : ''}>
+          <span class="opt-letter">${q.type === 'tf' ? (idx===0?'Đ':'S') : letters[idx]}</span>
+          <span>${opt}</span>
+        </button>`;
+      }).join("")}
+    </div>`;
+  }
+
+  // Open ended self-check vs normal confidence check
+  let confHtml = "";
+  if (!fb) {
+    if (q.openEnded) {
+      confHtml = `
+        <div class="conf-wrap">
+          <div class="conf-title">So với đáp án mẫu, bạn tự thấy mình hiểu thế nào?</div>
+          <div class="conf-btns">
+            <button class="conf-btn" onclick="submitOpenEval('${q.id}', 'guess', false, '${context}')">😵 Chưa nghĩ ra</button>
+            <button class="conf-btn" onclick="submitOpenEval('${q.id}', 'unsure', true, '${context}')">🤔 Mới na ná</button>
+            <button class="conf-btn" onclick="submitOpenEval('${q.id}', 'sure', true, '${context}')">💪 Hiểu rõ rồi</button>
+          </div>
+        </div>
+      `;
+    } else {
+      confHtml = `
+        <div class="conf-wrap">
+          <div class="conf-title">Bước 2 — Trước khi chấm, chọn độ tự tin thật lòng của bạn:</div>
+          <div class="conf-btns">
+            <button class="conf-btn ${conf==='guess'?'active':''}" onclick="setConf('${q.id}','guess','${context}')">🎲 Đoán mò</button>
+            <button class="conf-btn ${conf==='unsure'?'active':''}" onclick="setConf('${q.id}','unsure','${context}')">🤔 Hơi lờ mờ</button>
+            <button class="conf-btn ${conf==='sure'?'active':''}" onclick="setConf('${q.id}','sure','${context}')">💪 Chắc chắn</button>
+          </div>
+          <div style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <button class="btn btn-primary btn-sm" onclick="gradeQuestion('${q.id}','${context}')">✓ Kiểm tra đáp án</button>
+            ${!conf ? '<span style="font-size:0.82rem; color:var(--muted);">Chọn 1 trong 3 nút độ tự tin để chấm nhé!</span>' : ''}
+          </div>
+        </div>
+      `;
+    }
+  }
+
+  let hintsHtml = "";
+  if (q.hints && q.hints.length > 0 && !fb) {
+    hintsHtml = `<div class="hint-area">
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn btn-soft btn-sm" onclick="showNextHint('${q.id}','${context}')" ${hCount >= q.hints.length ? 'disabled' : ''}>
+          ${hCount === 0 ? '💡 Gợi ý 1 (ẩn dụ đời thường)' : (hCount === 1 ? '🔍 Gợi ý 2 (trỏ đúng ý trong bài)' : 'Đã mở hết gợi ý')}
+        </button>
+      </div>
+      ${hCount >= 1 ? `<div class="hint-box"><b>Gợi ý 1:</b> ${q.hints[0]}</div>` : ''}
+      ${hCount >= 2 ? `<div class="hint-box"><b>Gợi ý 2:</b> ${q.hints[1]}</div>` : ''}
+    </div>`;
+  }
+
+  let fbHtml = "";
+  if (fb) {
+    const fcls = fb.status === "solid" ? "fb-good" : (fb.status === "lucky" ? "fb-warn" : "fb-miss");
+    const wrongExpl = (!fb.isCorrect && q.explainWrong && q.explainWrong[String(fb.chosen)])
+      ? `<div class="wrong-why"><b>Vì sao lựa chọn của bạn dễ gây nhầm:</b> ${q.explainWrong[String(fb.chosen)]}</div>` : "";
+    let allWrongList = "";
+    if (q.explainWrong && q.type !== "tf" && !fb.isCorrect) {
+      const otherKeys = Object.keys(q.explainWrong).filter(k => k !== String(fb.chosen));
+      if (otherKeys.length > 0) {
+        const L = ["A","B","C","D"];
+        allWrongList = `<div class="wrong-why"><b>Phân tích các bẫy còn lại:</b><br>` +
+          otherKeys.map(k => `• <b>${L[Number(k)]}:</b> ${q.explainWrong[k]}`).join("<br>") + `</div>`;
+      }
+    }
+    const streakNote = wObj
+      ? `<div style="margin-top:8px; font-size:0.86rem; font-weight:700;">Tiến độ thoát khỏi Điểm yếu: <span class="streak-dots"><span class="s-dot ${wObj.streakSure>=1?'on':''}"></span><span class="s-dot ${wObj.streakSure>=2?'on':''}"></span></span> (${wObj.streakSure||0}/2 lần đúng chắc chắn liên tiếp)</div>`
+      : (fb.status === "solid" ? `<div style="margin-top:6px; font-size:0.85rem; color:var(--green); font-weight:700;">✓ Đã nắm vững câu này!</div>` : "");
+    fbHtml = `
+      <div class="feedback ${fcls}">
+        <div style="font-weight:800; margin-bottom:4px;">${fb.title}</div>
+        <div>${q.explain}</div>
+        ${wrongExpl}
+        ${allWrongList}
+        ${streakNote}
+        <div style="margin-top:10px;">
+          <button class="btn btn-soft btn-sm" onclick="retryQuestion('${q.id}','${context}')">🔄 Làm lại câu này</button>
+        </div>
+      </div>
+    `;
+  }
+
+  return `
+    <div class="q-card" id="qcard-${q.id}">
+      <div class="q-header">
+        <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+          <span class="q-tag q-type">Câu ${numLabel} · ${typeLabel(q)}</span>
+          <span class="q-tag">${q.source}</span>
+          ${context === 'quick' ? `<span class="q-tag">Chặng ${q.lessonOrder}</span>` : ''}
+        </div>
+        ${wObj ? `<span class="status-pill st-weak">Đang yếu (${streak}/2)</span>` : ''}
+      </div>
+      <div class="q-prompt">${q.prompt}</div>
+      ${bodyHtml}
+      ${hintsHtml}
+      ${confHtml}
+      ${fbHtml}
+    </div>
+  `;
+}
+
+function rerenderContext(context) {
+  if (context === "study") renderLesson(state.currentLessonId);
+  else if (context === "quick") renderQuickView();
+}
+
+function selectOption(qid, idx, context) {
+  tempSelections[qid] = idx;
+  rerenderContext(context);
+}
+function setConf(qid, conf, context) {
+  tempConfidence[qid] = conf;
+  rerenderContext(context);
+}
+function showNextHint(qid, context) {
+  tempHintsShown[qid] = Math.min((tempHintsShown[qid] || 0) + 1, Q_MAP[qid].hints.length);
+  rerenderContext(context);
+}
+function revealOpenSample(qid, context) {
+  tempOpenRevealed[qid] = true;
+  const q = Q_MAP[qid];
+  const card = document.getElementById("qcard-" + qid);
+  const existing = card && card.querySelector(".open-sample-box");
+  if (card && !existing) {
+    const div = document.createElement("div");
+    div.className = "hint-box open-sample-box";
+    div.style.cssText = "margin-top:8px; background:var(--teal-soft); border-color:var(--teal);";
+    div.innerHTML = `<b>Đáp án mẫu:</b> ${q.sampleAnswer}`;
+    const btn = card.querySelector("button[onclick^='revealOpenSample']");
+    btn.parentNode.insertAdjacentElement("afterend", div);
+  }
+}
+
+function normalizeNum(s) {
+  return String(s || "").trim().toLowerCase().replace(/\s+/g, "").replace(",", ".");
+}
+
+function recordAttempt(q, isCorrect, conf, chosenLabel) {
+  if (!state.qStats[q.id]) {
+    state.qStats[q.id] = { attempts: 0, wrongCount: 0, luckyCount: 0, lastWrongChoice: "", lastCorrect: false, lastConfidence: "", streakSure: 0 };
+  }
+  const st = state.qStats[q.id];
+  st.attempts++;
+  st.lastCorrect = isCorrect;
+  st.lastConfidence = conf;
+
+  if (!isCorrect) {
+    st.wrongCount++;
+    st.lastWrongChoice = chosenLabel;
+    st.streakSure = 0;
+    state.weakQuestions[q.id] = {
+      reason: "wrong",
+      wrongAnswerLabel: chosenLabel,
+      streakSure: 0,
+      updatedAt: new Date().toISOString()
+    };
+  } else if (conf !== "sure") {
+    // Hiểu ảo / ăn may!
+    st.luckyCount++;
+    st.streakSure = 0;
+    state.weakQuestions[q.id] = {
+      reason: "lucky",
+      wrongAnswerLabel: "(Trúng nhưng " + (conf === "guess" ? "Đoán mò" : "Hơi lờ mờ") + ")",
+      streakSure: 0,
+      updatedAt: new Date().toISOString()
+    };
+  } else {
+    // Đúng + Chắc chắn!
+    if (state.weakQuestions[q.id]) {
+      const nextStreak = (state.weakQuestions[q.id].streakSure || 0) + 1;
+      state.weakQuestions[q.id].streakSure = nextStreak;
+      st.streakSure = nextStreak;
+      if (nextStreak >= 2) {
+        delete state.weakQuestions[q.id];
+        showToast("🎉 Xuất sắc! Đã xóa câu này khỏi Điểm yếu (2/2 chắc chắn)!");
+      }
+    } else {
+      st.streakSure = 2;
+    }
+  }
+  saveState();
+}
+
+function gradeQuestion(qid, context) {
+  const q = Q_MAP[qid];
+  const sel = tempSelections[qid];
+  const conf = tempConfidence[qid];
+  if (sel === undefined || sel === "") {
+    showToast("Chọn hoặc nhập đáp án của bạn trước nhé!");
+    return;
+  }
+  if (!conf) {
+    showToast("Chọn độ tự tin (🎲 / 🤔 / 💪) để phát hiện 'hiểu ảo' nhé!");
+    return;
+  }
+
+  let isCorrect = false;
+  let chosenLabel = "";
+  if (q.type === "short") {
+    const clean = normalizeNum(sel);
+    isCorrect = (q.answerText || []).some(a => normalizeNum(a) === clean);
+    chosenLabel = String(sel).trim();
+  } else {
+    isCorrect = (sel === q.answer);
+    chosenLabel = q.options[sel];
+  }
+
+  recordAttempt(q, isCorrect, conf, chosenLabel);
+
+  if (isCorrect && conf === "sure") {
+    tempFeedback[qid] = { status: "solid", isCorrect: true, chosen: sel, title: "🎉 Tuyệt vời! Bạn hiểu bản chất và rất chắc chắn!" };
+  } else if (isCorrect) {
+    tempFeedback[qid] = { status: "lucky", isCorrect: true, chosen: sel, title: "👏 Trúng rồi, nhưng tỉnh táo lắm! Vì bạn chọn chưa chắc chắn nên mình vẫn lưu vào Sổ tay Điểm yếu để ôn lại cho thật vững!" };
+  } else {
+    tempFeedback[qid] = { status: "miss", isCorrect: false, chosen: sel, title: "💛 Chưa trúng lắm, xem lý do này là nhớ ngay! (Đã tự động lưu vào Sổ tay Điểm yếu)" };
+  }
+  rerenderContext(context);
+}
+
+function submitOpenEval(qid, conf, understood, context) {
+  const q = Q_MAP[qid];
+  const txt = document.getElementById("input-" + qid)?.value || "";
+  recordAttempt(q, understood, conf, txt ? txt.slice(0, 80) : "(Chưa viết câu trả lời)");
+  if (understood && conf === "sure") {
+    tempFeedback[qid] = { status: "solid", isCorrect: true, title: "🎉 Quá ổn! Tự diễn đạt lại được bằng lời của mình là hiểu sâu nhất rồi!" };
+  } else if (understood) {
+    tempFeedback[qid] = { status: "lucky", isCorrect: true, title: "💛 Mới na ná thôi — mình lưu vào Điểm yếu để nhắc bạn xem lại lần nữa nhé!" };
+  } else {
+    tempFeedback[qid] = { status: "miss", isCorrect: false, title: "🌱 Không sao cả! Đọc kỹ đáp án mẫu rồi xem mình đã lưu vào Sổ tay Điểm yếu." };
+  }
+  rerenderContext(context);
+}
+
+function retryQuestion(qid, context) {
+  delete tempSelections[qid];
+  delete tempConfidence[qid];
+  delete tempFeedback[qid];
+  tempHintsShown[qid] = 0;
+  delete tempOpenRevealed[qid];
+  rerenderContext(context);
+}
+
+// =====================================================================
+// RENDER 3: SỔ TAY ĐIỂM YẾU & TẠO PROMPT 3 CHẾ ĐỘ
+// =====================================================================
+function renderWeakView() {
+  const wqIds = Object.keys(state.weakQuestions);
+  const unclearNotes = APP_DATA.lessons.filter(l => state.lessonNotes[l.id] && state.lessonNotes[l.id].unclear);
+
+  let totalAttempts = 0, totalSolid = 0, totalWrong = 0, totalLucky = 0;
+  ALL_QUESTIONS.forEach(q => {
+    const st = state.qStats[q.id];
+    if (st) {
+      totalAttempts += st.attempts || 0;
+      totalWrong += st.wrongCount || 0;
+      totalLucky += st.luckyCount || 0;
+      if (st.lastCorrect && st.lastConfidence === "sure") totalSolid++;
+    }
+  });
+  document.getElementById("weakSummaryStats").innerHTML = `
+    <div class="stat-box"><div class="stat-val" style="color:var(--rose)">${wqIds.length}</div><div class="stat-lbl">Câu đang yếu</div></div>
+    <div class="stat-box"><div class="stat-val" style="color:var(--amber)">${unclearNotes.length}</div><div class="stat-lbl">Đoạn lý thuyết kẹt</div></div>
+    <div class="stat-box"><div class="stat-val" style="color:var(--rose)">${totalWrong}</div><div class="stat-lbl">Tổng lần trả lời sai</div></div>
+    <div class="stat-box"><div class="stat-val" style="color:var(--teal)">${totalLucky}</div><div class="stat-lbl">Lần "hiểu ảo" bắt được</div></div>
+  `;
+
+  // Per-lesson table sorted weakest first
+  const rows = APP_DATA.lessons.map(l => {
+    let solid = 0, tried = 0, wrong = 0, lucky = 0, weakCnt = 0;
+    l.questions.forEach(q => {
+      const st = state.qStats[q.id];
+      if (st && st.attempts > 0) {
+        tried++;
+        wrong += st.wrongCount || 0;
+        lucky += st.luckyCount || 0;
+        if (st.lastCorrect && st.lastConfidence === "sure" && !state.weakQuestions[q.id]) solid++;
+      }
+      if (state.weakQuestions[q.id]) weakCnt++;
+    });
+    const note = state.lessonNotes[l.id] && state.lessonNotes[l.id].unclear ? 1 : 0;
+    const acc = tried ? Math.round((solid / tried) * 100) : null;
+    const score = weakCnt * 10 + note * 6 + wrong * 2 + lucky - (acc === 100 ? 50 : 0);
+    return { l, solid, tried, acc, wrong, lucky, note, weakCnt, score };
+  }).sort((a, b) => b.score - a.score);
+
+  document.getElementById("weakLessonTable").innerHTML = rows.map(r => `
+    <tr>
+      <td><b>Chặng ${r.l.order}:</b> ${r.l.title}</td>
+      <td>${r.acc === null ? '<span style="color:var(--muted)">Chưa làm</span>' : `<b>${r.acc}%</b> (${r.solid}/${r.l.questions.length})`}</td>
+      <td style="color:${r.wrong?'var(--rose)':'var(--muted)'}; font-weight:700;">${r.wrong}</td>
+      <td style="color:${r.lucky?'var(--amber)':'var(--muted)'}; font-weight:700;">${r.lucky}</td>
+      <td>${r.note ? '❓ Có' : '—'}</td>
+      <td><button class="btn btn-soft btn-sm" onclick="openLesson('${r.l.id}')">Ôn chặng</button></td>
+    </tr>
+  `).join("");
+
+  // Weak questions list
+  const wqEl = document.getElementById("weakQuestionsList");
+  if (wqIds.length === 0) {
+    wqEl.innerHTML = `<div style="text-align:center; padding:18px; color:var(--muted);">🎉 Hiện chưa có câu hỏi nào nằm trong Điểm yếu! Cứ tiếp tục học hoặc bấm <b>Ôn nhanh 5 câu</b> nhé.</div>`;
+  } else {
+    wqEl.innerHTML = wqIds.map(id => {
+      const q = Q_MAP[id];
+      const w = state.weakQuestions[id];
+      const rightLabel = q.type === "short" ? (q.openEnded ? "(Xem đáp án mẫu)" : (q.answerText || [])[0]) : q.options[q.answer];
+      return `
+        <div class="weak-item">
+          <div style="flex:1; min-width:220px;">
+            <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:4px;">
+              <span class="status-pill ${w.reason==='wrong'?'st-weak':'st-doing'}">${w.reason==='wrong'?'❌ Làm sai':'🎲 Hiểu ảo'}</span>
+              <span class="q-tag">Chặng ${q.lessonOrder} · ${q.source}</span>
+              <span class="q-tag">Thoát điểm yếu: <span class="streak-dots"><span class="s-dot ${w.streakSure>=1?'on':''}"></span><span class="s-dot ${w.streakSure>=2?'on':''}"></span></span> (${w.streakSure||0}/2)</span>
+            </div>
+            <div style="font-weight:700; font-size:0.95rem; margin-bottom:4px;">${stripHtml(q.prompt)}</div>
+            <div style="font-size:0.86rem; color:var(--muted);">
+              Bạn đã chọn: <b style="color:var(--rose)">${escapeHtml(w.wrongAnswerLabel || "")}</b> · Đáp án đúng: <b style="color:var(--green)">${escapeHtml(stripHtml(rightLabel))}</b>
+            </div>
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="retryFromWeak('${q.id}')">Làm lại ngay</button>
+        </div>
+      `;
+    }).join("");
+  }
+
+  // Unclear notes list
+  const notesEl = document.getElementById("weakNotesList");
+  if (unclearNotes.length === 0) {
+    notesEl.innerHTML = `<div style="text-align:center; padding:14px; color:var(--muted);">Chưa có đoạn lý thuyết nào được đánh dấu "❓ Chưa hiểu".</div>`;
+  } else {
+    notesEl.innerHTML = unclearNotes.map(l => {
+      const n = state.lessonNotes[l.id];
+      return `
+        <div class="weak-item">
+          <div style="flex:1; min-width:220px;">
+            <div style="font-weight:800;">Chặng ${l.order}: ${l.title}</div>
+            <div style="font-size:0.92rem; margin-top:4px; color:var(--text);">
+              ${n.note ? `💬 <i>“${escapeHtml(n.note)}”</i>` : '<span style="color:var(--muted)">(Đã đánh dấu chưa hiểu — chưa gõ ghi chú cụ thể)</span>'}
+            </div>
+          </div>
+          <div style="display:flex; gap:6px;">
+            <button class="btn btn-soft btn-sm" onclick="openLesson('${l.id}')">Mở lại bài</button>
+            <button class="btn btn-teal btn-sm" onclick="markNoteClear('${l.id}')">Đã hiểu ✓</button>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  generatePromptText();
+}
+
+function retryFromWeak(qid) {
+  retryQuestion(qid, "none");
+  openLesson(Q_MAP[qid].lessonId, qid);
+}
+function markNoteClear(lessonId) {
+  if (state.lessonNotes[lessonId]) state.lessonNotes[lessonId].unclear = false;
+  saveState();
+  showToast("Đã đánh dấu hiểu xong!");
+  renderWeakView();
+}
+
+function setPromptMode(m) {
+  promptMode = m;
+  document.querySelectorAll("[data-pmode]").forEach(b => b.classList.toggle("active", Number(b.dataset.pmode) === m));
+  generatePromptText();
+}
+
+function buildWeakReportBlock() {
+  const wqIds = Object.keys(state.weakQuestions);
+  const unclearLessons = APP_DATA.lessons.filter(l => state.lessonNotes[l.id] && state.lessonNotes[l.id].unclear);
+
+  if (wqIds.length === 0 && unclearLessons.length === 0) {
+    return "Hiện tại mình chưa có câu sai hay đoạn chưa hiểu nào được ghi nhận. Bạn hãy tập trung kiểm tra lại toàn bộ 9 chặng cốt lõi của Toán 11 CK1 (Lượng giác, Vòng quay, CSC, Lãi kép, Giới hạn lim, Quả bóng nảy vô hạn, Thống kê Q3/Trung vị, Hình học không gian song song) ở mức độ MẤT GỐC để đảm bảo mình không bị hiểu ảo nhé!";
+  }
+
+  let out = "=== DANH SÁCH LỖ HỔNG KIẾN THỨC TOÁN 11 CK1 CỦA TÔI ===\n";
+  if (unclearLessons.length > 0) {
+    out += "\n[1] CÁC CHẶNG LÝ THUYẾT TÔI BẤM 'CHƯA HIỂU':\n";
+    unclearLessons.forEach((l, i) => {
+      const n = state.lessonNotes[l.id];
+      out += `${i+1}. Chặng ${l.order}: ${l.title} (${l.examRef})\n`;
+      if (n.note) out += `   - Thắc mắc riêng của tôi: "${n.note}"\n`;
+    });
+  }
+  if (wqIds.length > 0) {
+    out += "\n[2] CÁC CÂU TÔI LÀM SAI HOẶC ĐOÁN MÒ / HIỂU ẢO:\n";
+    wqIds.forEach((id, i) => {
+      const q = Q_MAP[id];
+      const w = state.weakQuestions[id];
+      const rightLabel = q.type === "short" ? (q.openEnded ? q.sampleAnswer : (q.answerText || [])[0]) : q.options[q.answer];
+      out += `${i+1}. [Chặng ${q.lessonOrder} - ${q.source}] (${w.reason==='wrong'?'LÀM SAI':'HIỂU ẢO / ĐOÁN MÒ'})\n`;
+      out += `   - Câu hỏi: ${stripHtml(q.prompt)}\n`;
+      out += `   - Lựa chọn nhầm của tôi: ${w.wrongAnswerLabel}\n`;
+      out += `   - Đáp án đúng: ${stripHtml(rightLabel)}\n`;
+    });
+  }
+  return out;
+}
+
+function generatePromptText() {
+  const report = buildWeakReportBlock();
+  let txt = "";
+  if (promptMode === 1) {
+    txt = `Bạn là Gia sư Toán 11 chuyên dạy người MẤT GỐC tuyệt đối.\n\nDưới đây là báo cáo tự động những phần mình đang yếu khi ôn 4 đề kiểm tra cuối kì I Toán 11 (THPT Lương Văn Tri, Lạng Sơn):\n\n${report}\n\nYÊU CẦU CHO BẠN:\n1. Giảng lại TỪNG lỗ hổng ở trên siêu chậm, giả định mình chưa biết gì.\n2. Dùng ẩn dụ đời thường hoàn toàn MỚI (khác kiểu cũ) để mình ngộ ra bản chất.\n3. Chỉ rõ TẠI SAO mình lại bị nhầm sang lựa chọn sai đó và cách tránh bẫy lúc đi thi.\n4. Sau mỗi phần, cho mình 1 ví dụ cực dễ có lời giải từng dòng nhỏ.`;
+  } else if (promptMode === 2) {
+    txt = `Bạn là Gia sư dạy người MẤT GỐC kiêm Kỹ sư Frontend.\nHãy tạo cho mình MỘT FILE HTML DUY NHẤT (tự chứa CSS & JS thuần, chạy offline, giao diện đẹp có Dark/Light mode) chuyên ÔN TẬP ĐỢT 2 — CHỈ tập trung vá đúng những lỗ hổng dưới đây của mình:\n\n${report}\n\nYÊU CẦU FILE HTML MỚI:\n1. Mức độ luôn là MẤT GỐC tuyệt đối (ELI5 + bẫy hay sai + hình vẽ SVG nếu cần).\n2. Tạo bộ câu hỏi HOÀN TOÀN MỚI (mỗi lỗ hổng ít nhất 3 câu đa dạng: trắc nghiệm hiểu bản chất, tình huống, đúng/sai, tự điền số) xoay quanh đúng các lỗi sai trên — tuyệt đối không lặp lại nguyên xi câu cũ.\n3. Giữ nguyên tính năng: Kiểm tra độ tự tin (Đoán mò / Hơi lờ mờ / Chắc chắn), Gợi ý 2 nấc, Sổ tay Điểm yếu lưu localStorage, Quy tắc thoát điểm yếu 2 lần chắc chắn liên tiếp, Flashcard và nút Copy Prompt Điểm yếu cho vòng lặp học tiếp theo.\n4. Chỉ xuất 1 khối code HTML hoàn chỉnh, không rút gọn TODO.`;
+  } else {
+    txt = `Bạn hãy đóng vai Gia sư Toán 11 siêu kiên nhẫn chuyên kèm người MẤT GỐC.\n\nDựa trên danh sách các điểm yếu sau của mình:\n\n${report}\n\nLUẬT CHƠI BẮT BUỘC:\n1. Kiểm tra mình TỪNG CÂU MỘT để xác nhận mình đã hiểu thật chưa (chỉ hỏi ĐÚNG 1 câu mỗi lượt, rồi DỪNG LẠI chờ mình trả lời).\n2. Khi mình trả lời, KHÔNG chỉ bảo Đúng/Sai — hãy hỏi ngược lại "Sao bạn lại chọn vậy?" hoặc giải thích nhẹ nhàng chỗ mình bị vấp bằng ví dụ dễ hiểu.\n3. Nếu mình sai, hạ độ khó xuống 1 bậc và gợi ý nhẹ rồi cho mình thử lại trước khi qua câu tiếp.\n4. Kết thúc hãy chấm mình đã vá được bao nhiêu % lỗ hổng. Bắt đầu hỏi câu đầu tiên ngay đi!`;
+  }
+  document.getElementById("promptOutput").value = txt;
+}
+
+function copyWeakPrompt() {
+  const ta = document.getElementById("promptOutput");
+  const status = document.getElementById("copyStatus");
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(ta.value).then(() => {
+      status.textContent = "✅ Đã copy!";
+      showToast("✅ Đã copy Prompt vào bộ nhớ tạm!");
+      setTimeout(() => status.textContent = "", 3000);
+    }).catch(() => fallbackCopy(ta, status));
+  } else {
+    fallbackCopy(ta, status);
+  }
+}
+function fallbackCopy(ta, status) {
+  ta.focus();
+  ta.select();
+  try {
+    const ok = document.execCommand("copy");
+    if (ok) {
+      status.textContent = "✅ Đã copy!";
+      showToast("✅ Đã copy Prompt!");
+    } else {
+      status.textContent = "⚠️ Trình duyệt chặn copy tự động — đã bôi đen sẵn, bấm Ctrl+C nhé!";
+    }
+  } catch (e) {
+    status.textContent = "⚠️ Đã bôi đen sẵn, bấm Ctrl+C / Sao chép thủ công nhé!";
+  }
+  setTimeout(() => status.textContent = "", 4500);
+}
+function selectManualPrompt() {
+  const ta = document.getElementById("promptOutput");
+  ta.focus();
+  ta.select();
+  showToast("Đã bôi đen toàn bộ — bấm Ctrl+C để copy!");
+}
+
+// =====================================================================
+// RENDER 4: FLASHCARD ÔN NHANH
+// =====================================================================
+function getFlashList() {
+  if (fcScope === "weak") {
+    const items = Object.keys(state.weakQuestions).map(id => {
+      const q = Q_MAP[id];
+      return {
+        key: "q:" + id,
+        tag: `Điểm yếu · Chặng ${q.lessonOrder}`,
+        front: stripHtml(q.prompt),
+        back: `<b>Đáp án:</b> ${q.type==='short'?(q.openEnded?q.sampleAnswer:q.answerText[0]):q.options[q.answer]}<br><br><b>Giải thích dễ hiểu:</b> ${q.explain}`
+      };
+    });
+    APP_DATA.lessons.forEach(l => {
+      const n = state.lessonNotes[l.id];
+      if (n && n.unclear) {
+        items.push({
+          key: "l:" + l.id,
+          tag: `Lý thuyết kẹt · Chặng ${l.order}`,
+          front: l.title + (n.note ? `\n\n(${n.note})` : ""),
+          back: `<b>ELI5:</b> ${l.eli5}`
+        });
+      }
+    });
+    return items.sort((a, b) => (state.fcBoxes[a.key] || 1) - (state.fcBoxes[b.key] || 1));
+  }
+  return APP_DATA.lessons.map(l => ({
+    key: "l:" + l.id,
+    tag: `Chặng ${l.order} · ${l.examRef}`,
+    front: `${l.title}\n\n${l.goal}`,
+    back: `<b>ELI5:</b> ${l.eli5}<br><br><b>Bẫy hay sai:</b> ${l.trap}`
+  }));
+}
+
+function setFlashScope(scope) {
+  fcScope = scope;
+  fcIndex = 0;
+  fcFlipped = false;
+  document.getElementById("fcScopeWeak").classList.toggle("active", scope === "weak");
+  document.getElementById("fcScopeAll").classList.toggle("active", scope === "all");
+  renderFlashcards();
+}
+
+function renderFlashcards() {
+  const list = getFlashList();
+  const meta = document.getElementById("fcMeta");
+  const area = document.getElementById("fcArea");
+  if (list.length === 0) {
+    meta.textContent = "0 thẻ điểm yếu";
+    area.innerHTML = `<div style="padding:28px; color:var(--muted);">🎉 Không còn điểm yếu nào để ôn Flashcard! Chuyển sang nút <b>Tất cả 9 chặng</b> để lướt nhanh toàn bộ kiến thức nhé.</div>`;
+    return;
+  }
+  if (fcIndex >= list.length) fcIndex = 0;
+  const item = list[fcIndex];
+  const box = state.fcBoxes[item.key] || 1;
+  meta.textContent = `Thẻ ${fcIndex + 1} / ${list.length} · Mức nhớ: ${box}/3`;
+  area.innerHTML = `
+    <div class="fc-scene">
+      <div class="fc-card ${fcFlipped ? 'flipped' : ''}" onclick="flipCard()">
+        <div class="fc-face">
+          <span class="q-tag q-type" style="margin-bottom:10px;">${item.tag}</span>
+          <div style="font-size:1.05rem; font-weight:700; white-space:pre-line;">${escapeHtml(item.front)}</div>
+          <div style="margin-top:14px; font-size:0.82rem; color:var(--muted);">👆 Chạm vào thẻ để lật mặt sau</div>
+        </div>
+        <div class="fc-face fc-back">
+          <span class="q-tag" style="margin-bottom:8px; background:var(--card);">Giải thích kiểu mất gốc</span>
+          <div style="font-size:0.93rem; text-align:left;">${item.back}</div>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:10px;">
+      <button class="btn btn-amber btn-sm" onclick="rateFlash('${item.key}', false)">🔁 Chưa nhớ (lặp lại)</button>
+      <button class="btn btn-teal btn-sm" onclick="rateFlash('${item.key}', true)">✅ Nhớ rồi (+1 bậc)</button>
+      <button class="btn btn-soft btn-sm" onclick="nextFlash(1)">Thẻ sau →</button>
+    </div>
+  `;
+}
+function flipCard() { fcFlipped = !fcFlipped; renderFlashcards(); }
+function rateFlash(key, ok) {
+  const cur = state.fcBoxes[key] || 1;
+  state.fcBoxes[key] = ok ? Math.min(3, cur + 1) : 1;
+  saveState();
+  showToast(ok ? "Đã nâng bậc nhớ cho thẻ này!" : "Giữ ở mức ưu tiên để lặp lại sớm!");
+  nextFlash(1);
+}
+function nextFlash(d) {
+  fcIndex++;
+  fcFlipped = false;
+  renderFlashcards();
+}
+
+// =====================================================================
+// RENDER 5: ÔN NHANH 5 CÂU HAY SAI NHẤT
+// =====================================================================
+function startQuick5() {
+  const scored = ALL_QUESTIONS.map(q => {
+    const w = state.weakQuestions[q.id];
+    const st = state.qStats[q.id] || {};
+    let priority = (w ? 100 : 0) + (st.wrongCount || 0) * 15 + (st.luckyCount || 0) * 10;
+    if (!st.attempts) priority += 5; // ưu tiên câu chưa thử
+    priority += Math.random() * 4;
+    return { id: q.id, priority };
+  }).sort((a, b) => b.priority - a.priority);
+
+  quickIds = scored.slice(0, 5).map(x => x.id);
+  quickIds.forEach(id => {
+    delete tempSelections[id];
+    delete tempConfidence[id];
+    delete tempFeedback[id];
+    tempHintsShown[id] = 0;
+    delete tempOpenRevealed[id];
+  });
+  document.getElementById("quickTabBtn").style.display = "flex";
+  const hasWeak = Object.keys(state.weakQuestions).length > 0;
+  document.getElementById("quickSubtitle").textContent = hasWeak
+    ? "Đang ưu tiên bốc đúng những câu bạn từng sai / đoán mò nhất!"
+    : "Chưa có câu sai nào — đã chọn 5 câu trọng tâm trải đều 4 đề cho bạn khởi động!";
+  switchTab("quick");
+  renderQuickView();
+}
+function renderQuickView() {
+  document.getElementById("quickContainer").innerHTML = quickIds
+    .map((id, i) => renderQuestionCard(Q_MAP[id], i + 1, "quick"))
+    .join("");
+}
+
+// =====================================================================
+// XUẤT / NHẬP JSON & RESET
+// =====================================================================
+function exportProgress() {
+  const payload = { app: "toan11_ck1_matgoc", exportedAt: new Date().toISOString(), state };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "tien-do-toan11-ck1.json";
+  a.click();
+  URL.revokeObjectURL(a.href);
+  showToast("Đã tải file tiến độ JSON!");
+}
+function importProgress(ev) {
+  const file = ev.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const parsed = JSON.parse(reader.result);
+      const next = parsed.state ? parsed.state : parsed;
+      state = Object.assign(createDefaultState(), next);
+      saveState();
+      applyTheme();
+      renderRoadmap();
+      showToast("✅ Đã nạp lại toàn bộ tiến độ học!");
+    } catch (e) {
+      showToast("⚠️ File JSON không hợp lệ!");
+    }
+  };
+  reader.readAsText(file);
+  ev.target.value = "";
+}
+function openResetModal() { document.getElementById("resetModal").classList.add("open"); }
+function closeResetModal() { document.getElementById("resetModal").classList.remove("open"); }
+function confirmReset() {
+  localStorage.removeItem(STORAGE_KEY);
+  state = createDefaultState();
+  tempSelections = {}; tempConfidence = {}; tempHintsShown = {}; tempFeedback = {}; tempOpenRevealed = {};
+  closeResetModal();
+  applyTheme();
+  saveState();
+  switchTab("roadmap");
+  showToast("Đã làm mới toàn bộ tiến độ!");
+}
+
+// Helpers
+function escapeHtml(str) {
+  return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+function stripHtml(str) {
+  const tmp = document.createElement("div");
+  tmp.innerHTML = String(str || "");
+  return (tmp.textContent || tmp.innerText || "").replace(/\s+/g, " ").trim();
+}
+
+// Boot
+applyTheme();
+updateWeakBadge();
+renderRoadmap();
+</script>
+</body>
+</html>
