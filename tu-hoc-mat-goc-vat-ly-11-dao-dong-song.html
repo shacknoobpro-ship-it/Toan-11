@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tự Học Mất Gốc: Vật Lý 11 (Dao Động & Sóng)</title>
+<style>
+:root {
+  --bg: #f4f6fb;
+  --surface: #ffffff;
+  --surface-2: #eef2ff;
+  --text: #1e293b;
+  --muted: #64748b;
+  --border: #dbe3f0;
+  --primary: #2563eb;
+  --primary-soft: #dbeafe;
+  --success: #059669;
+  --success-soft: #d1fae5;
+  --warn: #d97706;
+  --warn-soft: #fef3c7;
+  --danger: #dc2626;
+  --danger-soft: #fee2e2;
+  --purple: #7c3aed;
+  --purple-soft: #ede9fe;
+  --svg-stroke: #1e293b;
+  --svg-grid: #cbd5e1;
+  --svg-bg: #f8fafc;
+  --radius: 14px;
+  --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+}
+[data-theme="dark"] {
+  --bg: #0f172a;
+  --surface: #1e293b;
+  --surface-2: #273549;
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --border: #334155;
+  --primary: #60a5fa;
+  --primary-soft: #1e3a5f;
+  --success: #34d399;
+  --success-soft: #064e3b;
+  --warn: #fbbf24;
+  --warn-soft: #451a03;
+  --danger: #f87171;
+  --danger-soft: #450a0a;
+  --purple: #a78bfa;
+  --purple-soft: #2e1065;
+  --svg-stroke: #e2e8f0;
+  --svg-grid: #475569;
+  --svg-bg: #0f172a;
+  --shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+  font-size: 16px;
+}
+.app-header {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 16px;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  flex-wrap: wrap;
+}
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 17px; }
+.brand-badge {
+  background: var(--primary); color: #fff; font-size: 12px;
+  padding: 2px 8px; border-radius: 999px; font-weight: 700;
+}
+.header-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.nav-tabs {
+  display: flex; gap: 6px; padding: 10px 16px;
+  background: var(--surface); border-bottom: 1px solid var(--border);
+  overflow-x: auto;
+}
+.tab-btn {
+  border: 1px solid var(--border); background: var(--bg); color: var(--text);
+  padding: 8px 14px; border-radius: 999px; cursor: pointer;
+  font-weight: 600; font-size: 14px; white-space: nowrap; transition: 0.15s;
+}
+.tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+.tab-badge {
+  display: inline-block; margin-left: 5px; padding: 1px 6px;
+  border-radius: 999px; font-size: 11px; background: rgba(255,255,255,0.22);
+}
+.container { max-width: 960px; margin: 0 auto; padding: 18px 16px 64px; }
+.card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 18px; margin-bottom: 16px;
+  box-shadow: var(--shadow);
+}
+.btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  border: 1px solid var(--border); background: var(--surface); color: var(--text);
+  padding: 8px 14px; border-radius: 10px; cursor: pointer;
+  font-weight: 600; font-size: 14px; transition: 0.15s;
+}
+.btn:hover { filter: brightness(0.96); }
+.btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+.btn-success { background: var(--success); color: #fff; border-color: var(--success); }
+.btn-warn { background: var(--warn-soft); color: var(--warn); border-color: var(--warn); }
+.btn-danger { background: var(--danger-soft); color: var(--danger); border-color: var(--danger); }
+.btn-purple { background: var(--purple-soft); color: var(--purple); border-color: var(--purple); }
+.btn-sm { padding: 5px 10px; font-size: 13px; border-radius: 8px; }
+.pill {
+  display: inline-block; padding: 2px 9px; border-radius: 999px;
+  font-size: 12px; font-weight: 700;
+}
+.pill-gray { background: var(--border); color: var(--text); }
+.pill-blue { background: var(--primary-soft); color: var(--primary); }
+.pill-green { background: var(--success-soft); color: var(--success); }
+.pill-warn { background: var(--warn-soft); color: var(--warn); }
+.pill-red { background: var(--danger-soft); color: var(--danger); }
+.pill-purple { background: var(--purple-soft); color: var(--purple); }
+
+.roadmap-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 12px; }
+.stage-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 15px; display: flex; flex-direction: column; gap: 8px; transition: 0.15s;
+}
+.stage-card:hover { border-color: var(--primary); transform: translateY(-2px); }
+.stage-card h3 { margin: 0; font-size: 16px; }
+.progress-bar { height: 10px; background: var(--border); border-radius: 999px; overflow: hidden; }
+.progress-fill { height: 100%; background: var(--primary); transition: width 0.3s; }
+.hero {
+  background: linear-gradient(135deg, var(--primary-soft), var(--purple-soft));
+  border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 20px; margin-bottom: 18px;
+}
+.hero h1 { margin: 0 0 6px; font-size: 22px; }
+.hero-stats { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 12px; }
+.stat-box {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 10px; padding: 8px 14px; font-size: 13px;
+}
+.stat-box strong { display: block; font-size: 18px; color: var(--primary); }
+
+.lesson-box {
+  border-left: 4px solid var(--primary);
+  background: var(--surface-2); padding: 14px 16px; border-radius: 10px; margin: 10px 0;
+}
+.trap-box {
+  border-left: 4px solid var(--warn);
+  background: var(--warn-soft); padding: 12px 16px; border-radius: 10px; margin: 10px 0;
+}
+.std-box {
+  border-left: 4px solid var(--purple);
+  background: var(--purple-soft); padding: 12px 16px; border-radius: 10px; margin: 10px 0;
+}
+.svg-wrap {
+  background: var(--svg-bg); border: 1px solid var(--border); border-radius: 12px;
+  padding: 12px; margin: 12px 0; text-align: center; overflow-x: auto;
+}
+.svg-wrap svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+.svg-caption { font-size: 12px; color: var(--muted); margin-top: 6px; }
+
+.q-card {
+  border: 1px solid var(--border); background: var(--surface);
+  border-radius: 12px; padding: 16px; margin-bottom: 14px;
+}
+.q-header { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+.q-prompt { font-weight: 700; font-size: 16px; margin: 6px 0 10px; }
+.opt-list { display: flex; flex-direction: column; gap: 8px; margin: 10px 0; }
+.opt-btn {
+  text-align: left; padding: 10px 14px; border-radius: 10px;
+  border: 1.5px solid var(--border); background: var(--bg); color: var(--text);
+  cursor: pointer; font-size: 15px; transition: 0.12s;
+}
+.opt-btn.selected { border-color: var(--primary); background: var(--primary-soft); font-weight: 600; }
+.opt-btn.correct { border-color: var(--success); background: var(--success-soft); }
+.opt-btn.wrong { border-color: var(--danger); background: var(--danger-soft); }
+
+.conf-row {
+  display: flex; gap: 8px; flex-wrap: wrap; align-items: center;
+  margin: 10px 0; padding: 10px; background: var(--surface-2); border-radius: 10px;
+}
+.conf-btn {
+  border: 1.5px solid var(--border); background: var(--surface); color: var(--text);
+  padding: 6px 12px; border-radius: 999px; cursor: pointer; font-size: 13px; font-weight: 600;
+}
+.conf-btn.active { border-color: var(--primary); background: var(--primary); color: #fff; }
+.hint-box {
+  background: var(--surface-2); border: 1px dashed var(--primary);
+  padding: 10px 12px; border-radius: 8px; margin-top: 8px; font-size: 14px;
+}
+.feedback-box {
+  padding: 12px 14px; border-radius: 10px; margin-top: 10px; font-size: 14px;
+}
+.fb-ok { background: var(--success-soft); border-left: 4px solid var(--success); }
+.fb-warn { background: var(--warn-soft); border-left: 4px solid var(--warn); }
+.fb-bad { background: var(--danger-soft); border-left: 4px solid var(--danger); }
+
+.issue-panel {
+  margin-top: 12px; padding: 12px; border-radius: 10px;
+  border: 1px dashed var(--border); background: var(--bg);
+}
+.tag-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+.tag-chip {
+  font-size: 12px; padding: 4px 10px; border-radius: 999px;
+  border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer;
+}
+.tag-chip.active { background: var(--warn); color: #fff; border-color: var(--warn); }
+
+textarea, input[type="text"], select {
+  width: 100%; padding: 9px 12px; border-radius: 9px;
+  border: 1px solid var(--border); background: var(--surface); color: var(--text);
+  font-family: inherit; font-size: 14px; margin-top: 4px;
+}
+.keypad { display: flex; flex-wrap: wrap; gap: 5px; margin: 6px 0; }
+.key-btn {
+  padding: 4px 10px; border: 1px solid var(--border); background: var(--surface-2);
+  color: var(--text); border-radius: 6px; cursor: pointer; font-weight: 700; font-size: 14px;
+}
+.essay-bot {
+  background: var(--primary-soft); border-left: 4px solid var(--primary);
+  padding: 12px 14px; border-radius: 10px; margin: 10px 0;
+}
+.essay-student {
+  background: var(--surface-2); border: 1.5px solid var(--purple);
+  padding: 12px 14px; border-radius: 10px; margin: 10px 0;
+}
+.flashcard {
+  perspective: 1000px; min-height: 220px; cursor: pointer; margin: 14px 0;
+}
+.fc-inner {
+  border: 2px solid var(--primary); border-radius: 16px;
+  background: var(--surface); padding: 24px; min-height: 220px;
+  display: flex; flex-direction: column; justify-content: center; gap: 10px;
+  box-shadow: var(--shadow);
+}
+.fc-back { background: var(--surface-2); border-color: var(--success); }
+.toast {
+  position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+  background: #0f172a; color: #fff; padding: 10px 18px; border-radius: 999px;
+  font-size: 14px; font-weight: 600; z-index: 200; opacity: 0; pointer-events: none; transition: 0.2s;
+}
+.toast.show { opacity: 1; }
+.hidden { display: none !important; }
+.row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.space-between { justify-content: space-between; }
+.muted { color: var(--muted); font-size: 13px; }
+pre.prompt-out {
+  background: var(--bg); border: 1px solid var(--border); border-radius: 10px;
+  padding: 12px; white-space: pre-wrap; word-break: break-word;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px;
+  max-height: 360px; overflow-y: auto;
+}
+@media (max-width: 600px) {
+  .container { padding: 12px 10px 60px; }
+  .card { padding: 14px; }
+  .hero h1 { font-size: 19px; }
+}
+</style>
+</head>
+<body>
+<header class="app-header">
+  <div class="brand">
+    <span>⚛️ Gia Sư Vật Lý 11</span>
+    <span class="brand-badge">MẤT GỐC • OFFLINE</span>
+  </div>
+  <div class="header-actions">
+    <button class="btn btn-sm" id="btnTheme" title="Đổi giao diện Sáng / Tối">🌙 Tối</button>
+    <button class="btn btn-sm" id="btnExport">⬇️ Xuất JSON</button>
+    <label class="btn btn-sm" style="cursor:pointer">⬆️ Nhập JSON<input type="file" id="inputImport" accept=".json" class="hidden"></label>
+  </div>
+</header>
+
+<nav class="nav-tabs" id="navTabs">
+  <button class="tab-btn active" data-tab="roadmap">🗺️ Lộ trình</button>
+  <button class="tab-btn" data-tab="weakness">🎯 Sổ tay Điểm yếu <span class="tab-badge" id="badgeWeak">0</span></button>
+  <button class="tab-btn" data-tab="flashcard">🃏 Flashcard</button>
+  <button class="tab-btn" data-tab="myitems">✍️ Câu em tự tạo <span class="tab-badge" id="badgeMine">0</span></button>
+</nav>
+
+<main class="container" id="mainView"></main>
+<div class="toast" id="toast"></div>
+
+<script>
+const LESSON_DATA = [{"id": "s1", "num": 1, "title": "Mô tả Dao động điều hoà", "goal": "Đọc hiểu được phương trình x = A·cos(ωt + φ) và phân biệt rõ li độ, biên độ, chu kì, tần số.", "duration": "3–4 phút", "whyFirst": "Đây là 'bảng chữ cái' của toàn bộ Chương 1 và Chương 2. Không nắm được A, T, f, ω và pha thì không thể hiểu vận tốc, năng lượng hay sóng ở các chặng sau.", "eli5": "Hãy tưởng tượng em ngồi trên chiếc xích đu đung đưa qua lại mãi quanh điểm đứng yên chính giữa (gọi là vị trí cân bằng). Khoảng cách xa nhất em văng ra khỏi điểm giữa là biên độ A. Thời gian để em đi trọn 1 vòng rồi quay lại đúng chỗ cũ là chu kì T. Còn số vòng em đung đưa được trong đúng 1 giây gọi là tần số f!", "standard": "Phương trình li độ: x = A·cos(ωt + φ). Trong đó: x là li độ (m); A là biên độ (m, luôn dương); (ωt + φ) là pha dao động (rad); φ là pha ban đầu tại t=0 (rad); ω là tần số góc (rad/s): ω = (φ₂ - φ₁)/(t₂ - t₁) = 2π/T = 2πf; T là chu kì (s); f là tần số (Hz). Độ lệch pha giữa 2 dao động cùng chu kì luôn bằng độ lệch pha ban đầu.", "traps": ["Nhầm lẫn giữa Li độ (x) và Biên độ (A): A luôn dương và cố định, còn x có thể âm, bằng 0 hoặc dương tùy lúc vật đang ở đâu.", "Nhầm T và f: T = 1/f. Thời gian 1 dao động là T (giây), còn số dao động trong 1 giây là f (Hz)."], "figureSvg": "<svg viewBox=\"0 0 420 180\" xmlns=\"http://www.w3.org/2000/svg\">\n  <line x1=\"35\" y1=\"90\" x2=\"395\" y2=\"90\" stroke=\"var(--svg-stroke)\" stroke-width=\"1.5\"/>\n  <line x1=\"45\" y1=\"20\" x2=\"45\" y2=\"165\" stroke=\"var(--svg-stroke)\" stroke-width=\"1.5\"/>\n  <polygon points=\"395,90 387,86 387,94\" fill=\"var(--svg-stroke)\"/>\n  <polygon points=\"45,20 41,28 49,28\" fill=\"var(--svg-stroke)\"/>\n  <line x1=\"45\" y1=\"40\" x2=\"380\" y2=\"40\" stroke=\"var(--svg-grid)\" stroke-dasharray=\"4,4\"/>\n  <line x1=\"45\" y1=\"140\" x2=\"380\" y2=\"140\" stroke=\"var(--svg-grid)\" stroke-dasharray=\"4,4\"/>\n  <path d=\"M45,40 C85,40 105,140 145,140 C185,140 205,40 245,40 C285,40 305,140 345,140 C360,140 370,115 380,90\" fill=\"none\" stroke=\"var(--primary)\" stroke-width=\"3\"/>\n  <text x=\"20\" y=\"45\" font-size=\"12\" fill=\"var(--svg-stroke)\" font-weight=\"bold\">+A</text>\n  <text x=\"20\" y=\"145\" font-size=\"12\" fill=\"var(--svg-stroke)\" font-weight=\"bold\">-A</text>\n  <text x=\"28\" y=\"95\" font-size=\"12\" fill=\"var(--svg-stroke)\">O</text>\n  <text x=\"385\" y=\"108\" font-size=\"12\" fill=\"var(--svg-stroke)\" font-weight=\"bold\">t</text>\n  <text x=\"52\" y=\"28\" font-size=\"12\" fill=\"var(--svg-stroke)\" font-weight=\"bold\">x</text>\n  <line x1=\"45\" y1=\"158\" x2=\"245\" y2=\"158\" stroke=\"var(--success)\" stroke-width=\"2\"/>\n  <text x=\"125\" y=\"172\" font-size=\"12\" fill=\"var(--success)\" font-weight=\"bold\">1 chu kì T</text>\n</svg>", "figureDesc": "Đồ thị li độ x theo thời gian t có dạng hình cos, biên độ +A đến -A, 1 chu kì T là khoảng thời gian giữa 2 đỉnh liên tiếp.", "extraExamples": [{"ctx": "Đi chợ / Quạt máy", "text": "Cánh quạt trần quay 5 vòng trong 1 giây → tần số f = 5 Hz, và thời gian quay hết 1 vòng là chu kì T = 1/5 = 0,2 giây.", "mapsTo": "Liên hệ T = 1/f"}, {"ctx": "Chơi game", "text": "Nhân vật nảy lên xuống trên lò xo cao nhất 4 mét so với mặt sàn. Số 4m chính là biên độ A (không đổi), còn độ cao ở từng giây lúc đang nảy là li độ x.", "mapsTo": "Phân biệt x và A"}, {"ctx": "Thực tế thi cử", "text": "Phương trình x = 6·cos(2πt + π/3) cm cho biết ngay: A = 6 cm, ω = 2π rad/s → T = 2π/ω = 1 s, và pha ban đầu φ = π/3 rad.", "mapsTo": "Đọc thông số phương trình"}], "questions": [{"id": "s1_q1", "type": "mcq", "prompt": "Một vật dao động theo phương trình x = 5·cos(4πt + π/6) (cm). Biên độ A và tần số f lần lượt là:", "options": ["A = 5 cm, f = 2 Hz", "A = 5 cm, f = 4 Hz", "A = 10 cm, f = 2 Hz", "A = 5 cm, f = 0,5 Hz"], "answer": 0, "hints": ["Nhớ so sánh với dạng chuẩn x = A·cos(ωt + φ): số đứng trước cos là A.", "Ta có ω = 4π = 2πf → chia hai vế cho 2π để tìm f."], "explain": "Số đứng trước cos là A = 5 cm. Hệ số trước t là ω = 4π rad/s → f = ω/(2π) = 4π/(2π) = 2 Hz. Các đáp án khác nhầm ω thành f hoặc nhân đôi A.", "figureSvg": "<svg viewBox=\"0 0 420 180\" xmlns=\"http://www.w3.org/2000/svg\">\n  <line x1=\"35\" y1=\"90\" x2=\"395\" y2=\"90\" stroke=\"var(--svg-stroke)\" stroke-width=\"1.5\"/>\n  <line x1=\"45\" y1=\"20\" x2=\"45\" y2=\"165\" stroke=\"var(--svg-stroke)\" stroke-width=\"1.5\"/>\n  <polygon points=\"395,90 387,86 387,94\" fill=\"var(--svg-stroke)\"/>\n  <polygon points=\"45,20 41,28 49,28\" fill=\"var(--svg-stroke)\"/>\n  <line x1=\"45\" y1=\"40\" x2=\"380\" y2=\"40\" stroke=\"var(--svg-grid)\" stroke-dasharray=\"4,4\"/>\n  <line x1=\"45\" y1=\"140\" x2=\"380\" y2=\"140\" stroke=\"var(--svg-grid)\" stroke-dasharray=\"4,4\"/>\n  <path d=\"M45,40 C85,40 105,140 145,140 C185,140 205,40 245,40 C285,40 305,140 345,140 C360,140 370,115 380,90\" fill=\"none\" stroke=\"var(--primary)\" stroke-width=\"3\"/>\n  <text x=\"20\" y=\"45\" font-size=\"12\" fill=\"var(--svg-stroke)\" font-weight=\"bold\">+A</text>\n  <text x=\"20\" y=\"145\" font-size=\"12\" fill=\"var(--svg-stroke)\" font-weight=\"bold\">-A</text>\n  <text x=\"28\" y=\"95\" font-size=\"12\" fill=\"var(--svg-stroke)\">O</text>\n  <text x=\"385\" y=\"108\" font-size=\"12\" fill=\"var(--svg-stroke)\" font-weight=\"bold\">t</text>\n  <text x=\"52\" y=\"28\" font-size=\"12\" fill=\"var(--svg-stroke)\" font-weight=\"bold\">x</text>\n  <line x1=\"45\" y1=\"158\" x2=\"245\" y2=\"158\" stroke=\"var(--success)\" stroke-width=\"2\"/>\n  <text x=\"125\" y=\"172\" font-size=\"12\" fill=\"var(--success)\" font-weight=\"bold\">1 chu kì T</text>\n</svg>", "figureDesc": "Đồ thị x-t minh họa biên độ A và chu kì T."}, {"id": "s1_q2", "type": "tf", "prompt": "Đúng hay Sai: Li độ x của vật dao động điều hoà luôn luôn là số dương.", "options": ["Đúng", "Sai"], "answer": 1, "hints": ["Thử nghĩ chiếc xích đu khi văng sang bên trái vị trí cân bằng.", "Li độ x là toạ độ (có dấu + hoặc -), chỉ biên độ A mới luôn dương."], "explain": "Sai! Chỉ biên độ A (độ lớn cực đại) mới luôn dương. Li độ x là toạ độ so với VTCB nên có giá trị từ -A đến +A (có thể âm, bằng 0 hoặc dương)."}, {"id": "s1_q3", "type": "mcq", "prompt": "Nếu một con lắc thực hiện được 20 dao động toàn phần trong 10 giây thì chu kì T và tần số f là:", "options": ["T = 2 s, f = 0,5 Hz", "T = 0,5 s, f = 2 Hz", "T = 10 s, f = 20 Hz", "T = 0,2 s, f = 5 Hz"], "answer": 1, "hints": ["Mất 10 giây cho 20 vòng thì 1 vòng mất mấy giây?", "T = Δt / N = 10 / 20."], "explain": "1 dao động mất T = 10/20 = 0,5 s. Trong 1 giây thực hiện được f = 20/10 = 2 dao động (2 Hz). Đáp án đầu bị ngược giữa T và f."}, {"id": "s1_q4", "type": "short", "prompt": "Hai dao động cùng chu kì có pha ban đầu φ₁ = π/2 và φ₂ = π/6. Độ lệch pha Δφ = φ₁ - φ₂ bằng bao nhiêu (viết dạng pi/3 hoặc 1.05)?", "accept": ["pi/3", "π/3", "1.05", "1.047"], "sample": "Δφ = φ₁ - φ₂ = π/2 - π/6 = 3π/6 - π/6 = π/3 (rad).", "hints": ["Độ lệch pha của 2 dao động cùng chu kì luôn bằng độ lệch pha ban đầu.", "Quy đồng mẫu 6: π/2 = 3π/6, sau đó trừ đi π/6."], "explain": "Vì ω giống nhau nên ωt triệt tiêu nhau. Δφ = φ₁ - φ₂ = π/2 - π/6 = π/3 rad."}], "isomorphicQuestions": [{"id": "s1_iso1", "type": "mcq", "prompt": "[Luyện lại] Một vật dao động với x = 8·cos(10πt - π/3) cm. Chu kì T bằng bao nhiêu?", "options": ["0,2 s", "0,5 s", "5 s", "2 s"], "answer": 0, "hints": ["Tìm ω = 10π.", "Dùng công thức T = 2π/ω."], "explain": "T = 2π / (10π) = 0,2 s."}, {"id": "s1_iso2", "type": "tf", "prompt": "[Luyện lại] Khi x = -4 cm và A = 4 cm, vật đang ở vị trí biên âm.", "options": ["Đúng", "Sai"], "answer": 0, "hints": ["Biên dương là +A, biên âm là -A."], "explain": "Đúng! Vì x = -A = -4 cm."}], "essay": {"id": "s1_e1", "prompt": "Một vật dao động điều hoà với phương trình x = 4·cos(2πt + π/4) (cm). Hãy tìm chu kì T, tần số f và li độ x tại thời điểm t = 0,5 s.", "figureSvg": "<svg viewBox=\"0 0 420 180\" xmlns=\"http://www.w3.org/2000/svg\">\n  <line x1=\"35\" y1=\"90\" x2=\"395\" y2=\"90\" stroke=\"var(--svg-stroke)\" stroke-width=\"1.5\"/>\n  <line x1=\"45\" y1=\"20\" x2=\"45\" y2=\"165\" stroke=\"var(--svg-stroke)\" stroke-width=\"1.5\"/>\n  <polygon points=\"395,90 387,86 387,94\" fill=\"var(--svg-stroke)\"/>\n  <polygon points=\"45,20 41,28 49,28\" fill=\"var(--svg-stroke)\"/>\n  <line x1=\"45\" y1=\"40\" x2=\"380\" y2=\"40\" stroke=\"var(--svg-grid)\" stroke-dasharray=\"4,4\"/>\n  <line x1=\"45\" y1=\"140\" x2=\"380\" y2=\"140\" stroke=\"var(--svg-grid)\" stroke-dasharray=\"4,4\"/>\n  <path d=\"M45,40 C85,40 105,140 145,140 C185,140 205,40 245,40 C285,40 305,140 345,140 C360,140 370,115 380,90\" fill=\"none\" stroke=\"var(--primary)\" stroke-width=\"3\"/>\n  <text x=\"20\" y=\"45\" font-size=\"12\" fill=\"var(--svg-stroke)\" font-weight=\"bold\">+A</text>\n  <text x=\"20\" y=\"145\" font-size=\"12\" fill=\"var(--svg-stroke)\" font-weight=\"bold\">-A</text>\n  <text x=\"28\" y=\"95\" font-size=\"12\" fill=\"var(--svg-stroke)\">O</text>\n  <text x=\"385\" y=\"108\" font-size=\"12\" fill=\"var(--svg-stroke)\" font-weight=\"bold\">t</text>\n  <text x=\"52\" y=\"28\" font-size=\"12\" fill=\"var(--svg-stroke)\" font-weight=\"bold\">x</text>\n  <line x1=\"45\" y1=\"158\" x2=\"245\" y2=\"158\" stroke=\"var(--success)\" stroke-width=\"2\"/>\n  <text x=\"125\" y=\"172\" font-size=\"12\" fill=\"var(--success)\" font-weight=\"bold\">1 chu kì T</text>\n</svg>", "figureDesc": "Đồ thị x-t với A = 4 cm.", "steps": [{"role": "bot", "text": "Bước 1 (Dẫn dắt): Em hãy nhìn vào biểu thức bên trong dấu ngoặc (2πt + π/4). Số đứng trước chữ t chính là tần số góc ω. Từ đó em hãy tự tính chu kì T nhé (nhớ đơn vị s)."}, {"role": "student", "label": "Tính chu kì T từ ω:", "formulaExpected": "T=2π/ω", "valueExpected": "1", "unit": "s", "hints": ["Liên hệ giữa T và ω: T = 2π/ω.", "Thay ω = 2π vào ta được T = 2π/2π."], "sample": "T = 2π/ω = 2π/(2π) = 1 s"}, {"role": "bot", "text": "Bước 2 (Dẫn dắt): Tuyệt vời! Biết chu kì T rồi thì em tính tần số f (số dao động trong 1 giây) bằng nghịch đảo của T."}, {"role": "student", "label": "Tính tần số f:", "formulaExpected": "f=1/T", "valueExpected": "1", "unit": "Hz", "hints": ["f = 1/T.", "Thay T = 1 vào công thức."], "sample": "f = 1/T = 1/1 = 1 Hz"}]}}, {"id": "s2", "num": 2, "title": "Vận tốc, Gia tốc & Hai con lắc", "goal": "Biết được lúc nào vật chạy nhanh nhất/dừng lại và thuộc 2 công thức chu kì con lắc lò xo & con lắc đơn.", "duration": "3–4 phút", "whyFirst": "Biết vị trí x rồi thì bước tiếp theo là biết tốc độ chạy v, lực kéo/gia tốc a và cách tính chu kì cho 2 hệ dao động kinh điển nhất trong đề thi.", "eli5": "Khi em chơi xích đu: ở 2 đầu cao nhất (vị trí biên), em dừng khựng lại 1 tích tắc (v = 0) rồi bị kéo ngược lại cực mạnh (gia tốc a lớn nhất). Khi lao qua điểm thấp nhất ở giữa (VTCB), em lao nhanh nhất (v max) nhưng lực kéo ngang lúc đó bằng 0 (a = 0)!", "standard": "v = -ωA·sin(ωt+φ) = ωA·cos(ωt+φ+π/2) (sớm pha π/2 so với x, cùng hướng chuyển động). a = -ω²x = ω²A·cos(ωt+φ+π) (ngược pha x, luôn hướng về VTCB). Con lắc lò xo: T = 2π√(m/k). Con lắc đơn (biên độ nhỏ): T = 2π√(l/g).", "traps": ["Tưởng ở biên thì gia tốc bằng 0: Sai! Ở biên v = 0 nhưng |a| = ω²A lớn nhất.", "Nhầm tử số và mẫu số trong công thức con lắc: Lò xo là 'mua kẹo' (m trên, k dưới), Con lắc đơn là 'lá gạo' (l trên, g dưới)."], "figureSvg": "<svg viewBox=\"0 0 380 180\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect x=\"60\" y=\"12\" width=\"120\" height=\"8\" fill=\"var(--svg-stroke)\"/>\n  <line x1=\"120\" y1=\"20\" x2=\"120\" y2=\"135\" stroke=\"var(--svg-grid)\" stroke-dasharray=\"4,4\"/>\n  <line x1=\"120\" y1=\"20\" x2=\"165\" y2=\"125\" stroke=\"var(--primary)\" stroke-width=\"2.5\"/>\n  <circle cx=\"165\" cy=\"125\" r=\"12\" fill=\"var(--primary)\"/>\n  <text x=\"108\" y=\"152\" font-size=\"11\" fill=\"var(--svg-stroke)\">VTCB</text>\n  <text x=\"148\" y=\"75\" font-size=\"12\" fill=\"var(--svg-stroke)\" font-weight=\"bold\">l</text>\n  <text x=\"90\" y=\"170\" font-size=\"12\" fill=\"var(--svg-stroke)\" font-weight=\"bold\">Con lắc đơn</text>\n  <rect x=\"220\" y=\"65\" width=\"8\" height=\"70\" fill=\"var(--svg-stroke)\"/>\n  <path d=\"M228,100 L240,100 L246,88 L258,112 L270,88 L282,112 L294,88 L302,100 L314,100\" fill=\"none\" stroke=\"var(--warn)\" stroke-width=\"2.5\"/>\n  <rect x=\"314\" y=\"84\" width=\"32\" height=\"32\" rx=\"4\" fill=\"var(--primary)\"/>\n  <text x=\"325\" y=\"104\" font-size=\"12\" fill=\"#fff\" font-weight=\"bold\">m</text>\n  <text x=\"265\" y=\"80\" font-size=\"12\" fill=\"var(--warn)\" font-weight=\"bold\">k</text>\n  <text x=\"255\" y=\"170\" font-size=\"12\" fill=\"var(--svg-stroke)\" font-weight=\"bold\">Con lắc lò xo</text>\n</svg>", "figureDesc": "Hình vẽ con lắc đơn chiều dài l và con lắc lò xo gồm vật m gắn lò xo độ cứng k.", "extraExamples": [{"ctx": "Đời thường (Quả bóng ném lên)", "text": "Ném bóng lên đỉnh cao nhất, nó đứng yên 1 tích tắc (v=0) nhưng trọng lực vẫn kéo nó xuống hết cỡ → giống vật ở vị trí biên!", "mapsTo": "Ở biên v = 0, |a| max"}, {"ctx": "Đi chợ / Mẹo nhớ", "text": "Con lắc lò xo T = 2π√(m/k) — nhớ mẹo 'Tình = 2π căn (mua/kẹo)'. Con lắc đơn T = 2π√(l/g) — 'Tình = 2π căn (lòng/gà)'.", "mapsTo": "Công thức chu kì 2 con lắc"}, {"ctx": "So sánh tốc độ", "text": "Nếu m tăng 4 lần (vật nặng hơn), √4 = 2 nên chu kì con lắc lò xo tăng 2 lần (dao động chậm lại).", "mapsTo": "Tỉ lệ T ~ √m"}], "questions": [{"id": "s2_q1", "type": "mcq", "prompt": "Tại vị trí cân bằng (x = 0) của một vật dao động điều hoà:", "options": ["v = 0 và |a| cực đại", "|v| cực đại và a = 0", "v = 0 và a = 0", "|v| cực đại và |a| cực đại"], "answer": 1, "hints": ["Liên hệ chiếc xích đu lúc lao qua chính giữa.", "a = -ω²x nên khi x = 0 thì a bằng bao nhiêu?"], "explain": "Tại x = 0: a = -ω²·0 = 0, còn vận tốc đạt độ lớn cực đại |v|max = ωA."}, {"id": "s2_q2", "type": "mcq", "prompt": "Vectơ gia tốc của vật dao động điều hoà luôn:", "options": ["Hướng ra xa vị trí cân bằng", "Cùng hướng với vận tốc", "Hướng về vị trí cân bằng", "Có độ lớn không đổi"], "answer": 2, "hints": ["Nhìn dấu trừ trong công thức a = -ω²x."], "explain": "Vì a = -ω²x luôn ngược dấu với x nên vectơ gia tốc luôn hướng về vị trí cân bằng."}, {"id": "s2_q3", "type": "mcq", "prompt": "Một con lắc đơn có chiều dài l = 1 m đặt tại nơi có g = π² m/s². Chu kì dao động nhỏ của nó là:", "options": ["1 s", "2 s", "4 s", "0,5 s"], "answer": 1, "hints": ["Dùng T = 2π√(l/g).", "√(1/π²) = 1/π, nhân với 2π sẽ rút gọn hết π!"], "explain": "T = 2π√(1/π²) = 2π · (1/π) = 2 s."}, {"id": "s2_q4", "type": "tf", "prompt": "Đúng hay Sai: Vận tốc v sớm pha π/2 so với li độ x, còn gia tốc a ngược pha với li độ x.", "options": ["Đúng", "Sai"], "answer": 0, "hints": ["So sánh pha: x có φ, v có φ+π/2, a có φ+π."], "explain": "Đúng! v sớm pha π/2 so với x; a sớm pha π (tức ngược pha) so với x."}], "isomorphicQuestions": [{"id": "s2_iso1", "type": "mcq", "prompt": "[Luyện lại] Con lắc lò xo gồm vật m = 0,4 kg và k = 40 N/m. Lấy π² ≈ 10. Chu kì T là:", "options": ["0,2π s (≈ 0,63 s)", "2π s", "0,1 s", "1 s"], "answer": 0, "hints": ["T = 2π√(m/k) = 2π√(0,4/40) = 2π√(0,01)."], "explain": "√(0,01) = 0,1 → T = 2π · 0,1 = 0,2π s."}, {"id": "s2_iso2", "type": "tf", "prompt": "[Luyện lại] Tại vị trí biên x = +A, vật có tốc độ lớn nhất.", "options": ["Đúng", "Sai"], "answer": 1, "hints": ["Ở biên vật phải đổi chiều chuyển động."], "explain": "Sai! Ở biên vật dừng lại tức thời (v = 0)."}], "essay": {"id": "s2_e1", "prompt": "Một vật dao động điều hoà có A = 5 cm, ω = 4 rad/s. Tính tốc độ cực đại vmax và độ lớn gia tốc cực đại amax.", "steps": [{"role": "bot", "text": "Bước 1: Để tìm tốc độ cực đại vmax (khi đi qua VTCB), ta dùng công thức liên hệ giữa ω và A. Em tự viết và tính nhé (đơn vị cm/s)."}, {"role": "student", "label": "Tính vmax:", "formulaExpected": "vmax=ωA", "valueExpected": "20", "unit": "cm/s", "hints": ["Công thức: vmax = ω·A.", "Thay ω = 4 và A = 5."], "sample": "vmax = ωA = 4·5 = 20 cm/s"}, {"role": "bot", "text": "Bước 2: Giờ em tính độ lớn gia tốc cực đại amax tại vị trí biên (nhớ là ω bình phương nhân A, đơn vị cm/s²)."}, {"role": "student", "label": "Tính amax:", "formulaExpected": "amax=ω²A", "valueExpected": "80", "unit": "cm/s²", "hints": ["Công thức: amax = ω²·A.", "4² = 16, nhân 5."], "sample": "amax = ω²A = 4²·5 = 80 cm/s²"}]}}, {"id": "s3", "num": 3, "title": "Năng lượng trong Dao động", "goal": "Hiểu sự chuyển hoá qua lại giữa Động năng và Thế năng và bảo toàn Cơ năng.", "duration": "3 phút", "whyFirst": "Biết x và v rồi thì mình xem năng lượng lúc nào dồn vào chuyển động (động năng), lúc nào dồn vào độ căng/độ cao (thế năng).", "eli5": "Tổng số tiền em có là Cơ năng W = 100k (không đổi). Trong túi trái có Động năng (tiền chạy), túi phải có Thế năng (tiền độ cao). Lúc em đứng im ở biên, tiền dồn hết sang túi Thế năng (100k). Lúc em lao nhanh nhất ở giữa, tiền dồn hết sang túi Động năng (100k)!", "standard": "Lực kéo về: F = ma = -mω²x (lò xo: F = -kx; con lắc đơn: F = -mg·sinα). Động năng: Wđ = ½mv². Thế năng: Wt = ½mω²x² = ½kx² (đơn: mgl(1-cosα)). Cơ năng: W = Wđ + Wt = ½mω²A² = ½kA² (đơn: mgl(1-cosα₀)). Wđ và Wt biến thiên tuần hoàn với chu kì T' = T/2.", "traps": ["Nhầm chu kì biến thiên của năng lượng là T: Sai! Vì v² và x² làm cả 2 nửa âm/dương đều thành dương, nên chu kì của Wđ và Wt chỉ bằng T/2 (tần số gấp đôi 2f).", "Tưởng cơ năng dao động tăng giảm: Trong dao động điều hoà (bỏ qua ma sát), cơ năng W luôn KHÔNG ĐỔI."], "figureSvg": "<svg viewBox=\"0 0 400 190\" xmlns=\"http://www.w3.org/2000/svg\">\n  <line x1=\"40\" y1=\"150\" x2=\"365\" y2=\"150\" stroke=\"var(--svg-stroke)\" stroke-width=\"1.5\"/>\n  <line x1=\"200\" y1=\"15\" x2=\"200\" y2=\"158\" stroke=\"var(--svg-stroke)\" stroke-width=\"1.5\"/>\n  <line x1=\"80\" y1=\"35\" x2=\"320\" y2=\"35\" stroke=\"var(--warn)\" stroke-width=\"2.5\"/>\n  <path d=\"M80,35 Q200,265 320,35\" fill=\"none\" stroke=\"var(--primary)\" stroke-width=\"2.5\"/>\n  <path d=\"M80,150 Q200,-80 320,150\" fill=\"none\" stroke=\"var(--danger)\" stroke-width=\"2.5\"/>\n  <line x1=\"80\" y1=\"35\" x2=\"80\" y2=\"150\" stroke=\"var(--svg-grid)\" stroke-dasharray=\"4,4\"/>\n  <line x1=\"320\" y1=\"35\" x2=\"320\" y2=\"150\" stroke=\"var(--svg-grid)\" stroke-dasharray=\"4,4\"/>\n  <line x1=\"115\" y1=\"92\" x2=\"285\" y2=\"92\" stroke=\"var(--svg-grid)\" stroke-dasharray=\"3,3\"/>\n  <text x=\"328\" y=\"39\" font-size=\"12\" fill=\"var(--warn)\" font-weight=\"bold\">Cơ năng W</text>\n  <text x=\"115\" y=\"80\" font-size=\"12\" fill=\"var(--primary)\" font-weight=\"bold\">Wₜ</text>\n  <text x=\"275\" y=\"80\" font-size=\"12\" fill=\"var(--danger)\" font-weight=\"bold\">Wđ</text>\n  <text x=\"206\" y=\"96\" font-size=\"11\" fill=\"var(--svg-stroke)\">W/2</text>\n  <text x=\"68\" y=\"168\" font-size=\"12\" fill=\"var(--svg-stroke)\">-A</text>\n  <text x=\"196\" y=\"168\" font-size=\"12\" fill=\"var(--svg-stroke)\">0</text>\n  <text x=\"315\" y=\"168\" font-size=\"12\" fill=\"var(--svg-stroke)\">+A</text>\n  <text x=\"355\" y=\"168\" font-size=\"12\" fill=\"var(--svg-stroke)\" font-weight=\"bold\">x</text>\n</svg>", "figureDesc": "Đồ thị parabol thể hiện Thế năng Wt (xanh, cực tiểu tại 0), Động năng Wđ (đỏ, cực đại tại 0) và Cơ năng W (đường thẳng ngang màu cam).", "extraExamples": [{"ctx": "Chơi tàu lượn siêu tốc", "text": "Lên đỉnh dốc cao nhất tàu đi chậm (Wt max, Wđ min). Lao xuống đáy dốc tàu phi cực nhanh (Wđ max, Wt min).", "mapsTo": "Chuyển hoá Wđ ↔ Wt"}, {"ctx": "Tính nhanh bằng tỉ lệ", "text": "Cơ năng W = 10 J. Khi x = 0 (VTCB) thì Wt = 0 → Wđ = 10 J. Khi ở giữa sao cho Wt = 4 J thì Wđ = 10 - 4 = 6 J.", "mapsTo": "W = Wđ + Wt không đổi"}, {"ctx": "Đời thường / Tần số kép", "text": "Mỗi 1 chu kì xích đu, em đi qua VTCB 2 lần → động năng đạt đỉnh 2 lần trong 1 chu kì, tức chu kì của Wđ là T/2.", "mapsTo": "T' = T/2"}], "questions": [{"id": "s3_q1", "type": "mcq", "prompt": "Khi vật đi từ vị trí biên về vị trí cân bằng:", "options": ["Động năng giảm, thế năng tăng", "Động năng tăng, thế năng giảm", "Cơ năng tăng dần", "Cả động năng và thế năng đều giảm"], "answer": 1, "hints": ["Đi về VTCB thì vật chạy nhanh hơn hay chậm hơn?"], "explain": "Về VTCB tốc độ tăng → Động năng Wđ tăng, li độ |x| giảm → Thế năng Wt giảm. Cơ năng W giữ nguyên.", "figureSvg": "<svg viewBox=\"0 0 400 190\" xmlns=\"http://www.w3.org/2000/svg\">\n  <line x1=\"40\" y1=\"150\" x2=\"365\" y2=\"150\" stroke=\"var(--svg-stroke)\" stroke-width=\"1.5\"/>\n  <line x1=\"200\" y1=\"15\" x2=\"200\" y2=\"158\" stroke=\"var(--svg-stroke)\" stroke-width=\"1.5\"/>\n  <line x1=\"80\" y1=\"35\" x2=\"320\" y2=\"35\" stroke=\"var(--warn)\" stroke-width=\"2.5\"/>\n  <path d=\"M80,35 Q200,265 320,35\" fill=\"none\" stroke=\"var(--primary)\" stroke-width=\"2.5\"/>\n  <path d=\"M80,150 Q200,-80 320,150\" fill=\"none\" stroke=\"var(--danger)\" stroke-width=\"2.5\"/>\n  <line x1=\"80\" y1=\"35\" x2=\"80\" y2=\"150\" stroke=\"var(--svg-grid)\" stroke-dasharray=\"4,4\"/>\n  <line x1=\"320\" y1=\"35\" x2=\"320\" y2=\"150\" stroke=\"var(--svg-grid)\" stroke-dasharray=\"4,4\"/>\n  <line x1=\"115\" y1=\"92\" x2=\"285\" y2=\"92\" stroke=\"var(--svg-grid)\" stroke-dasharray=\"3,3\"/>\n  <text x=\"328\" y=\"39\" font-size=\"12\" fill=\"var(--warn)\" font-weight=\"bold\">Cơ năng W</text>\n  <text x=\"115\" y=\"80\" font-size=\"12\" fill=\"var(--primary)\" font-weight=\"bold\">Wₜ</text>\n  <text x=\"275\" y=\"80\" font-size=\"12\" fill=\"var(--danger)\" font-weight=\"bold\">Wđ</text>\n  <text x=\"206\" y=\"96\" font-size=\"11\" fill=\"var(--svg-stroke)\">W/2</text>\n  <text x=\"68\" y=\"168\" font-size=\"12\" fill=\"var(--svg-stroke)\">-A</text>\n  <text x=\"196\" y=\"168\" font-size=\"12\" fill=\"var(--svg-stroke)\">0</text>\n  <text x=\"315\" y=\"168\" font-size=\"12\" fill=\"var(--svg-stroke)\">+A</text>\n  <text x=\"355\" y=\"168\" font-size=\"12\" fill=\"var(--svg-stroke)\" font-weight=\"bold\">x</text>\n</svg>", "figureDesc": "Đồ thị năng lượng theo li độ x."}, {"id": "s3_q2", "type": "mcq", "prompt": "Một vật dao động điều hoà với chu kì T = 2 s. Động năng và thế năng biến thiên tuần hoàn với chu kì bằng:", "options": ["4 s", "2 s", "1 s", "0,5 s"], "answer": 2, "hints": ["Nhớ: Trong 1 chu kì dao động, năng lượng lặp lại 2 lần."], "explain": "Chu kì biến thiên của Wđ và Wt là T' = T/2 = 2/2 = 1 s."}, {"id": "s3_q3", "type": "mcq", "prompt": "Con lắc lò xo có k = 100 N/m, biên độ A = 0,1 m. Cơ năng của con lắc là:", "options": ["0,5 J", "1 J", "5 J", "10 J"], "answer": 0, "hints": ["Dùng W = ½kA²."], "explain": "W = ½ · 100 · (0,1)² = 50 · 0,01 = 0,5 J."}, {"id": "s3_q4", "type": "tf", "prompt": "Đúng hay Sai: Tại x = ±A, thế năng đạt cực đại và động năng bằng 0.", "options": ["Đúng", "Sai"], "answer": 0, "hints": ["Tại biên v = 0 nên Wđ = ½mv² = 0."], "explain": "Đúng! Vì v = 0 nên Wđ = 0, toàn bộ cơ năng chuyển thành thế năng Wt = W."}], "isomorphicQuestions": [{"id": "s3_iso1", "type": "mcq", "prompt": "[Luyện lại] Cơ năng của hệ là 2 J. Tại thời điểm thế năng Wt = 0,6 J thì động năng Wđ bằng:", "options": ["1,4 J", "2,6 J", "1,2 J", "0,6 J"], "answer": 0, "hints": ["Wđ = W - Wt."], "explain": "Wđ = 2 - 0,6 = 1,4 J."}, {"id": "s3_iso2", "type": "mcq", "prompt": "[Luyện lại] Nếu tần số dao động của vật là f = 5 Hz thì tần số biến thiên của động năng là:", "options": ["2,5 Hz", "5 Hz", "10 Hz", "20 Hz"], "answer": 2, "hints": ["Chu kì giảm 1 nửa thì tần số tăng gấp đôi."], "explain": "f' = 2f = 10 Hz."}], "essay": {"id": "s3_e1", "prompt": "Con lắc lò xo có độ cứng k = 50 N/m dao động với biên độ A = 0,2 m. Tính cơ năng W và thế năng Wt tại vị trí x = 0,1 m.", "steps": [{"role": "bot", "text": "Bước 1: Em tính cơ năng toàn phần W của con lắc lò xo dựa vào k và A nhé (đơn vị J)."}, {"role": "student", "label": "Tính cơ năng W:", "formulaExpected": "W=1/2kA²", "valueExpected": "1", "unit": "J", "hints": ["Dùng W = 0.5 · k · A².", "0.5 · 50 · 0.04 = ?"], "sample": "W = ½kA² = 0,5·50·(0,2)² = 1 J"}, {"role": "bot", "text": "Bước 2: Bây giờ em tính thế năng Wt tại x = 0,1 m (cùng kiểu công thức nhưng thay A bằng x)."}, {"role": "student", "label": "Tính thế năng Wt:", "formulaExpected": "Wt=1/2kx²", "valueExpected": "0.25", "unit": "J", "hints": ["Wt = 0.5 · k · x².", "0.5 · 50 · 0.01 = ?"], "sample": "Wt = ½kx² = 0,5·50·(0,1)² = 0,25 J"}]}}, {"id": "s4", "num": 4, "title": "Tắt dần, Duy trì, Cưỡng bức & Cộng hưởng", "goal": "Phân biệt 3 loại dao động thực tế và giải thích được hiện tượng cộng hưởng.", "duration": "2–3 phút", "whyFirst": "Ngoài đời luôn có ma sát làm dao động yếu dần, nên ta cần hiểu cách giữ cho nó chạy tiếp (duy trì/cưỡng bức) và hiện tượng cộng hưởng nổi tiếng.", "eli5": "Đẩy xích đu rồi bỏ mặc → ma sát làm nó dừng dần (Tắt dần). Cứ đến lúc nó quay lại ta đẩy nhẹ một cái đúng nhịp → nó đung đưa mãi không đổi (Duy trì). Bố cứ lắc nhịp theo tốc độ của bố bắt nó đi theo → Cưỡng bức. Nếu nhịp bố đẩy TRÙNG ĐÚNG nhịp riêng của xích đu → xích đu văng cao đột biến gọi là Cộng hưởng!", "standard": "Tắt dần: biên độ & cơ năng giảm dần do ma sát/lực cản (VD: giảm xóc, cửa tự động). Duy trì: giữ biên độ không đổi, không đổi chu kì riêng (VD: đồng hồ quả lắc). Cưỡng bức: chịu ngoại lực tuần hoàn, f = f_lực, biên độ phụ thuộc F, |f-f₀| và lực cản (VD: thân xe dao động). Cộng hưởng: f = f₀ → A cực đại.", "traps": ["Tưởng dao động cưỡng bức luôn có tần số bằng f₀: Sai! Nó luôn theo tần số của ngoại lực cưỡng bức f.", "Tưởng cộng hưởng chỉ có hại (sập cầu): Nó còn có ích (điều hưởng đàn ghi-ta, lò vi sóng, mạch thu sóng radio)."], "figureSvg": "<svg viewBox=\"0 0 420 165\" xmlns=\"http://www.w3.org/2000/svg\">\n  <text x=\"20\" y=\"20\" font-size=\"12\" fill=\"var(--svg-stroke)\" font-weight=\"bold\">Dao động tắt dần</text>\n  <line x1=\"15\" y1=\"80\" x2=\"195\" y2=\"80\" stroke=\"var(--svg-grid)\"/>\n  <path d=\"M15,35 C30,35 35,120 50,120 C65,120 70,50 85,50 C100,50 105,105 120,105 C135,105 140,65 155,65 C170,65 175,88 190,82\" fill=\"none\" stroke=\"var(--danger)\" stroke-width=\"2.5\"/>\n  <text x=\"225\" y=\"20\" font-size=\"12\" fill=\"var(--svg-stroke)\" font-weight=\"bold\">Đường cộng hưởng (A theo f)</text>\n  <line x1=\"225\" y1=\"135\" x2=\"400\" y2=\"135\" stroke=\"var(--svg-stroke)\" stroke-width=\"1.5\"/>\n  <line x1=\"225\" y1=\"30\" x2=\"225\" y2=\"135\" stroke=\"var(--svg-stroke)\" stroke-width=\"1.5\"/>\n  <path d=\"M230,128 Q285,124 310,38 Q335,124 395,128\" fill=\"none\" stroke=\"var(--primary)\" stroke-width=\"2.5\"/>\n  <line x1=\"310\" y1=\"38\" x2=\"310\" y2=\"135\" stroke=\"var(--success)\" stroke-dasharray=\"4,4\"/>\n  <text x=\"303\" y=\"150\" font-size=\"12\" fill=\"var(--success)\" font-weight=\"bold\">f₀</text>\n  <text x=\"315\" y=\"45\" font-size=\"11\" fill=\"var(--primary)\" font-weight=\"bold\">A max</text>\n</svg>", "figureDesc": "Bên trái là đường dao động tắt dần (biên độ giảm dần). Bên phải là đường cong cộng hưởng có đỉnh cực đại tại f = f₀.", "extraExamples": [{"ctx": "Đi xe máy qua ổ gà", "text": "Bộ giảm xóc trên xe máy là ứng dụng của dao động tắt dần để xe không nảy tưng tưng mãi.", "mapsTo": "Ứng dụng tắt dần"}, {"ctx": "Đồng hồ quả lắc cũ", "text": "Pin hoặc dây cót bù đúng phần năng lượng mất do ma sát sau mỗi chu kì → dao động duy trì.", "mapsTo": "Ứng dụng duy trì"}, {"ctx": "Đẩy xích đu", "text": "Nếu em đẩy đúng nhịp tự nhiên của xích đu (f = f₀), chỉ cần đẩy nhẹ mà xích đu vẫn bay cao nhất → cộng hưởng.", "mapsTo": "Hiện tượng cộng hưởng"}], "questions": [{"id": "s4_q1", "type": "mcq", "prompt": "Nguyên nhân chính gây ra dao động tắt dần là:", "options": ["Chu kì thay đổi", "Ma sát và lực cản làm cơ năng chuyển thành nhiệt năng", "Ngoại lực tuần hoàn", "Biên độ ban đầu quá lớn"], "answer": 1, "hints": ["Tại sao xích đu không đung đưa mãi nếu không ai đẩy?"], "explain": "Lực cản và ma sát tiêu hao cơ năng thành nhiệt năng nên biên độ giảm dần."}, {"id": "s4_q2", "type": "mcq", "prompt": "Hiện tượng cộng hưởng xảy ra khi:", "options": ["f lực cưỡng bức > f₀", "f lực cưỡng bức < f₀", "f lực cưỡng bức = f₀", "Lực cản thật lớn"], "answer": 2, "hints": ["Nhìn đỉnh cao nhất trên đồ thị cộng hưởng."], "explain": "Khi tần số ngoại lực cưỡng bức bằng tần số riêng f₀ thì biên độ đạt cực đại (cộng hưởng)."}, {"id": "s4_q3", "type": "mcq", "prompt": "Thiết bị nào sau đây là ứng dụng của dao động duy trì?", "options": ["Bộ giảm xóc ô tô", "Cửa đóng tự động", "Đồng hồ quả lắc", "Cầu bị rung khi đoàn quân bước đều"], "answer": 2, "hints": ["Cái nào giữ biên độ không đổi và đúng chu kì để đếm giờ?"], "explain": "Đồng hồ quả lắc là ví dụ điển hình của dao động duy trì."}, {"id": "s4_q4", "type": "tf", "prompt": "Đúng hay Sai: Tần số của dao động cưỡng bức luôn bằng tần số của ngoại lực cưỡng bức.", "options": ["Đúng", "Sai"], "answer": 0, "hints": ["Từ 'cưỡng bức' nghĩa là bị ép chạy theo nhịp bên ngoài."], "explain": "Đúng! Dao động cưỡng bức có tần số đúng bằng tần số của lực cưỡng bức."}], "isomorphicQuestions": [{"id": "s4_iso1", "type": "mcq", "prompt": "[Luyện lại] Một hệ có tần số riêng f₀ = 2 Hz. Để cộng hưởng xảy ra, ngoại lực phải có tần số:", "options": ["1 Hz", "2 Hz", "4 Hz", "0,5 Hz"], "answer": 1, "hints": ["f = f₀."], "explain": "Điều kiện cộng hưởng là f = f₀ = 2 Hz."}, {"id": "s4_iso2", "type": "mcq", "prompt": "[Luyện lại] Trong dao động tắt dần, đại lượng nào sau đây giảm dần theo thời gian?", "options": ["Biên độ và cơ năng", "Chỉ tần số", "Chỉ khối lượng", "Chu kì riêng"], "answer": 0, "hints": ["Càng lúc dao động càng yếu và nhỏ lại."], "explain": "Biên độ và cơ năng giảm dần theo thời gian."}], "essay": {"id": "s4_e1", "prompt": "Giải thích bằng lời ngắn gọn: Vì sao khi qua cầu treo, đoàn quân không được đi đều bước?", "steps": [{"role": "bot", "text": "Bước 1: Em hãy nêu rõ tác dụng của việc cả đoàn quân dậm chân đều nhịp lên cây cầu (đây là loại dao động gì?)."}, {"role": "student", "label": "Loại dao động gây ra cho cầu:", "formulaExpected": "cưỡng bức", "valueExpected": "cưỡng bức", "unit": "", "hints": ["Tác động lặp đi lặp lại tuần hoàn từ bên ngoài gọi là dao động..."], "sample": "Gây ra dao động cưỡng bức cho cầu với tần số bằng tần số bước chân."}, {"role": "bot", "text": "Bước 2: Điều nguy hiểm gì sẽ xảy ra nếu tần số bước chân trùng đúng tần số riêng f₀ của cầu?"}, {"role": "student", "label": "Tên hiện tượng nguy hiểm:", "formulaExpected": "cộng hưởng", "valueExpected": "cộng hưởng", "unit": "", "hints": ["f = f₀ gây ra hiện tượng..."], "sample": "Xảy ra hiện tượng cộng hưởng, biên độ rung tăng cực đại làm gãy/sập cầu."}]}}, {"id": "s5", "num": 5, "title": "Vòng tròn lượng giác", "goal": "Dùng vòng tròn lượng giác để tìm nhanh vị trí, chiều chuyển động và thời gian đi giữa 2 vị trí đặc biệt.", "duration": "4 phút", "whyFirst": "Đây là 'vũ khí tối thượng' giải nhanh 80% bài tập thời gian dao động mà không cần bấm máy giải phương trình lượng giác rối rắm.", "eli5": "Hãy tưởng tượng có 1 con bọ chạy đều ngược chiều kim đồng hồ trên mép 1 chiếc đĩa tròn. Bóng của nó chiếu thẳng xuống đường kính ngang chính là vật dao động! Nửa trên đĩa bóng chạy sang trái (chiều âm), nửa dưới đĩa bóng chạy sang phải (chiều dương).", "standard": "Chiều dương vòng tròn: ngược chiều kim đồng hồ. 3 bước giải: (1) Xác định vị trí đầu/cuối trên vòng tròn (dựa vào x, chiều v, Wt/Wđ). (2) Tính góc quét Δφ = ωΔt. (3) Dùng lượng giác tính kết quả. Các mốc nhanh từ 0 → A/2 mất T/12; 0 → A√2/2 mất T/8; 0 → A√3/2 mất T/6; 0 → A mất T/4.", "traps": ["Quên chiều chuyển động: Nửa trên là v < 0 (đi về -A), nửa dưới là v > 0 (đi về +A).", "Nhầm Δφ = ωΔt với góc trong tam giác khi chưa đổi ra rad."], "figureSvg": "<svg viewBox=\"0 0 360 220\" xmlns=\"http://www.w3.org/2000/svg\">\n  <circle cx=\"180\" cy=\"110\" r=\"82\" fill=\"none\" stroke=\"var(--primary)\" stroke-width=\"2.5\"/>\n  <line x1=\"75\" y1=\"110\" x2=\"285\" y2=\"110\" stroke=\"var(--svg-stroke)\" stroke-width=\"1.5\"/>\n  <line x1=\"180\" y1=\"18\" x2=\"180\" y2=\"202\" stroke=\"var(--svg-grid)\" stroke-dasharray=\"4,4\"/>\n  <line x1=\"180\" y1=\"110\" x2=\"221\" y2=\"39\" stroke=\"var(--danger)\" stroke-width=\"2.5\"/>\n  <line x1=\"221\" y1=\"39\" x2=\"221\" y2=\"110\" stroke=\"var(--danger)\" stroke-dasharray=\"3,3\"/>\n  <circle cx=\"221\" cy=\"39\" r=\"5\" fill=\"var(--danger)\"/>\n  <circle cx=\"221\" cy=\"110\" r=\"4\" fill=\"var(--success)\"/>\n  <text x=\"275\" y=\"104\" font-size=\"12\" fill=\"var(--svg-stroke)\" font-weight=\"bold\">+A (0)</text>\n  <text x=\"58\" y=\"104\" font-size=\"12\" fill=\"var(--svg-stroke)\" font-weight=\"bold\">-A (π)</text>\n  <text x=\"172\" y=\"15\" font-size=\"11\" fill=\"var(--svg-stroke)\">π/2</text>\n  <text x=\"168\" y=\"216\" font-size=\"11\" fill=\"var(--svg-stroke)\">-π/2</text>\n  <text x=\"212\" y=\"128\" font-size=\"11\" fill=\"var(--success)\" font-weight=\"bold\">A/2</text>\n  <text x=\"228\" y=\"38\" font-size=\"11\" fill=\"var(--danger)\" font-weight=\"bold\">π/3</text>\n  <text x=\"130\" y=\"68\" font-size=\"11\" fill=\"var(--muted)\">← v &lt; 0 (âm)</text>\n  <text x=\"130\" y=\"160\" font-size=\"11\" fill=\"var(--muted)\">v &gt; 0 (dương) →</text>\n</svg>", "figureDesc": "Vòng tròn lượng giác bán kính A. Điểm π/3 chiếu xuống trục ngang là A/2 ở nửa trên (v < 0).", "extraExamples": [{"ctx": "Xem đồng hồ", "text": "1 vòng tròn là 2π ứng với 1 chu kì T. Nửa vòng (π) mất T/2. Một góc vuông (π/2) mất T/4.", "mapsTo": "Tỉ lệ góc quét và thời gian"}, {"ctx": "Năng lượng nhanh", "text": "Tại x = ±A/2 thì Wt = W/4 → Wđ = 3Wt. Tại x = ±A√2/2 thì Wt = Wđ = W/2.", "mapsTo": "Mốc năng lượng trên vòng tròn"}, {"ctx": "Đi từ biên về VTCB", "text": "Từ +A về 0 mất góc π/2 → thời gian đúng bằng T/4.", "mapsTo": "Tính thời gian ngắn nhất"}], "questions": [{"id": "s5_q1", "type": "mcq", "prompt": "Trên vòng tròn lượng giác, chiều dương quy ước là:", "options": ["Cùng chiều kim đồng hồ", "Ngược chiều kim đồng hồ", "Từ trên xuống dưới", "Tùy ý người vẽ"], "answer": 1, "hints": ["Nhìn mũi tên chiều quay trong sơ đồ lượng giác."], "explain": "Chiều dương quy ước luôn là ngược chiều kim đồng hồ."}, {"id": "s5_q2", "type": "mcq", "prompt": "Thời gian ngắn nhất để vật đi từ vị trí cân bằng (x = 0) đến x = A/2 là:", "options": ["T/4", "T/6", "T/8", "T/12"], "answer": 3, "hints": ["cos(π/3) = 1/2, mà từ π/2 (x=0) đến π/3 là góc π/6."], "explain": "Góc quét π/6 ứng với (π/6)/(2π) · T = T/12."}, {"id": "s5_q3", "type": "mcq", "prompt": "Điểm ở nửa TRÊN vòng tròn lượng giác (góc từ 0 đến π) có vận tốc:", "options": ["v > 0 (theo chiều dương)", "v < 0 (theo chiều âm)", "v = 0", "Không xác định"], "answer": 1, "hints": ["Quay ngược chiều kim đồng hồ ở nửa trên thì bóng đi sang trái."], "explain": "Ở nửa trên, bóng di chuyển từ +A về -A nên v < 0 (theo chiều âm)."}, {"id": "s5_q4", "type": "mcq", "prompt": "Vị trí nào sau đây có động năng bằng thế năng (Wđ = Wt)?", "options": ["x = ±A/2", "x = ±A√2/2", "x = ±A√3/2", "x = 0"], "answer": 1, "hints": ["Wt = W/2 → (x/A)² = 1/2."], "explain": "Khi x = ±A√2/2 thì Wt = ½kA²·(1/2) = W/2 = Wđ."}], "isomorphicQuestions": [{"id": "s5_iso1", "type": "mcq", "prompt": "[Luyện lại] Thời gian ngắn nhất vật đi từ x = A/2 đến x = A là:", "options": ["T/12", "T/6", "T/4", "T/8"], "answer": 1, "hints": ["Góc từ π/3 về 0 là π/3."], "explain": "(π/3)/(2π)·T = T/6."}, {"id": "s5_iso2", "type": "tf", "prompt": "[Luyện lại] Tại x = 0 và vật đang đi theo chiều dương thì pha dao động là -π/2.", "options": ["Đúng", "Sai"], "answer": 0, "hints": ["Điểm đáy vòng tròn có góc -π/2 và đang quay sang phải (+A)."], "explain": "Đúng! Đáy vòng tròn là -π/2, bóng đi về +A (chiều dương)."}], "essay": {"id": "s5_e1", "prompt": "Một vật dao động với chu kì T = 2 s. Tính góc quét Δφ (theo rad) sau khoảng thời gian Δt = 0,5 s.", "steps": [{"role": "bot", "text": "Bước 1: Em hãy tính tần số góc ω từ chu kì T = 2 s (nhớ giữ π hoặc ghi pi)."}, {"role": "student", "label": "Tính ω:", "formulaExpected": "ω=2π/T", "valueExpected": "3.14", "unit": "rad/s", "hints": ["ω = 2π/T = 2π/2 = π ≈ 3.14."], "sample": "ω = 2π/T = π rad/s"}, {"role": "bot", "text": "Bước 2: Nhân ω với Δt = 0,5 s để ra góc quét Δφ (theo rad)."}, {"role": "student", "label": "Tính góc quét Δφ:", "formulaExpected": "Δφ=ωΔt", "valueExpected": "1.57", "unit": "rad", "hints": ["Δφ = π · 0.5 = π/2 ≈ 1.57."], "sample": "Δφ = ωΔt = π·0,5 = π/2 rad"}]}}, {"id": "s6", "num": 6, "title": "Sóng cơ & Phương trình sóng", "goal": "Hiểu bản chất sóng cơ (phần tử đứng tại chỗ, năng lượng truyền đi), phân biệt sóng dọc/ngang và tính λ, v, f.", "duration": "3–4 phút", "whyFirst": "Bây giờ ta bước sang Chương 2: Sóng! Sóng thực chất là nhiều dao động từ Chương 1 nối tiếp nhau lan truyền ra không gian.", "eli5": "Hãy nhìn các cổ động viên trên sân vận động làm 'làn sóng người': từng người chỉ đứng lên rồi ngồi xuống TẠI CHỖ (dao động tại chỗ), không ai chạy theo cả sân, nhưng hình làn sóng thì chạy vòng quanh sân! Đó chính là sóng cơ.", "standard": "Sóng cơ là biến dạng cơ lan truyền trong môi trường đàn hồi (không truyền trong chân không). Sóng dọc: dao động trùng phương truyền (rắn, lỏng, khí). Sóng ngang: dao động vuông góc phương truyền (rắn, mặt chất lỏng). Bước sóng λ = vT = v/f. Cường độ sóng I = E/(SΔt) = P/S. Phương trình sóng: u = A·cos(2πt/T - 2πx/λ). Cùng pha cách kλ, ngược pha cách (k+½)λ.", "traps": ["Tưởng sóng nước đẩy miếng phao trôi đi xa: Sai! Sóng chỉ làm phao nhấp nhô tại chỗ, năng lượng mới truyền đi.", "Nhầm tốc độ truyền sóng (v = λf) với tốc độ dao động của phần tử sóng."], "figureSvg": "<svg viewBox=\"0 0 420 155\" xmlns=\"http://www.w3.org/2000/svg\">\n  <line x1=\"20\" y1=\"80\" x2=\"400\" y2=\"80\" stroke=\"var(--svg-stroke)\" stroke-width=\"1.5\"/>\n  <path d=\"M25,80 C55,20 85,20 115,80 C145,140 175,140 205,80 C235,20 265,20 295,80 C325,140 355,140 385,80\" fill=\"none\" stroke=\"var(--primary)\" stroke-width=\"3\"/>\n  <line x1=\"70\" y1=\"35\" x2=\"250\" y2=\"35\" stroke=\"var(--success)\" stroke-width=\"2\"/>\n  <line x1=\"70\" y1=\"35\" x2=\"70\" y2=\"80\" stroke=\"var(--svg-grid)\" stroke-dasharray=\"3,3\"/>\n  <line x1=\"250\" y1=\"35\" x2=\"250\" y2=\"80\" stroke=\"var(--svg-grid)\" stroke-dasharray=\"3,3\"/>\n  <text x=\"138\" y=\"27\" font-size=\"12\" fill=\"var(--success)\" font-weight=\"bold\">λ (1 bước sóng)</text>\n  <text x=\"380\" y=\"100\" font-size=\"12\" fill=\"var(--svg-stroke)\" font-weight=\"bold\">x</text>\n  <circle cx=\"70\" cy=\"35\" r=\"4\" fill=\"var(--danger)\"/>\n  <circle cx=\"250\" cy=\"35\" r=\"4\" fill=\"var(--danger)\"/>\n  <text x=\"58\" y=\"148\" font-size=\"11\" fill=\"var(--muted)\">2 điểm đỉnh sóng liên tiếp dao động cùng pha (cách nhau λ)</text>\n</svg>", "figureDesc": "Đường cong hình sin của sóng, khoảng cách giữa 2 đỉnh sóng liên tiếp được đánh dấu là 1 bước sóng λ.", "extraExamples": [{"ctx": "Chơi dây nhảy", "text": "Lắc tay lên xuống nhưng gợn sóng chạy ngang dọc sợi dây → dao động vuông góc phương truyền → Sóng ngang.", "mapsTo": "Sóng ngang"}, {"ctx": "Xếp hàng dồn toa", "text": "Người sau đẩy lưng người trước dồn tới trước rồi bật lại → dao động trùng phương truyền → Sóng dọc.", "mapsTo": "Sóng dọc"}, {"ctx": "Tính nhanh bước sóng", "text": "Sóng có tốc độ v = 2 m/s, tần số f = 4 Hz → bước sóng λ = v/f = 2/4 = 0,5 m.", "mapsTo": "λ = v/f"}], "questions": [{"id": "s6_q1", "type": "mcq", "prompt": "Khi sóng cơ truyền đi trong môi trường, thứ thực sự được truyền đi theo phương truyền sóng là:", "options": ["Các phần tử vật chất", "Năng lượng (và trạng thái dao động)", "Chỉ khối lượng", "Không có gì truyền đi"], "answer": 1, "hints": ["Nhớ hình ảnh chiếc phao trên mặt biển hoặc làn sóng người."], "explain": "Phần tử môi trường chỉ dao động tại chỗ; chỉ có năng lượng và pha dao động lan truyền."}, {"id": "s6_q2", "type": "mcq", "prompt": "Sóng cơ có chu kì T = 0,5 s, tốc độ truyền sóng v = 4 m/s. Bước sóng λ bằng:", "options": ["8 m", "2 m", "0,125 m", "4,5 m"], "answer": 1, "hints": ["Dùng công thức λ = v·T."], "explain": "λ = v·T = 4 · 0,5 = 2 m."}, {"id": "s6_q3", "type": "mcq", "prompt": "Trên cùng phương truyền sóng, hai điểm gần nhất dao động ngược pha cách nhau:", "options": ["λ", "λ/2", "λ/4", "2λ"], "answer": 1, "hints": ["Công thức ngược pha là (k + 1/2)λ, lấy k = 0."], "explain": "Với k = 0, khoảng cách gần nhất giữa 2 điểm ngược pha là λ/2."}, {"id": "s6_q4", "type": "tf", "prompt": "Đúng hay Sai: Sóng dọc có các phần tử dao động theo phương trùng với phương truyền sóng và truyền được trong rắn, lỏng, khí.", "options": ["Đúng", "Sai"], "answer": 0, "hints": ["Sóng ngang mới là vuông góc."], "explain": "Đúng! Sóng dọc dao động trùng phương truyền và đi được qua cả 3 thể rắn, lỏng, khí."}], "isomorphicQuestions": [{"id": "s6_iso1", "type": "mcq", "prompt": "[Luyện lại] Một sóng có f = 20 Hz và λ = 0,5 m. Tốc độ truyền sóng v là:", "options": ["40 m/s", "10 m/s", "20,5 m/s", "0,025 m/s"], "answer": 1, "hints": ["v = f·λ."], "explain": "v = 20 · 0,5 = 10 m/s."}, {"id": "s6_iso2", "type": "tf", "prompt": "[Luyện lại] Sóng cơ truyền được trong chân không.", "options": ["Đúng", "Sai"], "answer": 1, "hints": ["Sóng cơ cần môi trường đàn hồi (vật chất)."], "explain": "Sai! Chỉ sóng điện từ mới truyền được trong chân không."}], "essay": {"id": "s6_e1", "prompt": "Một sóng cơ có tốc độ v = 6 m/s và chu kì T = 0,5 s. Tính bước sóng λ và tần số f.", "steps": [{"role": "bot", "text": "Bước 1: Em tính tần số f từ chu kì T = 0,5 s."}, {"role": "student", "label": "Tính tần số f:", "formulaExpected": "f=1/T", "valueExpected": "2", "unit": "Hz", "hints": ["f = 1 / 0.5."], "sample": "f = 1/T = 1/0,5 = 2 Hz"}, {"role": "bot", "text": "Bước 2: Giờ em tính bước sóng λ dựa vào v và T (hoặc v và f)."}, {"role": "student", "label": "Tính bước sóng λ:", "formulaExpected": "λ=vT", "valueExpected": "3", "unit": "m", "hints": ["λ = v·T = 6·0.5."], "sample": "λ = vT = 6·0,5 = 3 m"}]}}, {"id": "s7", "num": 7, "title": "Sóng âm & Sóng điện từ", "goal": "Nắm rõ thang nghe của tai người, tốc độ truyền âm và thứ tự thang sóng điện từ (từ Gamma đến Vô tuyến).", "duration": "3–4 phút", "whyFirst": "Sau khi biết sóng nói chung, ta khám phá 2 loại sóng quen thuộc nhất đời sống: âm thanh ta nghe hàng ngày và ánh sáng/wifi/tia X quanh ta.", "eli5": "Âm thanh giống như cái loa rung không khí (không có không khí thì không nghe thấy gì). Còn sóng điện từ (như ánh sáng Mặt Trời, sóng điện thoại) 'xịn' hơn nhiều: nó tự mang điện-từ bay xuyên cả vũ trụ trống rỗng với tốc độ ánh sáng 300.000 km/s!", "standard": "Sóng âm: tốc độ khí < lỏng < rắn. Tai người nghe: 16 Hz → 20.000 Hz (<16: hạ âm; >20.000: siêu âm). Cường độ âm I = P/S (W/m²), mức cường độ âm L = 10·log(I/I₀) (dB) với I₀ = 10⁻¹² W/m². Tần số càng lớn âm nghe càng cao; L càng lớn âm nghe càng to. Sóng điện từ: E và B vuông phương cùng pha, sóng ngang, truyền chân không c = 3·10⁸ m/s, λ = c/f, chiết suất n = c/v ≥ 1. Thứ tự bước sóng tăng: Gamma < X < Tử ngoại < Nhìn thấy (380–760nm) < Hồng ngoại < Vô tuyến.", "traps": ["Tưởng bước sóng càng lớn thì đâm xuyên càng mạnh: NGƯỢC LẠI! Bước sóng càng NHỎ → năng lượng càng LỚN → đâm xuyên càng mạnh (như tia X, tia gamma).", "Tưởng âm truyền trong không khí nhanh nhất: Sai! Rắn > Lỏng > Khí."], "figureSvg": "<svg viewBox=\"0 0 420 120\" xmlns=\"http://www.w3.org/2000/svg\">\n  <defs><linearGradient id=\"vis\" x1=\"0\" x2=\"1\"><stop offset=\"0%\" stop-color=\"#7c3aed\"/><stop offset=\"50%\" stop-color=\"#22c55e\"/><stop offset=\"100%\" stop-color=\"#ef4444\"/></linearGradient></defs>\n  <rect x=\"15\" y=\"38\" width=\"60\" height=\"32\" rx=\"4\" fill=\"#6366f1\" opacity=\"0.75\"/>\n  <rect x=\"78\" y=\"38\" width=\"60\" height=\"32\" rx=\"4\" fill=\"#3b82f6\" opacity=\"0.75\"/>\n  <rect x=\"141\" y=\"38\" width=\"60\" height=\"32\" rx=\"4\" fill=\"#8b5cf6\" opacity=\"0.75\"/>\n  <rect x=\"204\" y=\"38\" width=\"72\" height=\"32\" rx=\"4\" fill=\"url(#vis)\"/>\n  <rect x=\"279\" y=\"38\" width=\"60\" height=\"32\" rx=\"4\" fill=\"#f97316\" opacity=\"0.75\"/>\n  <rect x=\"342\" y=\"38\" width=\"63\" height=\"32\" rx=\"4\" fill=\"#64748b\" opacity=\"0.75\"/>\n  <text x=\"23\" y=\"58\" font-size=\"10\" fill=\"#fff\" font-weight=\"bold\">Gamma</text>\n  <text x=\"93\" y=\"58\" font-size=\"10\" fill=\"#fff\" font-weight=\"bold\">Tia X</text>\n  <text x=\"151\" y=\"58\" font-size=\"10\" fill=\"#fff\" font-weight=\"bold\">Tử ngoại</text>\n  <text x=\"214\" y=\"58\" font-size=\"10\" fill=\"#fff\" font-weight=\"bold\">Nhìn thấy</text>\n  <text x=\"285\" y=\"58\" font-size=\"10\" fill=\"#fff\" font-weight=\"bold\">Hồng ngoại</text>\n  <text x=\"350\" y=\"58\" font-size=\"10\" fill=\"#fff\" font-weight=\"bold\">Vô tuyến</text>\n  <text x=\"15\" y=\"25\" font-size=\"11\" fill=\"var(--danger)\" font-weight=\"bold\">← λ ngắn, f lớn, đâm xuyên mạnh</text>\n  <text x=\"265\" y=\"95\" font-size=\"11\" fill=\"var(--primary)\" font-weight=\"bold\">λ dài, f nhỏ →</text>\n  <text x=\"202\" y=\"90\" font-size=\"10\" fill=\"var(--svg-stroke)\">380nm - 760nm</text>\n</svg>", "figureDesc": "Thang sóng điện từ từ Gamma (bước sóng ngắn, năng lượng cao) đến Sóng vô tuyến (bước sóng dài). Vùng ánh sáng nhìn thấy nằm giữa từ 380 nm (tím) đến 760 nm (đỏ).", "extraExamples": [{"ctx": "Áp tai xuống đường ray", "text": "Nghe tiếng tàu đến sớm hơn qua không khí vì tốc độ âm trong chất rắn (thép) lớn hơn nhiều trong khí.", "mapsTo": "v_khí < v_lỏng < v_rắn"}, {"ctx": "Remote TV & Chụp X-quang", "text": "Điều khiển TV dùng tia hồng ngoại (năng lượng thấp, an toàn), còn chụp xương dùng tia X (bước sóng ngắn, đâm xuyên mạnh).", "mapsTo": "Thang sóng điện từ"}, {"ctx": "Độ cao giọng nói", "text": "Giọng nữ thường có tần số f lớn hơn giọng nam nên nghe cao hơn (bổng hơn).", "mapsTo": "f càng lớn âm càng cao"}], "questions": [{"id": "s7_q1", "type": "mcq", "prompt": "Tai người bình thường nghe được âm thanh có tần số trong khoảng nào?", "options": ["Dưới 16 Hz", "Từ 16 Hz đến 20.000 Hz", "Trên 20.000 Hz", "Mọi tần số"], "answer": 1, "hints": ["Dưới khoảng này là hạ âm (voi), trên là siêu âm (dơi)."], "explain": "Âm nghe được nằm trong khoảng 16 Hz → 20.000 Hz."}, {"id": "s7_q2", "type": "mcq", "prompt": "Trong thang sóng điện từ, loại tia nào có bước sóng NGẮN NHẤT (năng lượng mạnh nhất)?", "options": ["Sóng vô tuyến", "Tia hồng ngoại", "Tia tử ngoại", "Tia gamma (γ)"], "answer": 3, "hints": ["Nhìn bên trái cùng của thang sóng điện từ."], "explain": "Tia gamma có bước sóng dưới 0,01 nm, ngắn nhất và đâm xuyên mạnh nhất."}, {"id": "s7_q3", "type": "mcq", "prompt": "Tốc độ truyền âm trong 3 môi trường xếp theo thứ tự tăng dần là:", "options": ["Rắn < Lỏng < Khí", "Khí < Lỏng < Rắn", "Lỏng < Khí < Rắn", "Bằng nhau ở mọi môi trường"], "answer": 1, "hints": ["Chất nào hạt càng sát nhau thì truyền rung càng nhanh."], "explain": "Tốc độ truyền âm: Khí < Lỏng < Rắn."}, {"id": "s7_q4", "type": "tf", "prompt": "Đúng hay Sai: Sóng điện từ là sóng ngang và truyền được trong chân không với tốc độ c = 3·10⁸ m/s.", "options": ["Đúng", "Sai"], "answer": 0, "hints": ["Ánh sáng Mặt Trời truyền qua khoảng không vũ trụ đến Trái Đất."], "explain": "Đúng! Sóng điện từ là sóng ngang, E và B vuông phương cùng pha, truyền được trong chân không."}], "isomorphicQuestions": [{"id": "s7_iso1", "type": "mcq", "prompt": "[Luyện lại] Mức cường độ âm càng lớn thì âm nghe càng:", "options": ["To", "Nhỏ", "Cao", "Thấp"], "answer": 0, "hints": ["Đơn vị dB đo độ to hay độ cao?"], "explain": "L (dB) đặc trưng cho độ to; f (Hz) đặc trưng cho độ cao."}, {"id": "s7_iso2", "type": "mcq", "prompt": "[Luyện lại] Ánh sáng đỏ có bước sóng khoảng 0,76 μm (760 nm), tím khoảng 0,38 μm (380 nm). Màu nào bước sóng dài hơn?", "options": ["Tím", "Đỏ", "Bằng nhau"], "answer": 1, "hints": ["760 > 380."], "explain": "Ánh sáng đỏ có bước sóng dài nhất trong ánh sáng nhìn thấy."}], "essay": {"id": "s7_e1", "prompt": "Một nguồn âm có công suất P = 0,04 W phát đều qua diện tích S = 4 m². Tính cường độ âm I và mức cường độ âm L (lấy I₀ = 10⁻¹² W/m²).", "steps": [{"role": "bot", "text": "Bước 1: Em tính cường độ âm I theo công thức tỉ số giữa công suất P và diện tích S."}, {"role": "student", "label": "Tính I (W/m²):", "formulaExpected": "I=P/S", "valueExpected": "0.01", "unit": "W/m²", "hints": ["I = P / S = 0.04 / 4."], "sample": "I = P/S = 0,04/4 = 0,01 W/m²"}, {"role": "bot", "text": "Bước 2: Thay I = 10⁻² vào công thức L = 10·log(I/I₀) với I₀ = 10⁻¹². Em tính ra số dB nhé!"}, {"role": "student", "label": "Tính L (dB):", "formulaExpected": "L=10log(I/I0)", "valueExpected": "100", "unit": "dB", "hints": ["I/I₀ = 10⁻² / 10⁻¹² = 10¹⁰. log(10¹⁰) = 10."], "sample": "L = 10·log(10¹⁰) = 10·10 = 100 dB"}]}}, {"id": "s8", "num": 8, "title": "Giao thoa sóng & Ánh sáng", "goal": "Biết điều kiện giao thoa, công thức cực đại/cực tiểu và công thức khoảng vân i = λD/a.", "duration": "3–4 phút", "whyFirst": "Khi 2 sóng gặp nhau trên mặt nước hay 2 chùm sáng chồng lên nhau trên màn, chúng tạo ra các vạch cực đẹp. Đây là dạng bài chắc chắn có trong đề thi!", "eli5": "Thả 2 viên sỏi giống hệt nhau cùng lúc xuống mặt hồ phẳng. Nơi nào 2 đỉnh sóng gặp nhau thì nước vồng lên cực cao (cực đại / vân sáng). Nơi nào 1 đỉnh gặp 1 đáy thì chúng triệt tiêu nhau làm nước phẳng lặng (cực tiểu / vân tối)!", "standard": "Điều kiện giao thoa: 2 nguồn kết hợp (cùng phương, cùng tần số, độ lệch pha không đổi). Với 2 nguồn cùng pha: Cực đại d₂ - d₁ = kλ; Cực tiểu d₂ - d₁ = (k + ½)λ (k ∈ Z). Giao thoa ánh sáng: khoảng vân i = λD/a; vân sáng bậc k: x = ki; vân tối thứ n: x = (n - 0,5)i. Ứng dụng: đo bước sóng ánh sáng.", "traps": ["Nhầm vị trí vân sáng và vân tối: Vân sáng là số nguyên i (ki), vân tối là số bán nguyên ((n - 0,5)i).", "Quên đổi đơn vị khi tính i = λD/a (nhớ mẹo: λ μm, a mm, D m → i ra mm)."], "figureSvg": "<svg viewBox=\"0 0 400 175\" xmlns=\"http://www.w3.org/2000/svg\">\n  <line x1=\"65\" y1=\"20\" x2=\"65\" y2=\"155\" stroke=\"var(--svg-stroke)\" stroke-width=\"3\"/>\n  <circle cx=\"65\" cy=\"60\" r=\"5\" fill=\"var(--primary)\"/>\n  <circle cx=\"65\" cy=\"115\" r=\"5\" fill=\"var(--primary)\"/>\n  <text x=\"35\" y=\"64\" font-size=\"12\" fill=\"var(--svg-stroke)\" font-weight=\"bold\">S₁</text>\n  <text x=\"35\" y=\"119\" font-size=\"12\" fill=\"var(--svg-stroke)\" font-weight=\"bold\">S₂</text>\n  <line x1=\"305\" y1=\"15\" x2=\"305\" y2=\"160\" stroke=\"var(--svg-stroke)\" stroke-width=\"3\"/>\n  <line x1=\"65\" y1=\"60\" x2=\"305\" y2=\"87\" stroke=\"var(--danger)\" stroke-width=\"1.5\" stroke-dasharray=\"4,3\"/>\n  <line x1=\"65\" y1=\"115\" x2=\"305\" y2=\"87\" stroke=\"var(--danger)\" stroke-width=\"1.5\" stroke-dasharray=\"4,3\"/>\n  <rect x=\"315\" y=\"30\" width=\"22\" height=\"14\" fill=\"var(--warn)\"/>\n  <rect x=\"315\" y=\"55\" width=\"22\" height=\"14\" fill=\"var(--warn)\"/>\n  <rect x=\"315\" y=\"80\" width=\"22\" height=\"14\" fill=\"var(--danger)\"/>\n  <rect x=\"315\" y=\"105\" width=\"22\" height=\"14\" fill=\"var(--warn)\"/>\n  <rect x=\"315\" y=\"130\" width=\"22\" height=\"14\" fill=\"var(--warn)\"/>\n  <text x=\"342\" y=\"91\" font-size=\"11\" fill=\"var(--danger)\" font-weight=\"bold\">Vân TT</text>\n  <text x=\"342\" y=\"66\" font-size=\"11\" fill=\"var(--warn)\">Vân sáng</text>\n  <text x=\"170\" y=\"160\" font-size=\"12\" fill=\"var(--primary)\" font-weight=\"bold\">D (từ khe đến màn)</text>\n  <text x=\"18\" y=\"92\" font-size=\"12\" fill=\"var(--svg-stroke)\" font-weight=\"bold\">a</text>\n</svg>", "figureDesc": "Thí nghiệm giao thoa ánh sáng Young: 2 khe S₁, S₂ cách nhau a, cách màn khoảng D, trên màn xuất hiện vân sáng trung tâm ở giữa và các vân sáng/tối xen kẽ.", "extraExamples": [{"ctx": "2 loa nhạc giống nhau", "text": "Ngồi ở vị trí cách 2 loa bằng nhau (d₂ - d₁ = 0 = 0·λ) sẽ nghe nhạc to nhất (cực đại trung tâm).", "mapsTo": "d₂ - d₁ = kλ"}, {"ctx": "Mẹo đổi đơn vị siêu tốc", "text": "λ = 0,5 μm, D = 2 m, a = 1 mm → bấm thẳng (0,5 × 2)/1 = 1 mm (không cần đổi về mét!).", "mapsTo": "i = λD/a"}, {"ctx": "Tìm vị trí vân", "text": "Khoảng vân i = 2 mm → vân sáng bậc 3 ở x = 3×2 = 6 mm; vân tối thứ 1 ở x = 0,5×2 = 1 mm.", "mapsTo": "x_s = ki, x_t = (n-0,5)i"}], "questions": [{"id": "s8_q1", "type": "mcq", "prompt": "Hai nguồn kết hợp là hai nguồn dao động:", "options": ["Khác tần số, cùng biên độ", "Cùng phương, cùng tần số, độ lệch pha không đổi", "Chỉ cần cùng biên độ", "Tùy ý miễn gần nhau"], "answer": 1, "hints": ["Nhớ đủ 3 ý điều kiện nguồn kết hợp."], "explain": "Cần cùng phương, cùng tần số và độ lệch pha không đổi theo thời gian."}, {"id": "s8_q2", "type": "mcq", "prompt": "Trong giao thoa ánh sáng với khoảng vân i = 1,5 mm, vị trí vân sáng bậc 2 cách vân trung tâm là:", "options": ["1,5 mm", "3 mm", "2,25 mm", "0,75 mm"], "answer": 1, "hints": ["Dùng x = k·i với k = 2."], "explain": "x = 2 · 1,5 = 3 mm."}, {"id": "s8_q3", "type": "mcq", "prompt": "Với λ = 0,6 μm, a = 1 mm, D = 2 m, khoảng vân i bằng:", "options": ["0,3 mm", "1,2 mm", "2,4 mm", "0,6 mm"], "answer": 1, "hints": ["Dùng i = λD/a."], "explain": "i = (0,6 · 2) / 1 = 1,2 mm."}, {"id": "s8_q4", "type": "tf", "prompt": "Đúng hay Sai: Với hai nguồn cùng pha, cực tiểu giao thoa thoả mãn d₂ - d₁ = (k + 0,5)λ.", "options": ["Đúng", "Sai"], "answer": 0, "hints": ["Số nguyên là cực đại, số bán nguyên là cực tiểu."], "explain": "Đúng! Cực tiểu là (k + 0,5)λ."}], "isomorphicQuestions": [{"id": "s8_iso1", "type": "mcq", "prompt": "[Luyện lại] Với i = 2 mm, vân tối thứ 3 cách vân trung tâm bao nhiêu?", "options": ["6 mm", "5 mm", "4 mm", "7 mm"], "answer": 1, "hints": ["Dùng x = (n - 0,5)i với n = 3."], "explain": "x = (3 - 0,5)·2 = 2,5·2 = 5 mm."}, {"id": "s8_iso2", "type": "tf", "prompt": "[Luyện lại] Giao thoa ánh sáng dùng để đo bước sóng ánh sáng.", "options": ["Đúng", "Sai"], "answer": 0, "hints": ["Từ i = λD/a rút ra λ = ia/D."], "explain": "Đúng! Đó là ứng dụng chính của thí nghiệm Young."}], "essay": {"id": "s8_e1", "prompt": "Trong thí nghiệm giao thoa ánh sáng Young có λ = 0,5 μm, a = 1 mm, D = 2 m. Tính khoảng vân i và vị trí vân sáng bậc 4.", "figureSvg": "<svg viewBox=\"0 0 400 175\" xmlns=\"http://www.w3.org/2000/svg\">\n  <line x1=\"65\" y1=\"20\" x2=\"65\" y2=\"155\" stroke=\"var(--svg-stroke)\" stroke-width=\"3\"/>\n  <circle cx=\"65\" cy=\"60\" r=\"5\" fill=\"var(--primary)\"/>\n  <circle cx=\"65\" cy=\"115\" r=\"5\" fill=\"var(--primary)\"/>\n  <text x=\"35\" y=\"64\" font-size=\"12\" fill=\"var(--svg-stroke)\" font-weight=\"bold\">S₁</text>\n  <text x=\"35\" y=\"119\" font-size=\"12\" fill=\"var(--svg-stroke)\" font-weight=\"bold\">S₂</text>\n  <line x1=\"305\" y1=\"15\" x2=\"305\" y2=\"160\" stroke=\"var(--svg-stroke)\" stroke-width=\"3\"/>\n  <line x1=\"65\" y1=\"60\" x2=\"305\" y2=\"87\" stroke=\"var(--danger)\" stroke-width=\"1.5\" stroke-dasharray=\"4,3\"/>\n  <line x1=\"65\" y1=\"115\" x2=\"305\" y2=\"87\" stroke=\"var(--danger)\" stroke-width=\"1.5\" stroke-dasharray=\"4,3\"/>\n  <rect x=\"315\" y=\"30\" width=\"22\" height=\"14\" fill=\"var(--warn)\"/>\n  <rect x=\"315\" y=\"55\" width=\"22\" height=\"14\" fill=\"var(--warn)\"/>\n  <rect x=\"315\" y=\"80\" width=\"22\" height=\"14\" fill=\"var(--danger)\"/>\n  <rect x=\"315\" y=\"105\" width=\"22\" height=\"14\" fill=\"var(--warn)\"/>\n  <rect x=\"315\" y=\"130\" width=\"22\" height=\"14\" fill=\"var(--warn)\"/>\n  <text x=\"342\" y=\"91\" font-size=\"11\" fill=\"var(--danger)\" font-weight=\"bold\">Vân TT</text>\n  <text x=\"342\" y=\"66\" font-size=\"11\" fill=\"var(--warn)\">Vân sáng</text>\n  <text x=\"170\" y=\"160\" font-size=\"12\" fill=\"var(--primary)\" font-weight=\"bold\">D (từ khe đến màn)</text>\n  <text x=\"18\" y=\"92\" font-size=\"12\" fill=\"var(--svg-stroke)\" font-weight=\"bold\">a</text>\n</svg>", "figureDesc": "Sơ đồ thí nghiệm Young với a, D và các vân sáng tối.", "steps": [{"role": "bot", "text": "Bước 1: Áp dụng công thức khoảng vân i = λD/a (nhớ mẹo λ μm, D m, a mm → i ra mm)."}, {"role": "student", "label": "Tính khoảng vân i (mm):", "formulaExpected": "i=λD/a", "valueExpected": "1", "unit": "mm", "hints": ["i = (0.5 · 2) / 1."], "sample": "i = λD/a = (0,5·2)/1 = 1 mm"}, {"role": "bot", "text": "Bước 2: Giờ tính khoảng cách từ vân sáng bậc 4 đến vân trung tâm (x = k·i)."}, {"role": "student", "label": "Tính vị trí vân sáng bậc 4 (mm):", "formulaExpected": "x=ki", "valueExpected": "4", "unit": "mm", "hints": ["x = 4 · 1."], "sample": "x = 4·i = 4·1 = 4 mm"}]}}, {"id": "s9", "num": 9, "title": "Sóng dừng", "goal": "Phân biệt nút sóng/bụng sóng, khoảng cách λ/2, λ/4 và điều kiện có sóng dừng trên dây.", "duration": "3–4 phút", "whyFirst": "Chặng cuối cùng của phần Sóng! Sóng dừng chính là giao thoa giữa sóng đi tới và sóng phản xạ trên cùng một sợi dây.", "eli5": "Hai người cầm 2 đầu sợi dây nhảy quay nhịp nhàng: em sẽ thấy có những điểm trên dây ĐỨNG IM hoàn toàn (gọi là Nút sóng) và những chỗ vồng to nhất ở giữa (gọi là Bụng sóng). Nhìn giống như các múi sóng 'đứng yên' nên gọi là Sóng dừng!", "standard": "Nút sóng: đứng yên (phản xạ ngược pha sóng tới). Bụng sóng: biên độ cực đại (cùng pha). Khoảng cách 2 nút (hoặc 2 bụng) liên tiếp: λ/2; nút đến bụng gần nhất: λ/4. Biên độ điểm M: A_M = A_b|cos(2πd_b/λ)| = A_b|sin(2πd_n/λ)|. Điều kiện sóng dừng: 2 đầu cố định L = n·(λ/2) (n = 1,2,3... là số bó); 1 đầu cố định 1 đầu tự do L = (2n+1)·(λ/4) (n = 0,1,2...). Họa âm bậc n: f = n·f₀.", "traps": ["Nhầm khoảng cách 2 nút liên tiếp là 1 bước sóng λ: Sai! Chỉ bằng NỬA bước sóng λ/2.", "Nhầm công thức 1 đầu cố định 1 đầu tự do với 2 đầu cố định."], "figureSvg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\">\n  <line x1=\"30\" y1=\"70\" x2=\"390\" y2=\"70\" stroke=\"var(--svg-grid)\" stroke-dasharray=\"4,4\"/>\n  <path d=\"M30,70 Q90,10 150,70 Q210,130 270,70 Q330,10 390,70\" fill=\"none\" stroke=\"var(--primary)\" stroke-width=\"3\"/>\n  <path d=\"M30,70 Q90,130 150,70 Q210,10 270,70 Q330,130 390,70\" fill=\"none\" stroke=\"var(--danger)\" stroke-width=\"2\" stroke-dasharray=\"5,3\"/>\n  <circle cx=\"30\" cy=\"70\" r=\"5\" fill=\"var(--svg-stroke)\"/>\n  <circle cx=\"150\" cy=\"70\" r=\"5\" fill=\"var(--svg-stroke)\"/>\n  <circle cx=\"270\" cy=\"70\" r=\"5\" fill=\"var(--svg-stroke)\"/>\n  <circle cx=\"390\" cy=\"70\" r=\"5\" fill=\"var(--svg-stroke)\"/>\n  <text x=\"22\" y=\"96\" font-size=\"11\" fill=\"var(--svg-stroke)\" font-weight=\"bold\">Nút</text>\n  <text x=\"142\" y=\"96\" font-size=\"11\" fill=\"var(--svg-stroke)\" font-weight=\"bold\">Nút</text>\n  <text x=\"77\" y=\"25\" font-size=\"11\" fill=\"var(--primary)\" font-weight=\"bold\">Bụng</text>\n  <text x=\"158\" y=\"132\" font-size=\"11\" fill=\"var(--success)\" font-weight=\"bold\">3 bó sóng: L = 3·(λ/2)</text>\n</svg>", "figureDesc": "Sóng dừng trên dây 2 đầu cố định gồm 3 bó sóng (4 nút sóng đứng yên và 3 bụng sóng cực đại).", "extraExamples": [{"ctx": "Dây đàn ghi-ta", "text": "Hai đầu dây đàn được buộc cố định → khi gảy lên có 1 bụng ở giữa thì L = λ/2.", "mapsTo": "L = n·λ/2"}, {"ctx": "Đếm bó sóng", "text": "Nhìn hình vẽ thấy 3 múi (bó) phình ra trên dây 2 đầu cố định → n = 3 → có 3 bụng và 4 nút.", "mapsTo": "Số nút = n + 1"}, {"ctx": "Thổi sáo / ống khí", "text": "Ống một đầu kín một đầu hở giống dây 1 đầu cố định 1 đầu tự do → L = (2n+1)λ/4.", "mapsTo": "1 đầu cố định, 1 tự do"}], "questions": [{"id": "s9_q1", "type": "mcq", "prompt": "Khoảng cách giữa hai nút sóng liên tiếp (hoặc hai bụng sóng liên tiếp) bằng:", "options": ["λ", "λ/2", "λ/4", "2λ"], "answer": 1, "hints": ["1 bó sóng tương ứng với mấy phần của bước sóng λ?"], "explain": "Hai nút liên tiếp hoặc hai bụng liên tiếp cách nhau λ/2.", "figureSvg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\">\n  <line x1=\"30\" y1=\"70\" x2=\"390\" y2=\"70\" stroke=\"var(--svg-grid)\" stroke-dasharray=\"4,4\"/>\n  <path d=\"M30,70 Q90,10 150,70 Q210,130 270,70 Q330,10 390,70\" fill=\"none\" stroke=\"var(--primary)\" stroke-width=\"3\"/>\n  <path d=\"M30,70 Q90,130 150,70 Q210,10 270,70 Q330,130 390,70\" fill=\"none\" stroke=\"var(--danger)\" stroke-width=\"2\" stroke-dasharray=\"5,3\"/>\n  <circle cx=\"30\" cy=\"70\" r=\"5\" fill=\"var(--svg-stroke)\"/>\n  <circle cx=\"150\" cy=\"70\" r=\"5\" fill=\"var(--svg-stroke)\"/>\n  <circle cx=\"270\" cy=\"70\" r=\"5\" fill=\"var(--svg-stroke)\"/>\n  <circle cx=\"390\" cy=\"70\" r=\"5\" fill=\"var(--svg-stroke)\"/>\n  <text x=\"22\" y=\"96\" font-size=\"11\" fill=\"var(--svg-stroke)\" font-weight=\"bold\">Nút</text>\n  <text x=\"142\" y=\"96\" font-size=\"11\" fill=\"var(--svg-stroke)\" font-weight=\"bold\">Nút</text>\n  <text x=\"77\" y=\"25\" font-size=\"11\" fill=\"var(--primary)\" font-weight=\"bold\">Bụng</text>\n  <text x=\"158\" y=\"132\" font-size=\"11\" fill=\"var(--success)\" font-weight=\"bold\">3 bó sóng: L = 3·(λ/2)</text>\n</svg>", "figureDesc": "3 bó sóng trên dây dài L."}, {"id": "s9_q2", "type": "mcq", "prompt": "Sợi dây dài L = 1,2 m có sóng dừng 2 đầu cố định với 3 bó sóng (n = 3). Bước sóng λ là:", "options": ["0,4 m", "0,8 m", "1,8 m", "3,6 m"], "answer": 1, "hints": ["L = n·(λ/2) → 1,2 = 3·λ/2."], "explain": "λ = 2L/n = (2·1,2)/3 = 0,8 m."}, {"id": "s9_q3", "type": "mcq", "prompt": "Điều kiện để có sóng dừng trên dây 1 đầu cố định, 1 đầu tự do là:", "options": ["L = n·λ/2", "L = (2n + 1)·λ/4", "L = n·λ", "L = 2n·λ"], "answer": 1, "hints": ["Đầu cố định là nút, đầu tự do là bụng."], "explain": "Với 1 đầu cố định 1 đầu tự do: L = (2n+1)·λ/4 (n = 0, 1, 2...)."}, {"id": "s9_q4", "type": "tf", "prompt": "Đúng hay Sai: Khoảng cách giữa 1 nút sóng và 1 bụng sóng gần nhất bằng λ/4.", "options": ["Đúng", "Sai"], "answer": 0, "hints": ["Nút đến bụng bằng đúng 1 nửa khoảng cách 2 nút."], "explain": "Đúng! Một nửa của λ/2 chính là λ/4."}], "isomorphicQuestions": [{"id": "s9_iso1", "type": "mcq", "prompt": "[Luyện lại] Một ống khí có tần số âm cơ bản f₀ = 100 Hz. Họa âm bậc 3 có tần số:", "options": ["100 Hz", "200 Hz", "300 Hz", "400 Hz"], "answer": 2, "hints": ["f = n·f₀."], "explain": "f = 3·100 = 300 Hz."}, {"id": "s9_iso2", "type": "tf", "prompt": "[Luyện lại] Trên dây 2 đầu cố định có 4 bó sóng thì có tổng cộng 5 nút sóng.", "options": ["Đúng", "Sai"], "answer": 0, "hints": ["Số nút luôn nhiều hơn số bó 1 đơn vị."], "explain": "Đúng! Số nút = n + 1 = 4 + 1 = 5 nút."}], "essay": {"id": "s9_e1", "prompt": "Một sợi dây hai đầu cố định dài L = 2 m đang có sóng dừng với 4 bó sóng (n = 4). Tính bước sóng λ và khoảng cách giữa 2 nút liên tiếp.", "figureSvg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\">\n  <line x1=\"30\" y1=\"70\" x2=\"390\" y2=\"70\" stroke=\"var(--svg-grid)\" stroke-dasharray=\"4,4\"/>\n  <path d=\"M30,70 Q90,10 150,70 Q210,130 270,70 Q330,10 390,70\" fill=\"none\" stroke=\"var(--primary)\" stroke-width=\"3\"/>\n  <path d=\"M30,70 Q90,130 150,70 Q210,10 270,70 Q330,130 390,70\" fill=\"none\" stroke=\"var(--danger)\" stroke-width=\"2\" stroke-dasharray=\"5,3\"/>\n  <circle cx=\"30\" cy=\"70\" r=\"5\" fill=\"var(--svg-stroke)\"/>\n  <circle cx=\"150\" cy=\"70\" r=\"5\" fill=\"var(--svg-stroke)\"/>\n  <circle cx=\"270\" cy=\"70\" r=\"5\" fill=\"var(--svg-stroke)\"/>\n  <circle cx=\"390\" cy=\"70\" r=\"5\" fill=\"var(--svg-stroke)\"/>\n  <text x=\"22\" y=\"96\" font-size=\"11\" fill=\"var(--svg-stroke)\" font-weight=\"bold\">Nút</text>\n  <text x=\"142\" y=\"96\" font-size=\"11\" fill=\"var(--svg-stroke)\" font-weight=\"bold\">Nút</text>\n  <text x=\"77\" y=\"25\" font-size=\"11\" fill=\"var(--primary)\" font-weight=\"bold\">Bụng</text>\n  <text x=\"158\" y=\"132\" font-size=\"11\" fill=\"var(--success)\" font-weight=\"bold\">3 bó sóng: L = 3·(λ/2)</text>\n</svg>", "figureDesc": "Minh họa sóng dừng trên dây 2 đầu cố định.", "steps": [{"role": "bot", "text": "Bước 1: Dùng điều kiện sóng dừng 2 đầu cố định L = n·(λ/2) để tính bước sóng λ."}, {"role": "student", "label": "Tính bước sóng λ (m):", "formulaExpected": "λ=2L/n", "valueExpected": "1", "unit": "m", "hints": ["λ = 2·2 / 4."], "sample": "λ = 2L/n = 4/4 = 1 m"}, {"role": "bot", "text": "Bước 2: Từ bước sóng λ vừa tìm được, tính khoảng cách giữa 2 nút liên tiếp (bằng λ/2)."}, {"role": "student", "label": "Tính khoảng cách 2 nút liên tiếp (m):", "formulaExpected": "d=λ/2", "valueExpected": "0.5", "unit": "m", "hints": ["d = 1 / 2."], "sample": "d = λ/2 = 0,5 m"}]}}];
+
+const STORAGE_KEY = "tu_hoc_vl11_state_v1";
+const ISSUE_TAGS = ["Chưa hiểu đề", "Không đọc được hình vẽ", "Rối công thức/quy tắc", "Chưa hiểu bước giải", "Dễ nhầm với câu khác"];
+
+function defaultState() {
+  return {
+    theme: "light",
+    activeTab: "roadmap",
+    activeStageId: null,
+    stageStatus: {}, // id -> "unstarted"|"learning"|"review"|"solid"
+    weaknesses: {}, // qid -> { qid, stageId, type, prompt, wrongAns, rightAns, figureDesc, countWrong, streakSure, lastConf, isEssayStep }
+    notes: {}, // stageId -> [ {text, ts} ]
+    questionIssues: {}, // qid -> { qid, stageId, prompt, figureDesc, chosen, correct, tags, text, ts, resolved }
+    userCreatedItems: [], // { id, stageId, kind, content, answer, uncertain, verified, ts }
+    extraShown: {}, // stageId -> number shown
+    essayProgress: {}, // essayId -> { stepIdx: { text, conf, ok, ts } }
+    fcFilter: "all",
+    fcIndex: 0,
+    fcFlipped: false,
+    promptMode: 1
+  };
+}
+
+let state = loadState();
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return defaultState();
+    return Object.assign(defaultState(), JSON.parse(raw));
+  } catch (e) { return defaultState(); }
+}
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+  updateBadges();
+}
+function toast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg; el.classList.add("show");
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => el.classList.remove("show"), 2200);
+}
+function esc(s) {
+  return String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+function norm(s) {
+  return String(s ?? "").toLowerCase()
+    .replace(/\s+/g,"")
+    .replace(/,/g,".")
+    .replace(/×|\*/g,"*")
+    .replace(/÷/g,"/")
+    .replace(/²/g,"^2")
+    .replace(/π/g,"pi")
+    .trim();
+}
+function getStage(id) { return LESSON_DATA.find(s => s.id === id); }
+function findQuestionById(qid) {
+  for (const s of LESSON_DATA) {
+    for (const q of s.questions) if (q.id === qid) return { stage: s, q, kind: "main" };
+    for (const q of s.isomorphicQuestions) if (q.id === qid) return { stage: s, q, kind: "iso" };
+  }
+  return null;
+}
+
+function activeWeakCount() {
+  const w = Object.values(state.weaknesses).filter(x => x.streakSure < 2).length;
+  const u = state.userCreatedItems.filter(x => x.uncertain && !x.verified).length;
+  const iss = Object.values(state.questionIssues).filter(x => !x.resolved).length;
+  return w + u + iss;
+}
+function updateBadges() {
+  document.getElementById("badgeWeak").textContent = activeWeakCount();
+  document.getElementById("badgeMine").textContent = state.userCreatedItems.length;
+  document.documentElement.setAttribute("data-theme", state.theme);
+  document.getElementById("btnTheme").textContent = state.theme === "dark" ? "☀️ Sáng" : "🌙 Tối";
+}
+
+// Navigation & header events
+document.getElementById("btnTheme").addEventListener("click", () => {
+  state.theme = state.theme === "dark" ? "light" : "dark";
+  saveState();
+});
+document.getElementById("navTabs").addEventListener("click", (e) => {
+  const b = e.target.closest(".tab-btn");
+  if (!b) return;
+  state.activeTab = b.dataset.tab;
+  state.activeStageId = null;
+  document.querySelectorAll(".tab-btn").forEach(x => x.classList.toggle("active", x === b));
+  render();
+});
+document.getElementById("btnExport").addEventListener("click", () => {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "tien-do-vat-ly-11.json";
+  a.click();
+  URL.revokeObjectURL(a.href);
+  toast("Đã xuất file JSON tiến độ!");
+});
+document.getElementById("inputImport").addEventListener("change", (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try {
+      const obj = JSON.parse(r.result);
+      state = Object.assign(defaultState(), obj);
+      saveState();
+      render();
+      toast("Đã nhập tiến độ thành công!");
+    } catch (err) { toast("File JSON không hợp lệ."); }
+  };
+  r.readAsText(file, "utf-8");
+  e.target.value = "";
+});
+
+function copyText(text) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => toast("Đã copy prompt!")).catch(() => fallbackCopy(text));
+  } else { fallbackCopy(text); }
+}
+function fallbackCopy(text) {
+  const ta = document.createElement("textarea");
+  ta.value = text; document.body.appendChild(ta); ta.select();
+  try { document.execCommand("copy"); toast("Đã copy prompt!"); } catch (e) { toast("Hãy bôi đen và copy thủ công."); }
+  document.body.removeChild(ta);
+}
+
+// Temporary UI state per render
+let selChoice = {}; // qid -> index or string
+let selConf = {}; // qid -> "guess"|"fuzzy"|"sure"
+let hintLevel = {}; // qid -> 0|1|2
+let answered = {}; // qid -> { ok, conf, chosenLabel }
+let showIsoFor = {}; // qid -> true
+let openIssue = {}; // qid -> true
+let quickMode = false;
+let quickIds = [];
+
+function getStatusPill(st) {
+  if (st === "solid") return '<span class="pill pill-green">Đã vững</span>';
+  if (st === "review") return '<span class="pill pill-warn">Cần ôn lại</span>';
+  if (st === "learning") return '<span class="pill pill-blue">Đang học</span>';
+  return '<span class="pill pill-gray">Chưa học</span>';
+}
+
+function render() {
+  updateBadges();
+  const main = document.getElementById("mainView");
+  document.querySelectorAll(".tab-btn").forEach(x => x.classList.toggle("active", x.dataset.tab === state.activeTab));
+  if (quickMode) { renderQuick5(main); return; }
+  if (state.activeTab === "roadmap") {
+    if (state.activeStageId) renderStage(main, getStage(state.activeStageId));
+    else renderRoadmap(main);
+  } else if (state.activeTab === "weakness") {
+    renderWeakness(main);
+  } else if (state.activeTab === "flashcard") {
+    renderFlashcard(main);
+  } else if (state.activeTab === "myitems") {
+    renderMyItems(main);
+  }
+}
+
+function renderRoadmap(main) {
+  const solidCount = LESSON_DATA.filter(s => state.stageStatus[s.id] === "solid").length;
+  const pct = Math.round((solidCount / LESSON_DATA.length) * 100);
+  const weakCnt = Object.values(state.weaknesses).filter(x => x.streakSure < 2).length;
+  main.innerHTML = `
+    <section class="hero">
+      <h1>Vật Lý 11: Dao Động & Sóng (Từ Số 0)</h1>
+      <p class="muted" style="margin:0;color:var(--text)">Học chậm rãi, không áp lực, có hình vẽ trực quan và tự động gom điểm yếu — chạy 100% offline.</p>
+      <div class="hero-stats">
+        <div class="stat-box"><strong>${solidCount}/${LESSON_DATA.length}</strong>Chặng đã vững</div>
+        <div class="stat-box"><strong>${weakCnt}</strong>Câu cần ôn lại</div>
+        <div class="stat-box"><strong>${state.userCreatedItems.length}</strong>Câu em tự tạo</div>
+      </div>
+      <div class="progress-bar" style="margin-top:12px"><div class="progress-fill" style="width:${pct}%"></div></div>
+      <div class="row" style="margin-top:14px">
+        <button class="btn btn-primary" id="btnQuick5">⚡ Ôn nhanh 5 câu hay sai nhất</button>
+        <button class="btn" id="btnResetDemo">🔄 Xem chặng tiếp theo</button>
+      </div>
+    </section>
+    <div class="roadmap-grid">
+      ${LESSON_DATA.map(s => `
+        <div class="stage-card">
+          <div class="row space-between">
+            <span class="pill pill-purple">Chặng ${s.num}</span>
+            ${getStatusPill(state.stageStatus[s.id])}
+          </div>
+          <h3>${esc(s.title)}</h3>
+          <p class="muted" style="margin:0">${esc(s.goal)}</p>
+          <div class="muted">⏱ ${esc(s.duration)} • ${s.questions.length} câu hỏi • 1 tự luận xen kẽ</div>
+          <div class="row" style="margin-top:auto">
+            <button class="btn btn-primary btn-sm" onclick="openStage('${s.id}')">Vào học →</button>
+            <button class="btn btn-sm" onclick="alert('Vì sao phải học chặng này trước?\\n\\n${esc(s.whyFirst).replace(/'/g,"\\'")}')">Vì sao học trước?</button>
+          </div>
+        </div>
+      `).join("")}
+    </div>
+  `;
+  document.getElementById("btnQuick5").onclick = startQuick5;
+  document.getElementById("btnResetDemo").onclick = () => {
+    const nxt = LESSON_DATA.find(s => state.stageStatus[s.id] !== "solid") || LESSON_DATA[0];
+    openStage(nxt.id);
+  };
+}
+
+function openStage(id) {
+  state.activeTab = "roadmap";
+  state.activeStageId = id;
+  if (!state.stageStatus[id] || state.stageStatus[id] === "unstarted") state.stageStatus[id] = "learning";
+  saveState();
+  render();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function startQuick5() {
+  const weakList = Object.values(state.weaknesses)
+    .filter(x => x.streakSure < 2 && !x.isEssayStep)
+    .sort((a, b) => (b.countWrong || 0) - (a.countWrong || 0))
+    .map(x => x.qid);
+  const allMain = LESSON_DATA.flatMap(s => s.questions.map(q => q.id));
+  const picks = [];
+  for (const id of weakList.concat(allMain)) {
+    if (!picks.includes(id) && findQuestionById(id)) picks.push(id);
+    if (picks.length >= 5) break;
+  }
+  quickIds = picks; quickMode = true;
+  render();
+}
+
+function renderQuick5(main) {
+  main.innerHTML = `
+    <div class="row space-between" style="margin-bottom:12px">
+      <button class="btn btn-sm" onclick="quickMode=false;render()">← Quay lại Lộ trình</button>
+      <span class="pill pill-blue">Ôn nhanh 5 câu hay sai nhất</span>
+    </div>
+    ${quickIds.map(qid => {
+      const f = findQuestionById(qid);
+      return f ? renderQuestionCard(f.stage, f.q, false) : "";
+    }).join("")}
+  `;
+}
+
+function renderStage(main, s) {
+  const shownCount = state.extraShown[s.id] || 0;
+  const stageNotes = state.notes[s.id] || [];
+  const stageMine = state.userCreatedItems.filter(x => x.stageId === s.id);
+  main.innerHTML = `
+    <div class="row space-between" style="margin-bottom:10px">
+      <button class="btn btn-sm" onclick="state.activeStageId=null;render()">← Lộ trình</button>
+      <div class="row">
+        <span class="muted">Đánh dấu:</span>
+        <select style="width:auto;margin:0;padding:4px 8px" onchange="state.stageStatus['${s.id}']=this.value;saveState();render()">
+          <option value="learning" ${state.stageStatus[s.id]==='learning'?'selected':''}>Đang học</option>
+          <option value="review" ${state.stageStatus[s.id]==='review'?'selected':''}>Cần ôn lại</option>
+          <option value="solid" ${state.stageStatus[s.id]==='solid'?'selected':''}>Đã vững</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="row space-between">
+        <span class="pill pill-purple">Chặng ${s.num} / ${LESSON_DATA.length}</span>
+        <span class="muted">⏱ ${esc(s.duration)}</span>
+      </div>
+      <h2 style="margin:6px 0">${esc(s.title)}</h2>
+      <p class="muted" style="margin:0"><strong>Mục tiêu:</strong> ${esc(s.goal)}</p>
+
+      <div class="lesson-box">
+        <strong>1. Giải thích kiểu mất gốc (ELI5)</strong>
+        <p style="margin:6px 0 0">${esc(s.eli5)}</p>
+      </div>
+
+      <button class="btn btn-sm btn-purple" onclick="document.getElementById('stdBox_${s.id}').classList.toggle('hidden')">📘 Bật/Tắt bản chuẩn theo sổ tay (để đi thi)</button>
+      <div class="std-box" id="stdBox_${s.id}">
+        <strong>2. Bản chuẩn theo file:</strong>
+        <p style="margin:6px 0 0">${esc(s.standard)}</p>
+      </div>
+
+      ${s.figureSvg ? `<div class="svg-wrap">${s.figureSvg}<div class="svg-caption">${esc(s.figureDesc || "")}</div></div>` : ""}
+
+      <div class="trap-box">
+        <strong>3. Bẫy hay sai nhất:</strong>
+        <ul style="margin:6px 0 0;padding-left:20px">${s.traps.map(t => `<li>${esc(t)}</li>`).join("")}</ul>
+      </div>
+
+      <div style="margin-top:12px">
+        <strong>4. Ví dụ đời thường mở rộng (${shownCount}/${s.extraExamples.length}):</strong>
+        <div id="extraExList_${s.id}">
+          ${s.extraExamples.slice(0, shownCount).map((ex, i) => `
+            <div class="hint-box"><strong>Ví dụ ${i+1} (${esc(ex.ctx)}):</strong> ${esc(ex.text)} <br><span class="muted">→ Ứng với ý: ${esc(ex.mapsTo)}</span></div>
+          `).join("")}
+        </div>
+        <div class="row" style="margin-top:8px">
+          ${shownCount < s.extraExamples.length
+            ? `<button class="btn btn-sm btn-primary" onclick="showMoreExample('${s.id}')">✨ Cho em thêm 1 câu ví dụ khác</button>`
+            : `<button class="btn btn-sm btn-warn" onclick="copyExtraExPrompt('${s.id}')">📋 Copy prompt xin AI thêm ví dụ mới cho chặng này</button>`
+          }
+        </div>
+      </div>
+
+      <div class="issue-panel" style="margin-top:14px">
+        <strong>5. ❓ Chỗ này em vẫn chưa hiểu?</strong>
+        <textarea id="noteInput_${s.id}" rows="2" placeholder="Gõ chỗ em bị kẹt (hệ thống tự đưa vào Sổ tay Điểm yếu)..."></textarea>
+        <div class="row" style="margin-top:6px">
+          <button class="btn btn-sm btn-danger" onclick="addStageNote('${s.id}')">Lưu thắc mắc vào Điểm yếu</button>
+        </div>
+        ${stageNotes.map((n, i) => `<div class="muted" style="margin-top:6px">• ${esc(n.text)} <button class="btn btn-sm" style="padding:1px 6px" onclick="delStageNote('${s.id}',${i})">x</button></div>`).join("")}
+      </div>
+    </div>
+
+    <h3 style="margin:18px 0 10px">🧠 Câu hỏi kiểm tra hiểu sâu</h3>
+    ${s.questions.map(q => renderQuestionCard(s, q, true)).join("")}
+
+    <h3 style="margin:18px 0 10px">✍️ Tự luận dẫn dắt xen kẽ (Em tự viết công thức & tính toán)</h3>
+    ${renderEssayCard(s, s.essay)}
+
+    <div class="card">
+      <h3 style="margin:0 0 8px">✍️ Tự cho câu của em (Chặng ${s.num})</h3>
+      <p class="muted" style="margin:0 0 8px">Thử kể 1 tình huống ngoài đời giống kiến thức này, hoặc tự tạo 1 câu đố để nhớ lâu hơn!</p>
+      <div class="row">
+        <select id="myKind_${s.id}" style="width:auto">
+          <option value="Ví dụ đời thường">Ví dụ đời thường</option>
+          <option value="Câu hỏi tự kiểm tra">Câu hỏi tự kiểm tra (MCQ/Đúng-Sai)</option>
+          <option value="Câu khẳng định nhớ nhanh">Câu khẳng định để nhớ nhanh</option>
+        </select>
+      </div>
+      <textarea id="myContent_${s.id}" rows="2" placeholder="Nội dung câu em tự đặt..."></textarea>
+      <textarea id="myAns_${s.id}" rows="2" placeholder="Đáp án / giải thích theo cách hiểu của em..."></textarea>
+      <label class="row muted" style="margin:8px 0;cursor:pointer">
+        <input type="checkbox" id="myUnc_${s.id}"> ❓ Em chưa chắc câu mình đặt có đúng không (tự đưa vào Điểm yếu)
+      </label>
+      <button class="btn btn-primary btn-sm" onclick="addUserItem('${s.id}')">Lưu câu em tự tạo</button>
+      ${stageMine.length ? `<div style="margin-top:10px">${stageMine.map(it => `<div class="hint-box"><span class="pill pill-purple">⭐ ${esc(it.kind)}</span> ${esc(it.content)} ${it.uncertain && !it.verified ? '<span class="pill pill-warn">Chưa chắc đúng</span>' : ''}</div>`).join("")}</div>` : ""}
+    </div>
+
+    <div class="row space-between">
+      ${s.num > 1 ? `<button class="btn" onclick="openStage('s${s.num-1}')">← Chặng ${s.num-1}</button>` : '<span></span>'}
+      ${s.num < LESSON_DATA.length ? `<button class="btn btn-primary" onclick="openStage('s${s.num+1}')">Chặng ${s.num+1} →</button>` : `<button class="btn btn-success" onclick="state.activeTab='weakness';state.activeStageId=null;render()">🎯 Xem Sổ tay Điểm yếu</button>`}
+    </div>
+  `;
+}
+
+function showMoreExample(sid) {
+  state.extraShown[sid] = (state.extraShown[sid] || 0) + 1;
+  saveState(); render();
+}
+function copyExtraExPrompt(sid) {
+  const s = getStage(sid);
+  copyText(`Tôi đang học Vật Lý 11 mất gốc — Chặng ${s.num}: ${s.title}.\nNội dung chuẩn: ${s.standard}\nHãy cho tôi thêm 5 ví dụ đời thường hoàn toàn mới (xếp từ dễ như lớp 5 đến gần đề thi) và giải thích mỗi ví dụ ứng với ý nào trong bài.`);
+}
+function addStageNote(sid) {
+  const el = document.getElementById("noteInput_" + sid);
+  const txt = (el.value || "").trim();
+  if (!txt) return toast("Em hãy gõ nội dung thắc mắc trước nhé!");
+  if (!state.notes[sid]) state.notes[sid] = [];
+  state.notes[sid].push({ text: txt, ts: new Date().toISOString() });
+  el.value = "";
+  saveState(); render();
+  toast("Đã ghi vào Sổ tay Điểm yếu!");
+}
+function delStageNote(sid, idx) {
+  state.notes[sid].splice(idx, 1);
+  saveState(); render();
+}
+
+function renderQuestionCard(s, q, allowIso) {
+  const hLv = hintLevel[q.id] || 0;
+  const ans = answered[q.id];
+  const conf = selConf[q.id] || "";
+  const chosen = selChoice[q.id];
+  const iss = state.questionIssues[q.id];
+  const isIssOpen = !!openIssue[q.id];
+  const wk = state.weaknesses[q.id];
+
+  let bodyHtml = "";
+  if (q.type === "mcq" || q.type === "tf") {
+    bodyHtml = `<div class="opt-list">${q.options.map((op, idx) => {
+      let cls = "opt-btn";
+      if (!ans && chosen === idx) cls += " selected";
+      if (ans) {
+        if (idx === q.answer) cls += " correct";
+        else if (chosen === idx && idx !== q.answer) cls += " wrong";
+      }
+      return `<button class="${cls}" onclick="pickOpt('${q.id}',${idx})" ${ans ? "disabled" : ""}>${esc(op)}</button>`;
+    }).join("")}</div>`;
+  } else {
+    bodyHtml = `<input type="text" id="short_${q.id}" value="${esc(chosen || "")}" placeholder="Nhập câu trả lời của em..." oninput="selChoice['${q.id}']=this.value" ${ans ? "disabled" : ""}>`;
+  }
+
+  let fbHtml = "";
+  if (ans) {
+    const cls = ans.ok ? (ans.conf === "sure" ? "fb-ok" : "fb-warn") : "fb-bad";
+    const title = ans.ok
+      ? (ans.conf === "sure" ? "✅ Chuẩn rồi! Em hiểu chắc phần này!" : "👍 Trúng rồi, nhưng vì em chưa 'Chắc chắn' nên thầy giữ tạm vào Điểm yếu để ôn lại nhé.")
+      : "🌱 Chưa trúng lắm, xem gợi ý hoặc 1 câu tương tự là nhớ ngay!";
+    fbHtml = `<div class="feedback-box ${cls}"><strong>${title}</strong><p style="margin:6px 0 0">${esc(q.explain)}${q.sample ? `<br><strong>Đáp án mẫu:</strong> ${esc(q.sample)}` : ""}</p>
+      <div class="row" style="margin-top:8px">
+        <button class="btn btn-sm" onclick="retryQuestion('${q.id}')">🔁 Làm lại câu này</button>
+        ${allowIso && s.isomorphicQuestions && s.isomorphicQuestions.length ? `<button class="btn btn-sm btn-primary" onclick="showIsoFor['${q.id}']=true;render()">🔄 Cho em câu luyện tập tương tự</button>` : ""}
+      </div>
+    </div>`;
+  }
+
+  const isoBlock = (allowIso && showIsoFor[q.id] && s.isomorphicQuestions.length)
+    ? `<div style="margin-top:12px;padding-left:12px;border-left:3px solid var(--primary)">${renderQuestionCard(s, s.isomorphicQuestions[0], false)}</div>` : "";
+
+  return `
+    <div class="q-card" id="card_${q.id}">
+      <div class="q-header">
+        <span class="pill pill-blue">${q.type === 'mcq' ? 'Trắc nghiệm' : q.type === 'tf' ? 'Đúng / Sai' : 'Tự điền ngắn'}</span>
+        ${wk && wk.streakSure < 2 ? `<span class="pill pill-warn">Điểm yếu (${wk.streakSure}/2 chắc chắn)</span>` : ""}
+      </div>
+      ${q.figureSvg ? `<div class="svg-wrap">${q.figureSvg}<div class="svg-caption">${esc(q.figureDesc || "")}</div></div>` : ""}
+      <div class="q-prompt">${esc(q.prompt)}</div>
+      ${bodyHtml}
+      ${!ans ? `
+        <div class="conf-row">
+          <span class="muted"><strong>Độ tự tin trước khi chấm:</strong></span>
+          <button class="conf-btn ${conf==='guess'?'active':''}" onclick="selConf['${q.id}']='guess';render()">🎲 Đoán mò</button>
+          <button class="conf-btn ${conf==='fuzzy'?'active':''}" onclick="selConf['${q.id}']='fuzzy';render()">🤔 Hơi lờ mờ</button>
+          <button class="conf-btn ${conf==='sure'?'active':''}" onclick="selConf['${q.id}']='sure';render()">💪 Chắc chắn</button>
+        </div>
+        <div class="row">
+          <button class="btn btn-primary btn-sm" onclick="submitQ('${s.id}','${q.id}')">Kiểm tra</button>
+          ${q.hints && hLv < 1 ? `<button class="btn btn-sm" onclick="hintLevel['${q.id}']=1;render()">💡 Gợi ý 1 (đời thường)</button>` : ""}
+          ${q.hints && hLv === 1 && q.hints.length > 1 ? `<button class="btn btn-sm" onclick="hintLevel['${q.id}']=2;render()">🔎 Gợi ý 2 (ý trong bài)</button>` : ""}
+        </div>
+      ` : ""}
+      ${hLv >= 1 && q.hints && q.hints[0] ? `<div class="hint-box"><strong>Gợi ý 1:</strong> ${esc(q.hints[0])}</div>` : ""}
+      ${hLv >= 2 && q.hints && q.hints[1] ? `<div class="hint-box"><strong>Gợi ý 2:</strong> ${esc(q.hints[1])}</div>` : ""}
+      ${fbHtml}
+      ${isoBlock}
+
+      <div style="margin-top:10px">
+        <button class="btn btn-sm" onclick="openIssue['${q.id}']=!openIssue['${q.id}'];render()">📝 Ghi lại vướng mắc của em ở câu này ${iss && !iss.resolved ? '🔴' : ''}</button>
+        ${isIssOpen ? renderIssueBox(s, q) : ""}
+      </div>
+    </div>
+  `;
+}
+
+function renderIssueBox(s, q) {
+  const existing = state.questionIssues[q.id] || { tags: [], text: "", resolved: false };
+  const tags = existing.tags || [];
+  return `
+    <div class="issue-panel">
+      <div class="tag-row">
+        ${ISSUE_TAGS.map(t => `<button class="tag-chip ${tags.includes(t)?'active':''}" onclick="toggleIssueTag('${s.id}','${q.id}','${t}')">${esc(t)}</button>`).join("")}
+      </div>
+      <textarea id="issTxt_${q.id}" rows="2" placeholder="Ghi rõ chỗ em bị kẹt ở riêng câu này...">${esc(existing.text || "")}</textarea>
+      <div class="row" style="margin-top:6px">
+        <button class="btn btn-sm btn-primary" onclick="saveIssue('${s.id}','${q.id}')">Lưu vướng mắc</button>
+        ${existing.text ? `<button class="btn btn-sm btn-success" onclick="resolveIssue('${q.id}',true)">✅ Đã hiểu rõ vướng mắc này</button>` : ""}
+      </div>
+    </div>
+  `;
+}
+function toggleIssueTag(sid, qid, tag) {
+  const f = findQuestionById(qid);
+  if (!state.questionIssues[qid]) {
+    state.questionIssues[qid] = { qid, stageId: sid, prompt: f ? f.q.prompt : "", figureDesc: f ? (f.q.figureDesc||"") : "", tags: [], text: "", resolved: false, ts: new Date().toISOString() };
+  }
+  const arr = state.questionIssues[qid].tags;
+  const idx = arr.indexOf(tag);
+  if (idx >= 0) arr.splice(idx, 1); else arr.push(tag);
+  saveState(); render();
+}
+function saveIssue(sid, qid) {
+  const txt = (document.getElementById("issTxt_" + qid).value || "").trim();
+  const f = findQuestionById(qid);
+  const ans = answered[qid];
+  const prev = state.questionIssues[qid] || { tags: [] };
+  state.questionIssues[qid] = {
+    qid, stageId: sid,
+    prompt: f ? f.q.prompt : qid,
+    figureDesc: f ? (f.q.figureDesc || "") : "",
+    chosen: ans ? ans.chosenLabel : "",
+    correct: f && f.q.options ? f.q.options[f.q.answer] : (f ? (f.q.sample || "") : ""),
+    tags: prev.tags || [],
+    text: txt,
+    resolved: false,
+    ts: new Date().toISOString()
+  };
+  saveState(); render();
+  toast("Đã lưu vướng mắc câu hỏi!");
+}
+function resolveIssue(qid, val) {
+  if (state.questionIssues[qid]) {
+    state.questionIssues[qid].resolved = val;
+    saveState(); render();
+    toast("Đã đánh dấu hiểu rõ vướng mắc!");
+  }
+}
+
+function pickOpt(qid, idx) { selChoice[qid] = idx; render(); }
+function retryQuestion(qid) { delete answered[qid]; delete selChoice[qid]; delete selConf[qid]; render(); }
+
+function submitQ(sid, qid) {
+  const f = findQuestionById(qid);
+  if (!f) return;
+  const q = f.q;
+  const chosen = selChoice[qid];
+  const conf = selConf[qid];
+  if (chosen === undefined || chosen === "") return toast("Em hãy chọn hoặc nhập đáp án trước nhé!");
+  if (!conf) return toast("Em hãy chọn mức độ tự tin trước khi chấm!");
+
+  let ok = false; let chosenLabel = ""; let rightLabel = "";
+  if (q.type === "mcq" || q.type === "tf") {
+    ok = (chosen === q.answer);
+    chosenLabel = q.options[chosen];
+    rightLabel = q.options[q.answer];
+  } else {
+    const n = norm(chosen);
+    ok = (q.accept || []).some(a => norm(a) === n || n.includes(norm(a)));
+    chosenLabel = chosen;
+    rightLabel = q.sample || (q.accept || [])[0];
+  }
+  answered[qid] = { ok, conf, chosenLabel };
+
+  // Smart Weakness update
+  const prev = state.weaknesses[qid];
+  if (!ok || conf !== "sure") {
+    state.weaknesses[qid] = {
+      qid, stageId: sid, type: q.type, prompt: q.prompt,
+      wrongAns: ok ? `(Đúng nhưng ${conf==='guess'?'Đoán mò':'Hơi lờ mờ'}) ${chosenLabel}` : chosenLabel,
+      rightAns: rightLabel,
+      figureDesc: q.figureDesc || "",
+      countWrong: (prev ? prev.countWrong : 0) + (ok ? 0 : 1),
+      streakSure: 0,
+      lastConf: conf
+    };
+  } else if (prev) {
+    prev.streakSure = (prev.streakSure || 0) + 1;
+    prev.lastConf = "sure";
+  }
+  saveState(); render();
+}
+
+function renderEssayCard(s, essay) {
+  const prog = state.essayProgress[essay.id] || {};
+  let unlocked = true;
+  let stepsHtml = "";
+  essay.steps.forEach((st, idx) => {
+    if (!unlocked) return;
+    if (st.role === "bot") {
+      stepsHtml += `<div class="essay-bot"><strong>👨‍🏫 Bot dẫn dắt:</strong> ${esc(st.text)}</div>`;
+    } else {
+      const p = prog[idx];
+      const inputId = `es_${essay.id}_${idx}`;
+      const confKey = `es_${essay.id}_${idx}`;
+      stepsHtml += `
+        <div class="essay-student">
+          <strong>✍️ Phần ghi công thức và tính toán học sinh phải tự viết (${esc(st.label)}):</strong>
+          <div class="keypad">
+            ${["×","÷","²","√","π","=","( ",")","+","-","/","."].map(k => `<button class="key-btn" type="button" onclick="insertKey('${inputId}','${k}')">${k}</button>`).join("")}
+          </div>
+          <input type="text" id="${inputId}" value="${esc(p ? p.text : "")}" placeholder="Ví dụ: ${st.unit ? "T = 2π/ω = 1" : "Gõ từ khóa / lập luận ngắn..."}">
+          ${!p ? `
+            <div class="conf-row">
+              <button class="conf-btn ${selConf[confKey]==='guess'?'active':''}" onclick="selConf['${confKey}']='guess';render()">🎲 Đoán mò</button>
+              <button class="conf-btn ${selConf[confKey]==='fuzzy'?'active':''}" onclick="selConf['${confKey}']='fuzzy';render()">🤔 Hơi lờ mờ</button>
+              <button class="conf-btn ${selConf[confKey]==='sure'?'active':''}" onclick="selConf['${confKey}']='sure';render()">💪 Chắc chắn</button>
+            </div>
+            <div class="row">
+              <button class="btn btn-primary btn-sm" onclick="checkEssayStep('${s.id}','${essay.id}',${idx})">Kiểm tra bước này</button>
+              <button class="btn btn-sm" onclick="toast('${esc(st.hints[0]||'').replace(/'/g,"\\'")}')">💡 Gợi ý</button>
+            </div>
+          ` : `
+            <div class="feedback-box ${p.ok ? 'fb-ok' : 'fb-bad'}">
+              <strong>${p.ok ? '✅ Khớp đáp án mẫu!' : '🌱 Cần xem lại bước này nhé!'}</strong><br>
+              <span>Đáp án mẫu: <strong>${esc(st.sample)}</strong></span>
+              <div class="row" style="margin-top:6px"><button class="btn btn-sm" onclick="delete state.essayProgress['${essay.id}'][${idx}];saveState();render()">Viết lại bước này</button></div>
+            </div>
+          `}
+        </div>
+      `;
+      if (!p) unlocked = false;
+    }
+  });
+  return `
+    <div class="card">
+      ${essay.figureSvg ? `<div class="svg-wrap">${essay.figureSvg}<div class="svg-caption">${esc(essay.figureDesc || "")}</div></div>` : ""}
+      <div class="q-prompt">${esc(essay.prompt)}</div>
+      ${stepsHtml}
+    </div>
+  `;
+}
+function insertKey(id, k) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.value += k; el.focus();
+}
+function checkEssayStep(sid, eid, idx) {
+  const s = getStage(sid);
+  const st = s.essay.steps[idx];
+  const val = (document.getElementById(`es_${eid}_${idx}`).value || "").trim();
+  const confKey = `es_${eid}_${idx}`;
+  const conf = selConf[confKey];
+  if (!val) return toast("Em hãy tự viết công thức hoặc phép tính trước khi kiểm tra nhé!");
+  if (!conf) return toast("Em hãy chọn mức độ tự tin trước nhé!");
+
+  const nv = norm(val);
+  const ok = nv.includes(norm(st.valueExpected)) || nv.includes(norm(st.formulaExpected));
+  if (!state.essayProgress[eid]) state.essayProgress[eid] = {};
+  state.essayProgress[eid][idx] = { text: val, conf, ok, ts: new Date().toISOString() };
+
+  const wkId = `${eid}_step_${idx}`;
+  if (!ok || conf !== "sure") {
+    state.weaknesses[wkId] = {
+      qid: wkId, stageId: sid, type: "essay", isEssayStep: true,
+      prompt: `[Tự luận] ${s.essay.prompt} — ${st.label}`,
+      wrongAns: val, rightAns: st.sample,
+      figureDesc: s.essay.figureDesc || "",
+      countWrong: (state.weaknesses[wkId]?.countWrong || 0) + (ok ? 0 : 1),
+      streakSure: 0, lastConf: conf
+    };
+  } else if (state.weaknesses[wkId]) {
+    state.weaknesses[wkId].streakSure = (state.weaknesses[wkId].streakSure || 0) + 1;
+  }
+  saveState(); render();
+}
+
+function addUserItem(sid) {
+  const kind = document.getElementById("myKind_" + sid).value;
+  const content = (document.getElementById("myContent_" + sid).value || "").trim();
+  const answer = (document.getElementById("myAns_" + sid).value || "").trim();
+  const uncertain = document.getElementById("myUnc_" + sid).checked;
+  if (!content) return toast("Em hãy nhập nội dung câu tự đặt nhé!");
+  state.userCreatedItems.push({ id: "u_" + Date.now(), stageId: sid, kind, content, answer, uncertain, verified: false, ts: new Date().toISOString() });
+  saveState(); render();
+  toast("Đã lưu câu em tự tạo & thêm vào Flashcard!");
+}
+
+function buildPrompt(mode) {
+  const wList = Object.values(state.weaknesses).filter(x => x.streakSure < 2);
+  const issList = Object.values(state.questionIssues).filter(x => !x.resolved);
+  const noteList = [];
+  for (const [sid, arr] of Object.entries(state.notes)) {
+    const st = getStage(sid);
+    arr.forEach(n => noteList.push(`- [${st ? st.title : sid}]: ${n.text}`));
+  }
+  const uncMine = state.userCreatedItems.filter(x => x.uncertain && !x.verified);
+
+  let body = `TỔNG HỢP ĐIỂM YẾU VẬT LÝ 11 (DAO ĐỘNG & SÓNG):\n\n`;
+  if (wList.length) {
+    body += `1. CÁC CÂU ĐÃ SAI / ĐOÁN MÒ (${wList.length}):\n` + wList.map(w => `- [${w.stageId}] ${w.prompt}\n  + Em chọn/viết: ${w.wrongAns}\n  + Đáp án đúng: ${w.rightAns}${w.figureDesc ? `\n  + Hình vẽ gốc: ${w.figureDesc}` : ""}`).join("\n") + "\n\n";
+  }
+  if (issList.length) {
+    body += `2. VƯỚNG MẮC THEO TỪNG CÂU (${issList.length}):\n` + issList.map(i => `- Câu: ${i.prompt}\n  + Nhãn: ${(i.tags||[]).join(", ")}\n  + Em bị kẹt: ${i.text}${i.figureDesc ? `\n  + Hình vẽ gốc: ${i.figureDesc}` : ""}`).join("\n") + "\n\n";
+  }
+  if (noteList.length) body += `3. GHI CHÚ LÝ THUYẾT CHƯA HIỂU:\n${noteList.join("\n")}\n\n`;
+  if (uncMine.length) body += `4. CÂU EM TỰ ĐẶT CẦN AI CHẤM:\n` + uncMine.map(u => `- (${u.kind}) ${u.content} | Em giải thích: ${u.answer}`).join("\n") + "\n\n";
+  if (!wList.length && !issList.length && !noteList.length && !uncMine.length) {
+    body += `(Hiện chưa ghi nhận điểm yếu nào — em vẫn muốn ôn tổng hợp toàn bộ phần Dao động & Sóng.)\n\n`;
+  }
+
+  if (mode === 1) {
+    return `Vai trò: Gia sư dạy người mất gốc Vật Lý 11 siêu chậm và dễ hiểu.\nHãy giảng lại từ số 0 bằng ví dụ đời thường cho từng lỗ hổng bên dưới, giải thích trực diện từng vướng mắc, chấm các câu em tự đặt xem đúng bản chất chưa (sửa lại cho tự nhiên) và vẽ lại sơ đồ minh họa nếu cần.\n\n${body}`;
+  } else if (mode === 2) {
+    return `Hãy tạo tiếp MỘT FILE HTML TỰ HỌC OFFLINE DUY NHẤT (tu-hoc-mat-goc-vat-ly-11-v2.html) CHỈ tập trung vá đúng các lỗ hổng bên dưới, bổ sung kho câu ví dụ đời thường mới, câu hỏi tương đương + hình vẽ SVG nội tuyến mới, bài tự luận xen kẽ mới và giữ nguyên ô ghi vướng mắc. Xuất thẳng thành file .html để tôi tải về.\n\n${body}`;
+  }
+  return `Hãy đóng vai Gia sư hỏi ngược Vật Lý 11: hỏi tôi TỪNG câu một xoay quanh các lỗ hổng bên dưới (chờ tôi trả lời hoặc tự đặt 1 ví dụ -> sửa lỗi -> mới hỏi câu tiếp theo). Ưu tiên gỡ đúng các vướng mắc tôi đã ghi trước.\n\n${body}`;
+}
+
+function renderWeakness(main) {
+  const wList = Object.values(state.weaknesses).filter(x => x.streakSure < 2);
+  const issList = Object.values(state.questionIssues).filter(x => !x.resolved);
+  const uncMine = state.userCreatedItems.filter(x => x.uncertain && !x.verified);
+  const promptTxt = buildPrompt(state.promptMode);
+
+  main.innerHTML = `
+    <div class="card">
+      <h2 style="margin:0 0 6px">🎯 Sổ tay Điểm yếu</h2>
+      <p class="muted" style="margin:0">Một câu yếu chỉ bị gỡ khi em làm lại <strong>ĐÚNG 2 lần liên tiếp với mức 💪 Chắc chắn</strong>.</p>
+      <div class="hero-stats">
+        <div class="stat-box"><strong>${wList.length}</strong>Câu sai / đoán mò</div>
+        <div class="stat-box"><strong>${issList.length}</strong>Vướng mắc theo câu</div>
+        <div class="stat-box"><strong>${uncMine.length}</strong>Câu tự đặt chưa chắc</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin:0 0 8px">🛠️ Tạo Prompt Vá Lỗ Hổng</h3>
+      <div class="row" style="margin-bottom:10px">
+        <button class="btn btn-sm ${state.promptMode===1?'btn-primary':''}" onclick="state.promptMode=1;render()">1. Giảng lại & chấm câu tự đặt</button>
+        <button class="btn btn-sm ${state.promptMode===2?'btn-primary':''}" onclick="state.promptMode=2;render()">2. Tạo file HTML ôn tập mới</button>
+        <button class="btn btn-sm ${state.promptMode===3?'btn-primary':''}" onclick="state.promptMode=3;render()">3. Gia sư hỏi ngược</button>
+      </div>
+      <pre class="prompt-out" id="promptBox">${esc(promptTxt)}</pre>
+      <button class="btn btn-primary btn-sm" style="margin-top:8px" onclick="copyText(document.getElementById('promptBox').textContent)">📋 Copy Prompt</button>
+    </div>
+
+    <div class="card">
+      <h3 style="margin:0 0 8px">📌 Danh sách câu sai / đoán mò (${wList.length})</h3>
+      ${wList.length ? wList.map(w => `
+        <div class="hint-box">
+          <div class="row space-between">
+            <span class="pill pill-warn">${esc(w.stageId)} • ${w.streakSure}/2 chắc chắn</span>
+            ${!w.isEssayStep ? `<button class="btn btn-sm" onclick="openStage('${w.stageId}')">Mở chặng →</button>` : ""}
+          </div>
+          <div style="margin-top:4px"><strong>${esc(w.prompt)}</strong></div>
+          <div class="muted">Em chọn/viết: ${esc(w.wrongAns)} | Đúng: ${esc(w.rightAns)}</div>
+        </div>
+      `).join("") : `<p class="muted">Chưa có câu nào trong danh sách điểm yếu. Tuyệt vời!</p>`}
+    </div>
+
+    <div class="card">
+      <h3 style="margin:0 0 8px">📝 Vướng mắc theo từng câu hỏi (${issList.length})</h3>
+      ${issList.length ? issList.map(i => `
+        <div class="hint-box">
+          <div class="row space-between">
+            <span class="pill pill-red">${esc((i.tags||[]).join(", ") || "Vướng mắc")}</span>
+            <button class="btn btn-sm btn-success" onclick="resolveIssue('${i.qid}',true)">✅ Đã hiểu rõ vướng mắc này</button>
+          </div>
+          <div style="margin-top:4px"><strong>${esc(i.prompt)}</strong></div>
+          <div>${esc(i.text)}</div>
+        </div>
+      `).join("") : `<p class="muted">Em chưa ghi vướng mắc nào ở từng câu hỏi.</p>`}
+    </div>
+
+    <div class="card">
+      <h3 style="margin:0 0 8px">⭐ Câu em tự đặt cần kiểm chứng (${uncMine.length})</h3>
+      ${uncMine.length ? uncMine.map(u => `
+        <div class="hint-box">
+          <strong>(${esc(u.kind)})</strong> ${esc(u.content)}<br>
+          <span class="muted">Giải thích của em: ${esc(u.answer)}</span><br>
+          <button class="btn btn-sm btn-success" style="margin-top:6px" onclick="verifyMine('${u.id}')">✅ Đã được AI kiểm chứng & hiểu rõ</button>
+        </div>
+      `).join("") : `<p class="muted">Không có câu tự đặt nào đang chờ kiểm chứng.</p>`}
+    </div>
+  `;
+}
+function verifyMine(id) {
+  const it = state.userCreatedItems.find(x => x.id === id);
+  if (it) { it.verified = true; saveState(); render(); }
+}
+
+function getFlashcards() {
+  const cards = [];
+  const wk = Object.values(state.weaknesses).filter(x => x.streakSure < 2);
+  if (state.fcFilter === "all" || state.fcFilter === "weak") {
+    wk.forEach(w => cards.push({ badge: "Điểm yếu", front: w.prompt, back: w.rightAns }));
+  }
+  if (state.fcFilter === "all" || state.fcFilter === "mine") {
+    state.userCreatedItems.forEach(u => cards.push({ badge: "⭐ Câu em tự tạo", front: u.content, back: u.answer || "(Chưa ghi giải thích)" }));
+  }
+  if (state.fcFilter === "all" && cards.length === 0) {
+    LESSON_DATA.forEach(s => cards.push({ badge: `Chặng ${s.num}`, front: s.title + ": Giải thích dễ hiểu là gì?", back: s.eli5 }));
+  }
+  return cards;
+}
+
+function renderFlashcard(main) {
+  const cards = getFlashcards();
+  if (state.fcIndex >= cards.length) state.fcIndex = 0;
+  const c = cards[state.fcIndex];
+  main.innerHTML = `
+    <div class="card">
+      <div class="row space-between">
+        <h2 style="margin:0">🃏 Flashcard Ôn nhanh</h2>
+        <div class="row">
+          <button class="btn btn-sm ${state.fcFilter==='all'?'btn-primary':''}" onclick="state.fcFilter='all';state.fcIndex=0;state.fcFlipped=false;render()">Tất cả</button>
+          <button class="btn btn-sm ${state.fcFilter==='weak'?'btn-primary':''}" onclick="state.fcFilter='weak';state.fcIndex=0;state.fcFlipped=false;render()">Điểm yếu</button>
+          <button class="btn btn-sm ${state.fcFilter==='mine'?'btn-primary':''}" onclick="state.fcFilter='mine';state.fcIndex=0;state.fcFlipped=false;render()">Câu em tự tạo</button>
+        </div>
+      </div>
+      ${c ? `
+        <div class="flashcard" onclick="state.fcFlipped=!state.fcFlipped;render()">
+          <div class="fc-inner ${state.fcFlipped?'fc-back':''}">
+            <span class="pill ${state.fcFlipped?'pill-green':'pill-blue'}" style="align-self:flex-start">${state.fcFlipped ? 'Mặt sau (Giải thích)' : esc(c.badge)}</span>
+            <div style="font-size:18px;font-weight:700">${esc(state.fcFlipped ? c.back : c.front)}</div>
+            <span class="muted">Chạm vào thẻ để lật (${state.fcIndex+1}/${cards.length})</span>
+          </div>
+        </div>
+        <div class="row space-between">
+          <button class="btn" onclick="state.fcIndex=(state.fcIndex-1+${cards.length})%${cards.length};state.fcFlipped=false;render()">← Thẻ trước</button>
+          <button class="btn btn-primary" onclick="state.fcIndex=(state.fcIndex+1)%${cards.length};state.fcFlipped=false;render()">Thẻ sau →</button>
+        </div>
+      ` : `<p class="muted">Chưa có thẻ nào trong bộ lọc này.</p>`}
+    </div>
+  `;
+}
+
+function renderMyItems(main) {
+  main.innerHTML = `
+    <div class="card">
+      <h2 style="margin:0 0 6px">✍️ Tất cả câu em tự tạo (${state.userCreatedItems.length})</h2>
+      <p class="muted" style="margin:0 0 10px">Các câu này tự động xuất hiện trong tab Flashcard với nhãn ⭐ Câu em tự tạo.</p>
+      ${state.userCreatedItems.length ? state.userCreatedItems.map((it, idx) => `
+        <div class="hint-box">
+          <div class="row space-between">
+            <span class="pill pill-purple">⭐ ${esc(it.kind)} • ${esc(it.stageId)}</span>
+            <button class="btn btn-sm btn-danger" onclick="state.userCreatedItems.splice(${idx},1);saveState();render()">Xóa</button>
+          </div>
+          <div style="margin-top:4px"><strong>${esc(it.content)}</strong></div>
+          <div class="muted">${esc(it.answer)}</div>
+        </div>
+      `).join("") : `<p class="muted">Chưa có câu nào. Em hãy vào bất kỳ chặng học nào để tự đặt ví dụ nhé!</p>`}
+    </div>
+  `;
+}
+
+render();
+
+</script>
+</body>
+</html>
