@@ -1,0 +1,2123 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tự học Mất gốc: Sinh học 11 — Ôn tập Cuối kỳ I (THPT Lương Văn Tri)</title>
+<style>
+  :root {
+    --bg: #f4f6fb;
+    --surface: #ffffff;
+    --surface-2: #f8fafc;
+    --text: #1e293b;
+    --text-muted: #64748b;
+    --border: #e2e8f0;
+    --primary: #2563eb;
+    --primary-soft: #eff6ff;
+    --primary-dark: #1d4ed8;
+    --success: #059669;
+    --success-soft: #ecfdf5;
+    --warn: #d97706;
+    --warn-soft: #fffbeb;
+    --danger: #dc2626;
+    --danger-soft: #fef2f2;
+    --purple: #7c3aed;
+    --purple-soft: #f5f3ff;
+    --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    --radius: 14px;
+    --svg-stroke: #334155;
+    --svg-bg: #f8fafc;
+    --svg-text: #0f172a;
+    --svg-blue: #2563eb;
+    --svg-red: #dc2626;
+    --svg-green: #059669;
+    --svg-amber: #d97706;
+  }
+  [data-theme="dark"] {
+    --bg: #0f172a;
+    --surface: #1e293b;
+    --surface-2: #243248;
+    --text: #f1f5f9;
+    --text-muted: #94a3b8;
+    --border: #334155;
+    --primary: #60a5fa;
+    --primary-soft: #1e3a5f;
+    --primary-dark: #3b82f6;
+    --success: #34d399;
+    --success-soft: #064e3b;
+    --warn: #fbbf24;
+    --warn-soft: #451a03;
+    --danger: #f87171;
+    --danger-soft: #450a0a;
+    --purple: #a78bfa;
+    --purple-soft: #2e1065;
+    --shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+    --svg-stroke: #cbd5e1;
+    --svg-bg: #0f172a;
+    --svg-text: #f8fafc;
+    --svg-blue: #60a5fa;
+    --svg-red: #f87171;
+    --svg-green: #34d399;
+    --svg-amber: #fbbf24;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.6; font-size: 16px;
+  }
+  .container { max-width: 960px; margin: 0 auto; padding: 16px; padding-bottom: 64px; }
+  header.topbar {
+    position: sticky; top: 0; z-index: 50;
+    background: var(--surface); border-bottom: 1px solid var(--border);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+  }
+  .topbar-inner {
+    max-width: 960px; margin: 0 auto; padding: 10px 16px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  }
+  .brand { font-weight: 800; font-size: 1.05rem; color: var(--primary); display: flex; align-items: center; gap: 8px; }
+  .nav-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+  .nav-btn {
+    border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+    padding: 7px 12px; border-radius: 999px; cursor: pointer; font-weight: 600; font-size: 0.9rem;
+    transition: all .15s;
+  }
+  .nav-btn:hover { border-color: var(--primary); }
+  .nav-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .icon-btn {
+    border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+    padding: 6px 10px; border-radius: 10px; cursor: pointer; font-size: 0.9rem;
+  }
+  .card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 18px; margin-bottom: 16px; box-shadow: var(--shadow);
+  }
+  h1, h2, h3, h4 { margin-top: 0; line-height: 1.3; }
+  h1 { font-size: 1.55rem; }
+  h2 { font-size: 1.25rem; }
+  h3 { font-size: 1.08rem; }
+  .muted { color: var(--text-muted); font-size: 0.92rem; }
+  .badge {
+    display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
+    background: var(--surface-2); border: 1px solid var(--border); color: var(--text-muted);
+  }
+  .badge-primary { background: var(--primary-soft); color: var(--primary); border-color: transparent; }
+  .badge-success { background: var(--success-soft); color: var(--success); border-color: transparent; }
+  .badge-warn { background: var(--warn-soft); color: var(--warn); border-color: transparent; }
+  .badge-danger { background: var(--danger-soft); color: var(--danger); border-color: transparent; }
+  .badge-purple { background: var(--purple-soft); color: var(--purple); border-color: transparent; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 6px; padding: 9px 14px; border-radius: 10px;
+    border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+    font-weight: 600; cursor: pointer; font-size: 0.92rem; transition: transform .08s, background .15s;
+  }
+  .btn:hover { filter: brightness(0.97); }
+  .btn:active { transform: scale(0.98); }
+  .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .btn-success { background: var(--success); color: #fff; border-color: var(--success); }
+  .btn-warn { background: var(--warn); color: #fff; border-color: var(--warn); }
+  .btn-danger { background: var(--danger); color: #fff; border-color: var(--danger); }
+  .btn-sm { padding: 6px 10px; font-size: 0.84rem; border-radius: 8px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
+  .stat-box {
+    background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px;
+    text-align: center;
+  }
+  .stat-num { font-size: 1.5rem; font-weight: 800; color: var(--primary); }
+  .roadmap-item {
+    border: 1px solid var(--border); border-radius: 12px; padding: 14px; background: var(--surface-2);
+    margin-bottom: 12px; transition: border-color .15s;
+  }
+  .roadmap-item:hover { border-color: var(--primary); }
+  .row-between { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; }
+  .progress-bar {
+    height: 10px; background: var(--border); border-radius: 999px; overflow: hidden; margin: 8px 0;
+  }
+  .progress-fill { height: 100%; background: var(--primary); transition: width .3s; }
+  .toggle-box {
+    background: var(--primary-soft); border-left: 4px solid var(--primary); padding: 12px 14px;
+    border-radius: 0 10px 10px 0; margin: 10px 0;
+  }
+  .trap-box {
+    background: var(--warn-soft); border-left: 4px solid var(--warn); padding: 12px 14px;
+    border-radius: 0 10px 10px 0; margin: 10px 0;
+  }
+  .std-box {
+    background: var(--surface-2); border-left: 4px solid var(--purple); padding: 12px 14px;
+    border-radius: 0 10px 10px 0; margin: 10px 0;
+  }
+  .q-card {
+    border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin: 14px 0;
+    background: var(--surface);
+  }
+  .option-btn {
+    display: block; width: 100%; text-align: left; padding: 10px 12px; margin: 7px 0;
+    border: 1.5px solid var(--border); border-radius: 10px; background: var(--surface-2);
+    color: var(--text); cursor: pointer; font-size: 0.96rem; transition: all .12s;
+  }
+  .option-btn:hover { border-color: var(--primary); }
+  .option-btn.selected { border-color: var(--primary); background: var(--primary-soft); font-weight: 600; }
+  .option-btn.correct { border-color: var(--success); background: var(--success-soft); }
+  .option-btn.wrong { border-color: var(--danger); background: var(--danger-soft); }
+  .conf-row { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+  .conf-btn {
+    flex: 1; min-width: 110px; padding: 8px; border-radius: 10px; border: 1.5px solid var(--border);
+    background: var(--surface-2); color: var(--text); cursor: pointer; font-weight: 600; font-size: 0.88rem;
+  }
+  .conf-btn.active { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); }
+  .feedback-box {
+    margin-top: 10px; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--border);
+    background: var(--surface-2);
+  }
+  .feedback-box.ok { background: var(--success-soft); border-color: var(--success); }
+  .feedback-box.retry { background: var(--warn-soft); border-color: var(--warn); }
+  .svg-wrap {
+    margin: 10px 0; padding: 10px; background: var(--svg-bg); border: 1px solid var(--border);
+    border-radius: 12px; text-align: center; overflow-x: auto;
+  }
+  .svg-wrap svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+  textarea, input[type="text"], select {
+    width: 100%; padding: 9px 11px; border-radius: 10px; border: 1px solid var(--border);
+    background: var(--surface-2); color: var(--text); font-family: inherit; font-size: 0.95rem;
+  }
+  textarea { min-height: 76px; resize: vertical; }
+  .chip-row { display: flex; gap: 6px; flex-wrap: wrap; margin: 8px 0; }
+  .chip {
+    padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border);
+    background: var(--surface); color: var(--text-muted); font-size: 0.82rem; cursor: pointer;
+  }
+  .chip.active { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); font-weight: 600; }
+  .math-bar { display: flex; gap: 5px; flex-wrap: wrap; margin: 6px 0; }
+  .math-key {
+    padding: 4px 9px; border: 1px solid var(--border); border-radius: 7px; background: var(--surface);
+    color: var(--text); cursor: pointer; font-weight: 700; font-size: 0.9rem;
+  }
+  .bot-step {
+    background: var(--primary-soft); border-left: 4px solid var(--primary); padding: 11px 14px;
+    border-radius: 0 10px 10px 0; margin: 10px 0;
+  }
+  .student-step {
+    background: var(--surface-2); border: 1.5px dashed var(--purple); padding: 12px 14px;
+    border-radius: 10px; margin: 10px 0;
+  }
+  .flashcard {
+    perspective: 1000px; min-height: 220px; cursor: pointer; margin: 14px 0;
+  }
+  .fc-inner {
+    position: relative; width: 100%; min-height: 220px; transition: transform 0.45s;
+    transform-style: preserve-3d;
+  }
+  .flashcard.flipped .fc-inner { transform: rotateY(180deg); }
+  .fc-face {
+    position: absolute; inset: 0; backface-visibility: hidden; border-radius: 14px;
+    border: 1.5px solid var(--border); background: var(--surface); padding: 20px;
+    display: flex; flex-direction: column; justify-content: center; box-shadow: var(--shadow);
+  }
+  .fc-back { transform: rotateY(180deg); background: var(--primary-soft); border-color: var(--primary); }
+  .hidden { display: none !important; }
+  .toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    background: #0f172a; color: #fff; padding: 10px 18px; border-radius: 999px;
+    font-weight: 600; font-size: 0.9rem; z-index: 200; box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+  }
+  table.cmp-table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 0.92rem; }
+  table.cmp-table th, table.cmp-table td {
+    border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top;
+  }
+  table.cmp-table th { background: var(--surface-2); }
+  .issue-drawer {
+    margin-top: 10px; padding: 12px; border: 1px dashed var(--warn);
+    border-radius: 10px; background: var(--surface-2);
+  }
+  .divider { border: 0; border-top: 1px solid var(--border); margin: 16px 0; }
+  .small-link { background: none; border: none; color: var(--primary); cursor: pointer; font-weight: 600; padding: 0; font-size: 0.88rem; text-decoration: underline; }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">🧬 Tự học Mất gốc: Sinh 11 CK1</div>
+    <nav class="nav-tabs">
+      <button class="nav-btn active" data-tab="home" onclick="switchTab('home')">🏠 Lộ trình</button>
+      <button class="nav-btn" data-tab="weak" onclick="switchTab('weak')">📓 Điểm yếu <span id="weakBadge" class="badge badge-danger" style="margin-left:4px;">0</span></button>
+      <button class="nav-btn" data-tab="flash" onclick="switchTab('flash')">🃏 Flashcard</button>
+      <button class="nav-btn" data-tab="userq" onclick="switchTab('userq')">✍️ Câu em tạo</button>
+    </nav>
+    <div style="display:flex;gap:6px;align-items:center;">
+      <button class="icon-btn" onclick="toggleTheme()" title="Đổi sáng / tối">🌓</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <div id="tab-home"></div>
+  <div id="tab-stage" class="hidden"></div>
+  <div id="tab-quick" class="hidden"></div>
+  <div id="tab-weak" class="hidden"></div>
+  <div id="tab-flash" class="hidden"></div>
+  <div id="tab-userq" class="hidden"></div>
+</main>
+
+<div id="toast" class="toast hidden"></div>
+
+<script>
+/* =====================================================================
+   1. DỮ LIỆU BÀI HỌC & HÌNH VẼ SVG NỘI TUYẾN (TÁCH BIỆT VỚI STATE)
+   Nguồn: Đề ôn tập kiểm tra cuối kỳ I năm học 2026-2027, Sinh học 11
+   Trường THPT Lương Văn Tri — Sở GD&ĐT Lạng Sơn (đầy đủ 8 trang)
+===================================================================== */
+
+const SVGS = {
+  digestive_system: `<svg viewBox="0 0 560 210" width="560" height="210" xmlns="http://www.w3.org/2000/svg">
+    <rect x="4" y="4" width="552" height="202" rx="12" fill="var(--svg-bg)" stroke="var(--border)"/>
+    <text x="280" y="24" text-anchor="middle" fill="var(--svg-text)" font-weight="700" font-size="14">Ống tiêu hoá và 3 tuyến tiêu hoá chính (ngoài ống)</text>
+    <!-- Ống tiêu hoá -->
+    <rect x="24" y="55" width="76" height="36" rx="8" fill="var(--primary-soft)" stroke="var(--svg-blue)" stroke-width="1.5"/>
+    <text x="62" y="77" text-anchor="middle" fill="var(--svg-text)" font-size="12" font-weight="600">Miệng</text>
+    <line x1="100" y1="73" x2="118" y2="73" stroke="var(--svg-stroke)" stroke-width="2"/>
+    <rect x="118" y="55" width="76" height="36" rx="8" fill="var(--primary-soft)" stroke="var(--svg-blue)" stroke-width="1.5"/>
+    <text x="156" y="77" text-anchor="middle" fill="var(--svg-text)" font-size="12" font-weight="600">Thực quản</text>
+    <line x1="194" y1="73" x2="212" y2="73" stroke="var(--svg-stroke)" stroke-width="2"/>
+    <rect x="212" y="55" width="76" height="36" rx="8" fill="var(--primary-soft)" stroke="var(--svg-blue)" stroke-width="1.5"/>
+    <text x="250" y="77" text-anchor="middle" fill="var(--svg-text)" font-size="12" font-weight="600">Dạ dày</text>
+    <line x1="288" y1="73" x2="306" y2="73" stroke="var(--svg-stroke)" stroke-width="2"/>
+    <rect x="306" y="55" width="76" height="36" rx="8" fill="var(--success-soft)" stroke="var(--svg-green)" stroke-width="2"/>
+    <text x="344" y="77" text-anchor="middle" fill="var(--svg-text)" font-size="12" font-weight="700">Ruột non</text>
+    <line x1="382" y1="73" x2="400" y2="73" stroke="var(--svg-stroke)" stroke-width="2"/>
+    <rect x="400" y="55" width="70" height="36" rx="8" fill="var(--primary-soft)" stroke="var(--svg-blue)" stroke-width="1.5"/>
+    <text x="435" y="77" text-anchor="middle" fill="var(--svg-text)" font-size="12" font-weight="600">Ruột già</text>
+    <line x1="470" y1="73" x2="486" y2="73" stroke="var(--svg-stroke)" stroke-width="2"/>
+    <rect x="486" y="55" width="52" height="36" rx="8" fill="var(--primary-soft)" stroke="var(--svg-blue)" stroke-width="1.5"/>
+    <text x="512" y="77" text-anchor="middle" fill="var(--svg-text)" font-size="11" font-weight="600">Hậu môn</text>
+    <!-- 3 tuyến ngoài ống -->
+    <rect x="18" y="130" width="110" height="44" rx="10" fill="var(--warn-soft)" stroke="var(--svg-amber)" stroke-width="1.5" stroke-dasharray="4 2"/>
+    <text x="73" y="150" text-anchor="middle" fill="var(--svg-text)" font-size="11.5" font-weight="700">1. Tuyến nước bọt</text>
+    <text x="73" y="165" text-anchor="middle" fill="var(--text-muted)" font-size="10">Amylase, Lysozyme</text>
+    <line x1="62" y1="130" x2="62" y2="91" stroke="var(--svg-amber)" stroke-width="1.8" stroke-dasharray="3 2"/>
+
+    <rect x="200" y="130" width="130" height="44" rx="10" fill="var(--warn-soft)" stroke="var(--svg-amber)" stroke-width="1.5" stroke-dasharray="4 2"/>
+    <text x="265" y="150" text-anchor="middle" fill="var(--svg-text)" font-size="11.5" font-weight="700">2. Gan (+ Túi mật)</text>
+    <text x="265" y="165" text-anchor="middle" fill="var(--text-muted)" font-size="10">Tiết mật nhũ tương hoá mỡ</text>
+    <line x1="280" y1="130" x2="328" y2="91" stroke="var(--svg-amber)" stroke-width="1.8" stroke-dasharray="3 2"/>
+
+    <rect x="366" y="130" width="130" height="44" rx="10" fill="var(--warn-soft)" stroke="var(--svg-amber)" stroke-width="1.5" stroke-dasharray="4 2"/>
+    <text x="431" y="150" text-anchor="middle" fill="var(--svg-text)" font-size="11.5" font-weight="700">3. Tuyến tụy</text>
+    <text x="431" y="165" text-anchor="middle" fill="var(--text-muted)" font-size="10">Enzyme tiêu hoá đa năng</text>
+    <line x1="415" y1="130" x2="360" y2="91" stroke="var(--svg-amber)" stroke-width="1.8" stroke-dasharray="3 2"/>
+
+    <text x="280" y="196" text-anchor="middle" fill="var(--text-muted)" font-size="11">Hàng trên: Ống tiêu hoá (thức ăn đi qua) | Hàng dưới: 3 tuyến ngoài ống (chỉ đổ dịch vào)</text>
+  </svg>`,
+
+  fish_gill: `<svg viewBox="0 0 540 200" width="540" height="200" xmlns="http://www.w3.org/2000/svg">
+    <rect x="4" y="4" width="532" height="192" rx="12" fill="var(--svg-bg)" stroke="var(--border)"/>
+    <text x="270" y="24" text-anchor="middle" fill="var(--svg-text)" font-weight="700" font-size="14">Cơ chế dòng chảy ngược chiều tại phiến mang cá xương</text>
+    <!-- Dòng nước -->
+    <rect x="60" y="54" width="420" height="36" rx="8" fill="var(--primary-soft)" stroke="var(--svg-blue)" stroke-width="1.5"/>
+    <text x="270" y="76" text-anchor="middle" fill="var(--svg-blue)" font-weight="700" font-size="13">Dòng nước giàu O₂ chảy từ TRƯỚC → SAU  ⟶</text>
+    <!-- Dòng máu -->
+    <rect x="60" y="122" width="420" height="36" rx="8" fill="var(--danger-soft)" stroke="var(--svg-red)" stroke-width="1.5"/>
+    <text x="270" y="144" text-anchor="middle" fill="var(--svg-red)" font-weight="700" font-size="13">⟵  Dòng máu trong mao mạch chảy NGƯỢC CHIỀU</text>
+    <!-- Mũi tên O2 khuếch tán -->
+    <g stroke="var(--svg-green)" stroke-width="2">
+      <line x1="140" y1="90" x2="140" y2="120"/>
+      <line x1="270" y1="90" x2="270" y2="120"/>
+      <line x1="400" y1="90" x2="400" y2="120"/>
+    </g>
+    <text x="150" y="110" fill="var(--svg-green)" font-size="11" font-weight="700">O₂</text>
+    <text x="280" y="110" fill="var(--svg-green)" font-size="11" font-weight="700">O₂</text>
+    <text x="410" y="110" fill="var(--svg-green)" font-size="11" font-weight="700">O₂</text>
+    <text x="270" y="182" text-anchor="middle" fill="var(--text-muted)" font-size="11.5">Luôn giữ chênh lệch nồng độ O₂ → trao đổi khí đạt hiệu quả tối đa (mỗi mang có 4 cung mang)</text>
+  </svg>`,
+
+  heart_valves_q: `<svg viewBox="0 0 460 220" width="460" height="220" xmlns="http://www.w3.org/2000/svg">
+    <rect x="4" y="4" width="452" height="212" rx="12" fill="var(--svg-bg)" stroke="var(--border)"/>
+    <text x="230" y="24" text-anchor="middle" fill="var(--svg-text)" font-weight="700" font-size="13.5">Sơ đồ 4 ngăn tim người (góc nhìn đối diện người khám)</text>
+    <!-- Nửa tim phải (bên trái hình) -->
+    <rect x="65" y="44" width="150" height="68" rx="12" fill="var(--primary-soft)" stroke="var(--svg-blue)" stroke-width="2"/>
+    <text x="140" y="75" text-anchor="middle" fill="var(--svg-text)" font-weight="700" font-size="13">Tâm nhĩ phải</text>
+    <text x="140" y="94" text-anchor="middle" fill="var(--text-muted)" font-size="11">(máu nghèo O₂)</text>
+    <rect x="65" y="132" width="150" height="72" rx="12" fill="var(--primary-soft)" stroke="var(--svg-blue)" stroke-width="2"/>
+    <text x="140" y="165" text-anchor="middle" fill="var(--svg-text)" font-weight="700" font-size="13">Tâm thất phải</text>
+    <text x="140" y="184" text-anchor="middle" fill="var(--text-muted)" font-size="11">bơm lên phổi</text>
+    <!-- Van (?) -->
+    <rect x="96" y="110" width="88" height="24" rx="6" fill="var(--warn-soft)" stroke="var(--svg-amber)" stroke-width="2"/>
+    <text x="140" y="126" text-anchor="middle" fill="var(--svg-amber)" font-weight="800" font-size="12">Van [ ? ]</text>
+
+    <!-- Nửa tim trái (bên phải hình) -->
+    <rect x="245" y="44" width="150" height="68" rx="12" fill="var(--danger-soft)" stroke="var(--svg-red)" stroke-width="2"/>
+    <text x="320" y="75" text-anchor="middle" fill="var(--svg-text)" font-weight="700" font-size="13">Tâm nhĩ trái</text>
+    <text x="320" y="94" text-anchor="middle" fill="var(--text-muted)" font-size="11">(máu giàu O₂)</text>
+    <rect x="245" y="132" width="150" height="72" rx="12" fill="var(--danger-soft)" stroke="var(--svg-red)" stroke-width="2"/>
+    <text x="320" y="165" text-anchor="middle" fill="var(--svg-text)" font-weight="700" font-size="13">Tâm thất trái</text>
+    <text x="320" y="184" text-anchor="middle" fill="var(--text-muted)" font-size="11">bơm đi cơ thể</text>
+    <rect x="276" y="110" width="88" height="24" rx="6" fill="var(--surface)" stroke="var(--svg-stroke)" stroke-width="1.5"/>
+    <text x="320" y="126" text-anchor="middle" fill="var(--svg-text)" font-weight="600" font-size="11.5">Van nhĩ–thất</text>
+  </svg>`,
+
+  heart_valves_sol: `<svg viewBox="0 0 460 220" width="460" height="220" xmlns="http://www.w3.org/2000/svg">
+    <rect x="4" y="4" width="452" height="212" rx="12" fill="var(--svg-bg)" stroke="var(--border)"/>
+    <text x="230" y="24" text-anchor="middle" fill="var(--svg-text)" font-weight="700" font-size="13.5">Đáp án chú thích: "Phải 3 – Trái 2"</text>
+    <rect x="65" y="44" width="150" height="68" rx="12" fill="var(--primary-soft)" stroke="var(--svg-blue)" stroke-width="2"/>
+    <text x="140" y="75" text-anchor="middle" fill="var(--svg-text)" font-weight="700" font-size="13">Tâm nhĩ phải</text>
+    <rect x="65" y="132" width="150" height="72" rx="12" fill="var(--primary-soft)" stroke="var(--svg-blue)" stroke-width="2"/>
+    <text x="140" y="168" text-anchor="middle" fill="var(--svg-text)" font-weight="700" font-size="13">Tâm thất phải</text>
+    <rect x="92" y="110" width="96" height="24" rx="6" fill="var(--success-soft)" stroke="var(--svg-green)" stroke-width="2"/>
+    <text x="140" y="126" text-anchor="middle" fill="var(--svg-green)" font-weight="800" font-size="12">Van 3 lá ✓</text>
+
+    <rect x="245" y="44" width="150" height="68" rx="12" fill="var(--danger-soft)" stroke="var(--svg-red)" stroke-width="2"/>
+    <text x="320" y="75" text-anchor="middle" fill="var(--svg-text)" font-weight="700" font-size="13">Tâm nhĩ trái</text>
+    <rect x="245" y="132" width="150" height="72" rx="12" fill="var(--danger-soft)" stroke="var(--svg-red)" stroke-width="2"/>
+    <text x="320" y="168" text-anchor="middle" fill="var(--svg-text)" font-weight="700" font-size="13">Tâm thất trái</text>
+    <rect x="272" y="110" width="96" height="24" rx="6" fill="var(--purple-soft)" stroke="var(--purple)" stroke-width="2"/>
+    <text x="320" y="126" text-anchor="middle" fill="var(--purple)" font-weight="800" font-size="12">Van 2 lá</text>
+  </svg>`,
+
+  cardiac_cycle: `<svg viewBox="0 0 560 175" width="560" height="175" xmlns="http://www.w3.org/2000/svg">
+    <rect x="4" y="4" width="552" height="167" rx="12" fill="var(--svg-bg)" stroke="var(--border)"/>
+    <text x="280" y="24" text-anchor="middle" fill="var(--svg-text)" font-weight="700" font-size="13.5">Biểu đồ chu kì hoạt động của tim (1 ô = 0,1 giây | 1 chu kì = 0,8 giây)</text>
+    <!-- Time labels -->
+    <g font-size="10.5" fill="var(--text-muted)" text-anchor="middle">
+      <text x="115" y="45">0</text><text x="165" y="45">0,1</text><text x="215" y="45">0,2</text>
+      <text x="265" y="45">0,3</text><text x="315" y="45">0,4</text><text x="365" y="45">0,5</text>
+      <text x="415" y="45">0,6</text><text x="465" y="45">0,7</text><text x="515" y="45">0,8 s</text>
+    </g>
+    <!-- Row 1: Tâm nhĩ -->
+    <text x="62" y="75" text-anchor="middle" fill="var(--svg-text)" font-weight="700" font-size="12">Tâm nhĩ</text>
+    <rect x="115" y="54" width="50" height="32" fill="var(--svg-blue)" opacity="0.85" stroke="var(--svg-stroke)"/>
+    <rect x="165" y="54" width="350" height="32" fill="var(--surface)" stroke="var(--svg-stroke)"/>
+    <text x="140" y="74" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">Co</text>
+    <text x="340" y="74" text-anchor="middle" fill="var(--text-muted)" font-size="11">Nghỉ (0,7 giây)</text>
+
+    <!-- Row 2: Tâm thất -->
+    <text x="62" y="113" text-anchor="middle" fill="var(--svg-text)" font-weight="700" font-size="12">Tâm thất</text>
+    <rect x="115" y="92" width="50" height="32" fill="var(--surface)" stroke="var(--svg-stroke)"/>
+    <rect x="165" y="92" width="150" height="32" fill="var(--svg-red)" opacity="0.85" stroke="var(--svg-stroke)"/>
+    <rect x="315" y="92" width="200" height="32" fill="var(--surface)" stroke="var(--svg-stroke)"/>
+    <text x="240" y="112" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">Co (0,3 s)</text>
+    <text x="415" y="112" text-anchor="middle" fill="var(--text-muted)" font-size="11">Nghỉ (0,4 s)</text>
+
+    <!-- Phase brackets -->
+    <text x="140" y="148" text-anchor="middle" fill="var(--svg-blue)" font-size="11" font-weight="700">[1] 0,1s</text>
+    <text x="240" y="148" text-anchor="middle" fill="var(--svg-red)" font-size="11" font-weight="700">[2] 0,3s</text>
+    <text x="415" y="148" text-anchor="middle" fill="var(--svg-green)" font-size="11" font-weight="700">[3] Dãn chung 0,4s</text>
+    <text x="315" y="164" text-anchor="middle" fill="var(--text-muted)" font-size="10.5">[4] Toàn bộ 1 chu kì tim = 0,1 + 0,3 + 0,4 = 0,8 giây</text>
+  </svg>`,
+
+  bp_chart: `<svg viewBox="0 0 540 195" width="540" height="195" xmlns="http://www.w3.org/2000/svg">
+    <rect x="4" y="4" width="532" height="187" rx="12" fill="var(--svg-bg)" stroke="var(--border)"/>
+    <text x="270" y="24" text-anchor="middle" fill="var(--svg-text)" font-weight="700" font-size="13.5">Biến động huyết áp trong hệ mạch người</text>
+    <line x1="65" y1="45" x2="65" y2="150" stroke="var(--svg-stroke)" stroke-width="1.5"/>
+    <line x1="65" y1="150" x2="500" y2="150" stroke="var(--svg-stroke)" stroke-width="1.5"/>
+    <text x="32" y="60" fill="var(--text-muted)" font-size="10.5">120</text>
+    <text x="32" y="95" fill="var(--text-muted)" font-size="10.5">80</text>
+    <text x="36" y="148" fill="var(--text-muted)" font-size="10.5">0</text>
+    <!-- Pressure wave -->
+    <polyline points="75,58 95,90 115,59 135,91 155,63 175,92 210,85 260,108 320,126 390,136 485,144"
+      fill="none" stroke="var(--svg-red)" stroke-width="2.5"/>
+    <text x="135" y="168" text-anchor="middle" fill="var(--svg-text)" font-size="11.5" font-weight="700">Động mạch</text>
+    <text x="290" y="168" text-anchor="middle" fill="var(--svg-text)" font-size="11.5" font-weight="700">Mao mạch</text>
+    <text x="435" y="168" text-anchor="middle" fill="var(--svg-text)" font-size="11.5" font-weight="700">Tĩnh mạch</text>
+    <text x="270" y="184" text-anchor="middle" fill="var(--text-muted)" font-size="11">Cao nhất & dao động rõ nhất ở động mạch chủ → thấp nhất ở tĩnh mạch chủ</text>
+  </svg>`,
+
+  allergy: `<svg viewBox="0 0 540 165" width="540" height="165" xmlns="http://www.w3.org/2000/svg">
+    <rect x="4" y="4" width="532" height="157" rx="12" fill="var(--svg-bg)" stroke="var(--border)"/>
+    <text x="270" y="24" text-anchor="middle" fill="var(--svg-text)" font-weight="700" font-size="13.5">Cơ chế phản ứng dị ứng ở người</text>
+    <rect x="24" y="54" width="110" height="58" rx="10" fill="var(--warn-soft)" stroke="var(--svg-amber)" stroke-width="1.5"/>
+    <text x="79" y="79" text-anchor="middle" fill="var(--svg-text)" font-size="11.5" font-weight="700">Lần 1: Dị nguyên</text>
+    <text x="79" y="96" text-anchor="middle" fill="var(--text-muted)" font-size="10">(phấn hoa, hải sản...)</text>
+    <text x="148" y="87" fill="var(--svg-stroke)" font-size="18" font-weight="700">→</text>
+    <rect x="166" y="54" width="120" height="58" rx="10" fill="var(--primary-soft)" stroke="var(--svg-blue)" stroke-width="1.5"/>
+    <text x="226" y="79" text-anchor="middle" fill="var(--svg-text)" font-size="11.5" font-weight="700">Tạo kháng thể IgE</text>
+    <text x="226" y="96" text-anchor="middle" fill="var(--text-muted)" font-size="10">gắn lên dưỡng bào</text>
+    <text x="300" y="87" fill="var(--svg-stroke)" font-size="18" font-weight="700">→</text>
+    <rect x="318" y="54" width="198" height="58" rx="10" fill="var(--danger-soft)" stroke="var(--svg-red)" stroke-width="1.5"/>
+    <text x="417" y="77" text-anchor="middle" fill="var(--svg-red)" font-size="11.5" font-weight="700">Lần 2: Gắn lại → vỡ dưỡng bào</text>
+    <text x="417" y="96" text-anchor="middle" fill="var(--svg-text)" font-size="10.5">Giải phóng HISTAMIN → ngứa, khó thở</text>
+    <text x="270" y="140" text-anchor="middle" fill="var(--text-muted)" font-size="11">Giải phóng histamin quá nhiều trên diện rộng gây SỐC PHẢN VỆ (nguy hiểm tính mạng)</text>
+  </svg>`
+};
+
+const COURSE_DATA = {
+  title: "Ôn tập Kiểm tra Cuối kỳ I — Sinh học 11 (2026–2027)",
+  source: "Trường THPT Lương Văn Tri — Sở GD&ĐT Lạng Sơn",
+  stages: [
+    {
+      id: "s1",
+      order: 1,
+      name: "Chặng 1: Dinh dưỡng & Tiêu hoá ở động vật",
+      goal: "Thuộc làu 4 giai đoạn dinh dưỡng, phân biệt các kiểu tiêu hoá, nắm vai trò dạ dày, gan, ruột non và phòng bệnh tiêu hoá.",
+      time: "4 phút",
+      whyFirst: "Cơ thể muốn sống, thở hay bơm máu thì việc đầu tiên phải có 'nhiên liệu' từ thức ăn. Học chặng này trước giúp em dễ hình dung cả chuỗi sinh lí phía sau.",
+      eli5: "Hãy tưởng tượng cơ thể em như một **bếp ăn tập thể**. Đầu tiên là đi chợ mua đồ ăn (**lấy thức ăn**), tiếp theo cắt nhỏ nấu chín cho dễ nuốt (**tiêu hoá**), sau đó dọn lên bàn cho mọi người ăn (**hấp thụ**), rồi biến thức ăn thành cơ bắp, năng lượng (**đồng hoá**). Thức ăn thừa thì bỏ vào thùng rác (**thải cặn bã**). Trong ống tiêu hoá dài ngoằng, **dạ dày** là nơi bắt đầu xé thịt (protein), **gan** tiết dịch mật giống nước rửa chén xé nhỏ giọt mỡ to thành giọt nhỏ, còn **ruột non** là 'chợ đầu mối' hút gần hết chất dinh dưỡng vào máu!",
+      standard: `<ul>
+        <li><b>4 giai đoạn dinh dưỡng theo thứ tự:</b> (1) Lấy thức ăn → (2) Tiêu hoá thức ăn → (3) Hấp thụ chất dinh dưỡng → (4) Đồng hoá các chất (và thải chất cặn bã). <i>(Thứ tự câu hỏi ngắn: 1-3-4-2)</i></li>
+        <li><b>Kiểu lấy thức ăn:</b> Trai sông → <b>ăn lọc</b>.</li>
+        <li><b>Các hình thức tiêu hoá:</b>
+          <ul>
+            <li>Chưa có cơ quan tiêu hoá → tiêu hoá nội bào.</li>
+            <li>Thuỷ tức (túi tiêu hoá) → tiêu hoá ngoại bào (nhờ enzyme tiết vào túi) sau đó tiếp tục tiêu hoá nội bào. Ưu việt hơn nội bào vì lấy được thức ăn kích thước lớn.</li>
+            <li>Động vật có ống tiêu hoá → tiêu hoá cơ học kết hợp hoá học dọc theo ống.</li>
+          </ul>
+        </li>
+        <li><b>Trình tự ống tiêu hoá người:</b> Miệng → thực quản → dạ dày → ruột non → ruột già → hậu môn.</li>
+        <li><b>3 tuyến tiêu hoá ngoài ống (trên hình 8.3):</b> Tuyến nước bọt, Gan (kèm túi mật), Tuyến tụy.</li>
+        <li><b>Vai trò chính:</b> Protein bắt đầu tiêu hoá hoá học ở <b>dạ dày</b>. Dịch mật từ gan giúp làm giảm sức căng bề mặt, biến giọt mỡ lớn thành giọt mỡ nhỏ. <b>Ruột non</b> hấp thụ chất dinh dưỡng chủ yếu (nhờ các nếp gấp, lông ruột, vi nhung mao làm tăng diện tích bề mặt).</li>
+        <li><b>Không dung nạp lactose:</b> Thiếu enzyme lactase khiến đường lactose xuống ruột già bị vi khuẩn lên men → đau bụng, đầy hơi, tiêu chảy.</li>
+        <li><b>Phòng bệnh tiêu hoá:</b> Ăn đủ chất đủ lượng, đảm bảo vệ sinh an toàn thực phẩm, hạn chế đồ mặn/chiên xào (<i>KHÔNG</i> vận động mạnh ngay sau khi ăn).</li>
+      </ul>`,
+      figure: SVGS.digestive_system,
+      figureDesc: "Sơ đồ ống tiêu hoá người (Miệng -> Thực quản -> Dạ dày -> Ruột non -> Ruột già -> Hậu môn) và 3 tuyến tiêu hoá nằm ngoài ống (Tuyến nước bọt, Gan + Túi mật, Tuyến tụy).",
+      traps: [
+        "Nhầm thứ tự 'tiêu hoá' và 'hấp thụ': Phải cắt nhỏ thức ăn (tiêu hoá) XONG mới chui qua thành ruột vào máu (hấp thụ) được!",
+        "Tưởng dịch mật tự tiêu hoá mỡ thành glycerol và acid béo: Sai! Dịch mật chỉ giúp XÉ NHỎ (nhũ tương hoá) giọt mỡ lớn thành giọt nhỏ cho enzyme lipase dễ làm việc."
+      ],
+      extraExamples: [
+        { title: "Bối cảnh 1 (Đi chợ / Nấu ăn)", text: "Mua cục mỡ heo to đùng bỏ vào chảo rán rất lâu tan; băm nhỏ ra (như dịch mật biến giọt mỡ lớn thành giọt nhỏ) thì xào nhanh chín hẳn.", link: "Ứng với tác dụng của dịch mật trong tiêu hoá lipid (Câu 15)." },
+        { title: "Bối cảnh 2 (Chơi game / Ống cống)", text: "Ống tiêu hoá giống một băng chuyền nhà máy: đi từ Miệng tới Hậu môn. Còn 3 tuyến nước bọt, gan, tụy giống 3 thùng gia vị đứng bên ngoài đổ nước sốt vào băng chuyền chứ thức ăn không chui vào trong 3 thùng đó.", link: "Ứng với câu đếm 3 tuyến tiêu hoá ngoài ống (Phần III Câu 1)." },
+        { title: "Bối cảnh 3 (Uống trà sữa / Sữa tươi)", text: "Một số bạn uống sữa tươi bị 'Tào Tháo rượt' vì bụng thiếu 'cây kéo lactase' để cắt đường lactose. Đường đi tuột xuống ruột già bị vi khuẩn mở tiệc lên men sinh hơi.", link: "Ứng với nguyên nhân không dung nạp lactose (Câu 16)." }
+      ],
+      questions: [
+        {
+          id: "s1q1", type: "mcq",
+          text: "Quá trình dinh dưỡng ở động vật và người bao gồm bốn giai đoạn theo trình tự đúng là:",
+          options: [
+            "Lấy thức ăn → tiêu hoá thức ăn → hấp thụ chất dinh dưỡng → đồng hoá các chất.",
+            "Lấy thức ăn → hấp thụ chất dinh dưỡng → tiêu hoá thức ăn → đồng hoá các chất.",
+            "Tiêu hoá thức ăn → lấy thức ăn → hấp thụ chất dinh dưỡng → đồng hoá các chất.",
+            "Lấy thức ăn → đồng hoá các chất → tiêu hoá thức ăn → hấp thụ chất dinh dưỡng."
+          ],
+          answer: 0,
+          hints: ["Nhớ ẩn dụ bếp ăn: phải có đồ ăn rồi nấu (cắt nhỏ) xong mới dọn ra ăn (hấp thụ)!", "Chữ đầu tiên phải là 'Lấy thức ăn', bước kế tiếp là 'tiêu hoá'."],
+          explain: "Đáp án A đúng vì theo đúng trình tự sinh học: Lấy thức ăn → Tiêu hoá → Hấp thụ → Đồng hoá. B sai vì chưa tiêu hoá thì thức ăn còn quá to chưa thể hấp thụ. C sai vì phải lấy thức ăn trước khi tiêu hoá. D sai vì đồng hoá (biến thành chất của cơ thể) là bước cuối cùng."
+        },
+        {
+          id: "s1q2", type: "mcq",
+          text: "Ở người, sự tiêu hoá hoá học protein bắt đầu diễn ra ở bộ phận nào của ống tiêu hoá?",
+          options: ["Khoang miệng.", "Thực quản.", "Dạ dày.", "Ruột già."],
+          answer: 2,
+          hints: ["Ở miệng chỉ có enzyme tiêu hoá tinh bột (amylase), còn thịt/cá/trứng (protein) xuống đến túi chứa có acid mới bắt đầu bị cắt.", "Đó là cơ quan nằm ngay dưới thực quản."],
+          explain: "Đáp án C (Dạ dày) đúng vì dịch vị dạ dày có enzyme pepsin (và HCl) bắt đầu phân giải protein thành các chuỗi ngắn hơn. Khoang miệng chỉ tiêu hoá tinh bột; thực quản chỉ dẫn thức ăn; ruột già chủ yếu hấp thụ nước."
+        },
+        {
+          id: "s1q3", type: "mcq",
+          text: "Dịch mật do gan tiết ra giúp tiêu hoá lipid (mỡ) thuận lợi nhờ tác dụng nào sau đây?",
+          options: [
+            "Thuỷ phân trực tiếp lipid thành glycerol và acid béo.",
+            "Làm giảm sức căng bề mặt, biến các giọt mỡ lớn thành các giọt mỡ nhỏ.",
+            "Biến đổi đường maltose thành đường đơn glucose.",
+            "Tạo môi trường kiềm giúp enzyme pepsin hoạt động mạnh."
+          ],
+          answer: 1,
+          hints: ["Hãy nhớ hình ảnh nước rửa chén gặp vết dầu mỡ: nó xé nhỏ giọt mỡ ra!", "Dịch mật KHÔNG trực tiếp cắt hoá học mỡ."],
+          explain: "Đáp án B đúng vì dịch mật nhũ tương hoá lipid (giảm sức căng bề mặt, tạo giọt mỡ nhỏ giúp tăng diện tích tiếp xúc với enzyme lipase). A sai vì đó là việc của lipase. C sai vì dịch mật không tiêu hoá đường. D sai vì pepsin hoạt động trong môi trường acid ở dạ dày."
+        },
+        {
+          id: "s1q4", type: "mcq",
+          text: "Quan sát sơ đồ ống tiêu hoá, có bao nhiêu tuyến tiêu hoá chính nằm ngoài ống tiêu hoá? (Câu trả lời ngắn Phần III)",
+          figure: SVGS.digestive_system,
+          figureDesc: "Sơ đồ ống tiêu hoá người và 3 tuyến ngoài ống: tuyến nước bọt, gan (kèm túi mật), tuyến tụy.",
+          options: ["2", "3", "5", "6"],
+          answer: 1,
+          hints: ["Nhìn 3 hộp viền nét đứt màu vàng phía dưới sơ đồ.", "Đó là: Tuyến nước bọt, Gan (túi mật), Tuyến tụy."],
+          explain: "Có 3 tuyến tiêu hoá chính nằm ngoài ống tiêu hoá (đổ dịch vào ống): Tuyến nước bọt, Gan và Tuyến tụy. (Miệng, thực quản, dạ dày, ruột non, ruột già, hậu môn là các cơ quan thuộc ống tiêu hoá)."
+        },
+        {
+          id: "s1q5", type: "situation",
+          text: "Tình huống: Bạn Minh không có enzyme lactase trong ống tiêu hoá. Sau khi uống một ly sữa tươi, bạn ấy bị đau bụng, đầy hơi và tiêu chảy. Nguyên nhân là gì?",
+          options: [
+            "Đường lactose không được tiêu hoá đi xuống ruột già và bị vi khuẩn lên men.",
+            "Dịch mật phân giải sữa thành chất độc.",
+            "Niêm mạc ruột già hấp thụ đường lactose quá nhanh.",
+            "Acid HCl trong dạ dày làm biến tính gây loét ruột."
+          ],
+          answer: 0,
+          hints: ["Thiếu 'cái kéo' cắt đường ở ruột non thì đường sẽ trôi đi đâu?", "Xuống ruột già có rất nhiều vi khuẩn sinh sống."],
+          explain: "Đáp án A đúng vì lactose không được tiêu hoá tại ruột non sẽ xuống ruột già, vi khuẩn lên men sinh khí và chất gây tiêu chảy, đau bụng."
+        }
+      ],
+      isomorphicQuestions: [
+        {
+          id: "s1iso1", type: "mcq",
+          text: "Một con hàu bám đá và mở vỏ để lọc các sinh vật phù du nhỏ xíu trong nước biển. Kiểu lấy thức ăn này giống con trai sông, gọi là:",
+          options: ["Ăn hút.", "Ăn lọc.", "Ăn thức ăn rắn kích thước lớn.", "Ăn kí sinh."],
+          answer: 1,
+          hints: ["Đề bài đã gợi ý chữ 'lọc' ngay trong câu hỏi!", "Hai mảnh vỏ lọc nước."],
+          explain: "Đáp án B (Ăn lọc) đúng — đặc trưng của các động vật hai mảnh vỏ như trai sông, hàu, vẹm."
+        },
+        {
+          id: "s1iso2", type: "mcq",
+          text: "Để phòng tránh bệnh tiêu hoá, hành động nào sau đây là SAI?",
+          options: [
+            "Ăn đủ chất, đủ lượng.",
+            "Đảm bảo vệ sinh an toàn thực phẩm.",
+            "Chạy bộ cường độ cao ngay sau khi vừa ăn no.",
+            "Hạn chế đồ ăn quá mặn, chiên xào nhiều dầu mỡ."
+          ],
+          answer: 2,
+          hints: ["Vừa ăn xong mà chạy nhảy ngay thì dễ đau dạ dày (xóc hông)!", "Chọn hành động có hại cho tiêu hoá."],
+          explain: "Đáp án C sai vì vận động mạnh ngay sau khi ăn làm giảm lưu lượng máu tới hệ tiêu hoá, gây khó tiêu, đau dạ dày."
+        }
+      ],
+      essay: {
+        id: "s1e1",
+        title: "Bài tự luận dẫn dắt: Sắp xếp thứ tự dinh dưỡng & xác định cơ quan",
+        prompt: "Cho các giai đoạn: (1) Lấy thức ăn, tiêu hoá thức ăn; (2) Thải chất cặn bã; (3) Hấp thụ chất dinh dưỡng; (4) Tổng hợp (đồng hoá) các chất. Hãy viết dãy số thứ tự đúng và giải thích vì sao ruột non hấp thụ tốt.",
+        steps: [
+          { type: "bot", text: "Bước dẫn 1: Em hãy nhớ lại hành trình của một miếng cơm từ lúc cho vào miệng cho tới lúc biến thành chất nuôi cơ thể và thải phần thừa ra ngoài. Bước đầu tiên là lấy & tiêu hoá (số 1), bước cuối là thải bã (số 2)." },
+          { type: "student", label: "Phần học sinh tự viết (Nhập dãy 4 chữ số thứ tự đúng, ví dụ 1234):", expected: ["1342"], mode: "exact", hint1: "Ăn vào (1) -> Hấp thụ (3) -> Đồng hoá (4) -> Thải bã (2).", hint2: "Viết liền 4 số bắt đầu bằng 1 và kết thúc bằng 2.", modelAnswer: "1342 — Lấy thức ăn, tiêu hoá (1) → Hấp thụ (3) → Đồng hoá (4) → Thải chất cặn bã (2)." },
+          { type: "bot", text: "Bước dẫn 2: Trong cả ống tiêu hoá, ruột non là nơi hấp thụ chất dinh dưỡng chủ yếu vì bề mặt bên trong của nó không phẳng lì mà có các nếp gấp, lông ruột và vi nhung mao." },
+          { type: "student", label: "Phần học sinh tự viết (Những cấu trúc đó giúp tăng cái gì của ruột non?):", expected: ["dien tich", "diện tích", "dien tich be mat", "diện tích bề mặt"], mode: "keywords", hint1: "Càng nhiều nếp gấp giống chiếc khăn xếp ly thì bề mặt càng rộng.", hint2: "Từ khoá gồm 4 chữ: diện tích bề mặt.", modelAnswer: "Các cấp độ cấu trúc (nếp gấp, lông ruột, vi nhung mao) giúp TĂNG DIỆN TÍCH BỀ MẶT hấp thụ chất dinh dưỡng lên rất nhiều lần." }
+        ]
+      }
+    },
+
+    {
+      id: "s2",
+      order: 2,
+      name: "Chặng 2: Hô hấp & Trao đổi khí ở động vật",
+      goal: "Nắm 4 hình thức trao đổi khí (da, ống khí, mang, phổi), hiểu cơ chế thông khí ở cá & người, và tác hại của CO/thuốc lá/thuốc lá điện tử.",
+      time: "4 phút",
+      whyFirst: "Có thức ăn rồi thì tế bào cần O₂ để 'đốt cháy' thức ăn tạo năng lượng sống, và phải thải khí CO₂ ra ngoài kẻo bị ngộ độc.",
+      eli5: "Cơ thể giống một **cái lò sưởi**: muốn củi (thức ăn) cháy ra nhiệt (năng lượng) thì phải có gió thổi vào (**lấy O₂**) và có ống khói thoát ra (**thải CO₂**). Tuỳ sống ở đâu mà động vật có 'cửa gió' khác nhau: giun/ếch thở qua **da ẩm** (khô là nghẹt thở!), côn trùng có **ống khí** dẫn thẳng vào tế bào, cá có **mang** (dòng máu chảy ngược chiều dòng nước để bắt O₂ cho triệt để), còn người và chim có **phổi**.",
+      standard: `<ul>
+        <li><b>Vai trò hô hấp:</b> Lấy O₂ cho hô hấp tế bào sinh năng lượng và thải CO₂ đảm bảo cân bằng môi trường cơ thể.</li>
+        <li><b>Bề mặt trao đổi khí theo nhóm loài:</b>
+          <ul>
+            <li>Giun đất, thuỷ tức → qua da (bề mặt cơ thể ẩm ướt).</li>
+            <li>Côn trùng (châu chấu, dế mèn) → hệ thống ống khí (3 cấp độ từ lớn đến nhỏ trước khi vào tế bào).</li>
+            <li>Cá xương → mang (mỗi mang có <b>4 cung mang</b>; tại phiến mang dòng máu chảy <b>song song và ngược chiều</b> với dòng nước).</li>
+            <li>Chim, thú, người → phổi (phổi người có phế nang; thông khí nhờ <b>áp suất âm</b>).</li>
+          </ul>
+        </li>
+        <li><b>Thông khí ở cá xương:</b> Hít vào (miệng mở, nắp mang đóng, nền khoang miệng hạ) → Thở ra (miệng ngậm, nền khoang miệng nâng, nắp mang mở).</li>
+        <li><b>Thông khí ở người:</b> Khi hít vào, cơ liên sườn và cơ hoành <b>CO</b> (không phải dãn!) làm thể tích lồng ngực tăng, áp suất thấp hút khí vào (áp suất âm).</li>
+        <li><b>Tác hại khói thuốc & thuốc lá điện tử:</b> Khí <b>CO</b> kết hợp hemoglobin làm giảm vận chuyển O₂. <b>Tar & acrolein</b> làm tê liệt lông rung, tăng tiết dịch nhầy gây viêm, hẹp đường dẫn khí. Thuốc lá điện tử vẫn chứa nicotine gây nghiện, hoá chất độc hại làm tổn thương phổi.</li>
+        <li><b>Vì sao phổi không hô hấp được dưới nước?</b> Vì nước tràn vào đường dẫn khí cản trở lưu thông khí.</li>
+        <li><b>Ao nuôi cá/tôm mật độ cao:</b> Dùng máy sục khí để tăng lượng O₂ hoà tan trong nước.</li>
+      </ul>`,
+      figure: SVGS.fish_gill,
+      figureDesc: "Sơ đồ cơ chế dòng chảy ngược chiều tại phiến mang cá xương: dòng nước giàu O2 từ trước ra sau, dòng máu trong mao mạch chảy ngược chiều để luôn duy trì chênh lệch nồng độ O2.",
+      traps: [
+        "Đề Đúng/Sai rất hay lừa: 'máu chảy cùng chiều với dòng nước' → SAI (phải ngược chiều!).",
+        "Đề Đúng/Sai lừa: 'khi hít vào, cơ liên sườn và cơ hoành dãn' → SAI (khi hít vào chúng phải CO để kéo lồng ngực nở rộng ra)."
+      ],
+      extraExamples: [
+        { title: "Bối cảnh 1 (Quạt máy / Phơi da)", text: "Da của giun đất và ếch phải luôn ướt như khăn ướt mới cho khí O₂ hoà tan đi qua được. Nếu phơi khô da thì giun đất ngạt thở.", link: "Ứng với câu tự luận 2b: vì sao nuôi ếch, giun đất phải giữ môi trường ẩm ướt." },
+        { title: "Bối cảnh 2 (Ống tiêm)", text: "Kéo pit-tông của ống tiêm ra sau làm bên trong rộng hơn, áp suất giảm (áp suất âm) → không khí tự bị hút vào. Lồng ngực người khi hít vào hoạt động y hệt!", link: "Ứng với câu 4c Phần II: thông khí nhờ áp suất âm." },
+        { title: "Bối cảnh 3 (Xe buýt chật chỗ)", text: "Khí CO trong khói thuốc giống kẻ chen lấn chiếm hết ghế 'hemoglobin' trên xe buýt máu, làm hành khách O₂ không còn chỗ ngồi để đi nuôi cơ thể.", link: "Ứng với câu 6 Phần I: CO kết hợp hemoglobin." }
+      ],
+      questions: [
+        {
+          id: "s2q1", type: "mcq",
+          text: "Chất hoá học nào trong khói thuốc lá kết hợp với hemoglobin làm giảm khả năng vận chuyển O₂ của máu?",
+          options: ["Nicotin.", "Carbon monoxide (CO).", "Tar (nhựa thuốc lá).", "Acrolein."],
+          answer: 1,
+          hints: ["Nhớ ví dụ kẻ chiếm ghế trên xe buýt máu!", "Khí độc không màu, không mùi có công thức gồm C và O."],
+          explain: "Đáp án B (CO) đúng vì CO gắn chặt với hemoglobin mạnh hơn O₂ gấp nhiều lần, làm giảm vận chuyển O₂. Nicotin gây nghiện; Tar và acrolein phá huỷ lông rung đường dẫn khí."
+        },
+        {
+          id: "s2q2", type: "mcq",
+          text: "Nhóm động vật nào sau đây trao đổi khí qua hệ thống ống khí?",
+          options: ["Cá xương và cá sụn.", "Côn trùng (châu chấu, dế mèn).", "Giun đất và thuỷ tức.", "Bò sát, Chim và Thú."],
+          answer: 1,
+          hints: ["Loài nào trên bụng có các lỗ thở nhỏ dẫn thẳng ống khí vào trong cơ thể?", "Nhớ đến con châu chấu, dế mèn."],
+          explain: "Đáp án B đúng. Cá dùng mang; giun đất và thuỷ tức dùng da (bề mặt cơ thể); bò sát, chim, thú dùng phổi."
+        },
+        {
+          id: "s2q3", type: "tf",
+          text: "Đúng hay Sai: Tại phiến mang của cá xương, dòng máu trong mao mạch chảy song song và CÙNG chiều với dòng nước đi qua mang.",
+          figure: SVGS.fish_gill,
+          figureDesc: "Cơ chế dòng chảy ngược chiều tại phiến mang cá xương.",
+          options: ["Đúng", "Sai"],
+          answer: 1,
+          hints: ["Nhìn chiều mũi tên xanh và đỏ trên hình!", "Một cái sang phải, một cái sang trái."],
+          explain: "SAI! Dòng máu phải chảy song song và NGƯỢC chiều với dòng nước để luôn duy trì sự chênh lệch nồng độ O₂, giúp trao đổi khí đạt hiệu quả tối đa."
+        },
+        {
+          id: "s2q4", type: "tf",
+          text: "Đúng hay Sai: Khi người hít vào, cơ liên sườn và cơ hoành cùng DÃN làm lồng ngực và phổi dãn rộng để hút không khí vào.",
+          options: ["Đúng", "Sai"],
+          answer: 1,
+          hints: ["Hãy tự hít sâu một hơi: ngực em nâng lên, bụng phồng ra là cơ đang gồng (CO) hay đang thả lỏng?", "Hít vào là chủ động → cơ phải CO."],
+          explain: "SAI! Khi hít vào, cơ liên sườn và cơ hoành cùng CO (không phải dãn) làm lồng ngực nở rộng, áp suất phổi giảm thấp hơn ngoài trời nên khí tràn vào."
+        },
+        {
+          id: "s2q5", type: "mcq",
+          text: "Mỗi mang của cá xương có bao nhiêu cung mang? (Phần III Câu 2)",
+          options: ["2 cung mang.", "3 cung mang.", "4 cung mang.", "5 cung mang."],
+          answer: 2,
+          hints: ["Con số nằm giữa 3 và 5.", "Mở mang cá ra ta thấy 4 thanh cong màu đỏ."],
+          explain: "Đáp án C (4 cung mang) đúng theo Hình 9.4a SGK Sinh học 11 KNTT trang 56."
+        }
+      ],
+      isomorphicQuestions: [
+        {
+          id: "s2iso1", type: "mcq",
+          text: "Vì sao khi người bị chết đuối (người có phổi) lại không thể thở dưới nước?",
+          options: [
+            "Vì dưới nước không hề có khí oxygen.",
+            "Vì nước tràn vào đường dẫn khí cản trở lưu thông khí.",
+            "Vì phổi không thể thải được khí CO₂.",
+            "Vì nhiệt độ nước quá lạnh."
+          ],
+          answer: 1,
+          hints: ["Cá vẫn lấy O₂ trong nước được chứng tỏ trong nước CÓ O₂.", "Đường ống dẫn khí của phổi chỉ chịu được không khí, nước vào là kẹt."],
+          explain: "Đáp án B đúng vì nước tràn vào đường dẫn khí và phế nang làm cản trở sự lưu thông khí."
+        },
+        {
+          id: "s2iso2", type: "mcq",
+          text: "Tập thể dục thể thao đều đặn giúp hệ hô hấp khoẻ mạnh hơn nhờ điều nào sau đây?",
+          options: [
+            "Giảm thể tích khí lưu thông.",
+            "Tăng nhịp thở khi nghỉ ngơi.",
+            "Cơ hô hấp phát triển, tăng thể tích khí lưu thông và giảm nhịp thở.",
+            "Giảm số lượng phế nang."
+          ],
+          answer: 2,
+          hints: ["Người khoẻ thở mỗi hơi sâu hơn nên cần thở ÍT lần hơn khi ngồi nghỉ.", "Tăng thể tích, giảm nhịp thở."],
+          explain: "Đáp án C đúng — cơ hô hấp khoẻ giúp mỗi nhịp hít được nhiều khí hơn, nhờ đó khi nghỉ nhịp thở chậm lại mà vẫn đủ O₂."
+        }
+      ],
+      essay: {
+        id: "s2e1",
+        title: "Bài tự luận dẫn dắt: Giải thích máy sục khí ao cá & giữ ẩm cho giun đất",
+        prompt: "Hãy giải thích: (a) Vì sao nuôi cá, tôm mật độ cao phải dùng máy sục khí? (b) Vì sao nuôi giun đất, ếch phải giữ môi trường ẩm ướt?",
+        steps: [
+          { type: "bot", text: "Bước dẫn 1: Khi nuôi cá, tôm quá đông trong một ao tù, tất cả chúng đều liên tục lấy O₂ hoà tan trong nước để hô hấp nên lượng O₂ sẽ cạn dần." },
+          { type: "student", label: "Phần học sinh tự viết (Máy sục khí được dùng để làm tăng chất khí nào hoà tan trong nước?):", expected: ["o2", "o₂", "oxy", "oxygen", "khi oxy"], mode: "keywords", hint1: "Khí cần thiết cho hô hấp tế bào.", hint2: "Ghi O2 hoặc Oxygen.", modelAnswer: "Máy sục khí giúp tăng lượng khí O₂ hoà tan trong nước, đảm bảo đủ O₂ cho cá, tôm hô hấp." },
+          { type: "bot", text: "Bước dẫn 2: Với ếch và giun đất, chúng trao đổi khí chủ yếu (hoặc hoàn toàn) qua da." },
+          { type: "student", label: "Phần học sinh tự viết (Khí O₂ và CO₂ chỉ khuếch tán được qua da khi da như thế nào?):", expected: ["am", "ẩm", "am uot", "ẩm ướt", "uot", "ướt"], mode: "keywords", hint1: "Khí phải hoà tan vào lớp nước mỏng trên bề mặt da.", hint2: "Từ khoá: ẩm / ẩm ướt.", modelAnswer: "Da phải luôn ẩm ướt thì khí O₂ và CO₂ mới hoà tan và khuếch tán qua bề mặt trao đổi khí được; nếu khô da, con vật sẽ bị ngạt." }
+        ]
+      }
+    },
+
+    {
+      id: "s3",
+      order: 3,
+      name: "Chặng 3: Hệ tuần hoàn & Hoạt động của tim",
+      goal: "Phân biệt tuần hoàn hở/kín, đơn/kép; thuộc 4 van tim; đọc biểu đồ chu kì tim 0,8s và tính tỉ lệ thời gian co/nghỉ; hiểu huyết áp & 3 loại mạch.",
+      time: "5 phút",
+      whyFirst: "Hệ tiêu hoá lấy chất dinh dưỡng, hệ hô hấp lấy O₂ — hệ tuần hoàn chính là 'đội shipper' chở cả hai thứ đó tới từng tế bào và mang chất thải về.",
+      eli5: "Tim giống cái **máy bơm nước** có 4 ngăn và 4 cái **cửa một chiều (van tim)** để nước không chảy ngược: nhớ thần chú **'Phải 3 – Trái 2'**. Có loài dùng ống nước hở đổ tràn ra ao (**tuần hoàn hở** như châu chấu, tôm), loài khác dùng ống kín áp lực mạnh (**tuần hoàn kín**). Trong 1 nhịp tim dài **0,8 giây**: tâm nhĩ làm việc 0,1s (nghỉ 0,7s), tâm thất làm việc 0,3s (nghỉ 0,5s), cả tim cùng nghỉ (dãn chung) 0,4s — nên tim đập cả đời không mỏi!",
+      standard: `<ul>
+        <li><b>Hệ tuần hoàn hở (tôm, châu chấu):</b> Dịch tuần hoàn là hỗn hợp máu – dịch mô chảy trong xoang cơ thể, áp lực thấp, tốc độ chậm.</li>
+        <li><b>Hệ tuần hoàn kín:</b> Máu chảy liên tục trong hệ mạch kín, áp lực cao, tốc độ nhanh.
+          <ul>
+            <li><b>Tuần hoàn đơn (cá xương):</b> Tim 2 ngăn, máu qua tim 1 lần/vòng.</li>
+            <li><b>Tuần hoàn kép (chim, thú, người):</b> Tim 4 ngăn, máu qua tim 2 lần/vòng (vòng phổi và vòng hệ thống).</li>
+          </ul>
+        </li>
+        <li><b>4 van tim:</b> Giữa tâm nhĩ phải – tâm thất phải là <b>van 3 lá</b>; giữa nhĩ trái – thất trái là <b>van 2 lá</b>; ngoài ra có van động mạch phổi và van động mạch chủ → giúp máu chảy một chiều.</li>
+        <li><b>Hệ dẫn truyền tim:</b> Nút xoang nhĩ (phát xung đầu tiên!) → nút nhĩ thất → bó His → mạng lưới Purkinje.</li>
+        <li><b>Chu kì tim người trưởng thành (0,8 giây):</b> Pha co tâm nhĩ (0,1s) → pha co tâm thất (0,3s) → pha dãn chung (0,4s). Tỉ lệ 3 pha là <b>1 : 3 : 4</b>.
+          <ul>
+            <li>Tâm thất nghỉ : co = 0,5 : 0,3 = <b>5 : 3</b>.</li>
+            <li>Tâm nhĩ nghỉ : co = 0,7 : 0,1 = <b>7 : 1</b>.</li>
+          </ul>
+        </li>
+        <li><b>Huyết áp:</b> Người trưởng thành bình thường huyết áp tâm thu khoảng <b>110 – 120 mmHg</b>. Cao nhất và dao động rõ nhất ở <b>động mạch chủ</b>, giảm dần qua mao mạch, thấp nhất ở <b>tĩnh mạch chủ</b>.</li>
+        <li><b>3 loại mạch:</b> Động mạch (thành dày, đàn hồi), Tĩnh mạch (thành mỏng hơn, có van), Mao mạch (nhỏ nhất, thành rất mỏng chỉ 1 lớp tế bào → nơi duy nhất trao đổi chất giữa máu và tế bào).</li>
+        <li><b>Thể dục đều đặn:</b> Cơ tim dày lên, thể tích tâm thu tăng → nhịp tim lúc nghỉ giảm nhưng lưu lượng tim vẫn giữ nguyên.</li>
+      </ul>`,
+      figure: SVGS.heart_valves_sol,
+      figureDesc: "Sơ đồ 4 ngăn tim người và 2 van nhĩ-thất: bên phải có van 3 lá, bên trái có van 2 lá ('Phải 3 – Trái 2').",
+      traps: [
+        "Đề hay đảo ngược tỉ lệ thời gian nghỉ/co của tâm thất và tâm nhĩ: Hãy nhớ TÂM NHĨ nghỉ nhiều nhất (7 : 1), TÂM THẤT nghỉ ít hơn (5 : 3)!",
+        "Tưởng xung điện phát ra từ nút nhĩ thất trước: SAI! Phải từ NÚT XOANG NHĨ phát ra trước."
+      ],
+      extraExamples: [
+        { title: "Bối cảnh 1 (Cửa xoay siêu thị)", text: "Van tim giống cổng xoay một chiều ở siêu thị: chỉ đẩy từ tâm nhĩ xuống tâm thất được, không quay ngược lại được.", link: "Ứng với Câu 8 Phần I và Tự luận 1a." },
+        { title: "Bối cảnh 2 (Ca trực của công nhân)", text: "Trong 8 tiếng trực (tương đương 0,8 giây): anh Nhĩ chỉ làm 1 tiếng rồi ngủ 7 tiếng (7:1). Anh Thất làm 3 tiếng rồi ngủ 5 tiếng (5:3).", link: "Ứng với biểu đồ chu kì tim 0,8s (Phần II Câu 8)." },
+        { title: "Bối cảnh 3 (Vòi nước tưới cây)", text: "Nước ngay sát vòi bơm (động mạch chủ) phun rất mạnh và giật cục; đi xa tới ống nhỏ li ti (mao mạch) thì chảy êm và chậm lại để thấm vào đất (tế bào).", link: "Ứng với biến động huyết áp (Phần II Câu 5)." }
+      ],
+      questions: [
+        {
+          id: "s3q1", type: "mcq",
+          text: "Trong cấu tạo tim người, van nào nằm giữa tâm nhĩ phải và tâm thất phải giúp máu chỉ chảy theo một chiều?",
+          figure: SVGS.heart_valves_q,
+          solutionFigure: SVGS.heart_valves_sol,
+          figureDesc: "Sơ đồ 4 ngăn tim người có dấu hỏi ở van giữa tâm nhĩ phải và tâm thất phải.",
+          options: ["Van 2 lá.", "Van 3 lá.", "Van động mạch chủ.", "Van động mạch phổi."],
+          answer: 1,
+          hints: ["Thần chú: 'Phải 3 – Trái 2'!", "Nửa tim phải nằm giữa nhĩ phải và thất phải là van có 3 lá."],
+          explain: "Đáp án B (Van 3 lá) đúng. Van 2 lá nằm bên trái (giữa nhĩ trái và thất trái); van động mạch nằm giữa tâm thất và động mạch."
+        },
+        {
+          id: "s3q2", type: "mcq",
+          text: "Ở động vật có hệ tuần hoàn hở (như châu chấu, tôm), dịch tuần hoàn lưu thông trong cơ thể là:",
+          options: [
+            "Máu chảy hoàn toàn trong hệ mạch kín.",
+            "Hỗn hợp máu – dịch mô chảy trong xoang cơ thể.",
+            "Bạch huyết chỉ chảy trong mạch bạch huyết.",
+            "Nước mô không chứa tế bào máu."
+          ],
+          answer: 1,
+          hints: ["Vì là hệ HỞ nên máu tràn ra khỏi mạch trộn lẫn với dịch mô.", "Chảy trong xoang cơ thể."],
+          explain: "Đáp án B đúng vì ở hệ tuần hoàn hở, máu chảy vào xoang cơ thể trộn với dịch mô thành hỗn hợp máu – dịch mô."
+        },
+        {
+          id: "s3q3", type: "mcq",
+          text: "Ở người trưởng thành bình thường, trị số huyết áp tâm thu (huyết áp tối đa) đo ở cánh tay dao động trong khoảng:",
+          figure: SVGS.bp_chart,
+          figureDesc: "Biểu đồ biến động huyết áp trong hệ mạch người: cao nhất ở động mạch chủ và giảm dần về tĩnh mạch chủ.",
+          options: ["70 – 80 mmHg.", "90 – 100 mmHg.", "110 – 120 mmHg.", "140 – 160 mmHg."],
+          answer: 2,
+          hints: ["Hay nghe bác sĩ đọc 'huyết áp 120 trên 80'.", "Số lớn (tâm thu) khoảng 110–120."],
+          explain: "Đáp án C (110 – 120 mmHg) đúng. (70 – 80 mmHg là huyết áp tâm trương / tối thiểu)."
+        },
+        {
+          id: "s3q4", type: "tf",
+          text: "Đúng hay Sai (quan sát biểu đồ): Trong 1 chu kì tim 0,8 giây, tỉ lệ thời gian 3 pha [1] tâm nhĩ co : [2] tâm thất co : [3] dãn chung là 1 : 3 : 4.",
+          figure: SVGS.cardiac_cycle,
+          figureDesc: "Biểu đồ lưới chu kì tim 0,8 giây: tâm nhĩ co 0,1s, tâm thất co 0,3s, dãn chung 0,4s.",
+          options: ["Đúng", "Sai"],
+          answer: 0,
+          hints: ["Đếm số ô vuông (mỗi ô 0,1 giây) của pha [1], [2], [3].", "1 ô : 3 ô : 4 ô."],
+          explain: "ĐÚNG! Vì [1] = 0,1s (1 ô), [2] = 0,3s (3 ô), [3] = 0,4s (4 ô) → tỉ lệ 1 : 3 : 4."
+        },
+        {
+          id: "s3q5", type: "tf",
+          text: "Đúng hay Sai: Ở tâm thất, tỉ lệ thời gian nghỉ : thời gian co là 7 : 1.",
+          figure: SVGS.cardiac_cycle,
+          figureDesc: "Biểu đồ chu kì tim 0,8 giây.",
+          options: ["Đúng", "Sai"],
+          answer: 1,
+          hints: ["Đếm xem hàng 'Tâm thất' tô màu đỏ mấy ô (co)?", "Co 3 ô (0,3s), còn lại nghỉ 5 ô (0,5s)."],
+          explain: "SAI! Tâm thất co 0,3s và nghỉ 0,5s → nghỉ : co = 5 : 3 (tâm nhĩ mới có tỉ lệ nghỉ : co = 7 : 1)."
+        }
+      ],
+      isomorphicQuestions: [
+        {
+          id: "s3iso1", type: "mcq",
+          text: "Động vật nào sau đây có hệ tuần hoàn kín dạng tuần hoàn ĐƠN (máu qua tim 1 lần trong 1 vòng tuần hoàn)?",
+          options: ["Cá xương.", "Ếch đồng.", "Chim bồ câu.", "Thỏ."],
+          answer: 0,
+          hints: ["Loài cá có tim 2 ngăn.", "Thú và chim là tuần hoàn kép."],
+          explain: "Đáp án A (Cá xương) đúng — tuần hoàn đơn với tim 2 ngăn."
+        },
+        {
+          id: "s3iso2", type: "tf",
+          text: "Đúng hay Sai: Sự dao động lên xuống giữa huyết áp tâm thu và tâm trương thể hiện rõ nhất ở hệ thống MAO MẠCH.",
+          figure: SVGS.bp_chart,
+          figureDesc: "Biểu đồ huyết áp.",
+          options: ["Đúng", "Sai"],
+          answer: 1,
+          hints: ["Nhìn đường sóng đỏ trên biểu đồ dao động mạnh nhất ở đoạn nào?", "Đoạn đầu tiên bên trái: Động mạch."],
+          explain: "SAI! Sự dao động thể hiện rõ nhất ở hệ thống ĐỘNG MẠCH (gần tim), tới mao mạch và tĩnh mạch thì phẳng dần."
+        }
+      ],
+      essay: {
+        id: "s3e1",
+        title: "Bài tự luận tính toán xen kẽ: Tỉ lệ thời gian trong chu kì tim 0,8 giây",
+        prompt: "Dựa vào biểu đồ chu kì tim 0,8 giây (tâm nhĩ co 0,1s; tâm thất co 0,3s; dãn chung 0,4s), hãy tự tính thời gian nghỉ của tâm thất và tỉ lệ nghỉ : co của tâm nhĩ.",
+        figure: SVGS.cardiac_cycle,
+        figureDesc: "Biểu đồ chu kì tim 0,8 giây với 8 ô (mỗi ô 0,1s).",
+        steps: [
+          { type: "bot", text: "Bước dẫn 1: Một chu kì tim dài tổng cộng 0,8 giây. Em nhìn vào hàng 'Tâm thất' trên hình thấy nó co mất 0,3 giây. Vậy phần thời gian còn lại là thời gian nghỉ của tâm thất." },
+          { type: "student", label: "Phần ghi công thức và tính toán học sinh phải tự viết (tính thời gian nghỉ của tâm thất, đơn vị giây):", expected: ["0.5", "0,5", "0.8-0.3=0.5", "0,8-0,3=0,5"], mode: "math", hint1: "Lấy tổng chu kì trừ đi thời gian co.", hint2: "0,8 - 0,3 = ?", modelAnswer: "Thời gian nghỉ của tâm thất = 0,8 - 0,3 = 0,5 (giây)." },
+          { type: "bot", text: "Bước dẫn 2: Bây giờ em lập tỉ lệ giữa thời gian nghỉ (vừa tính) và thời gian co (0,3 giây) của tâm thất, viết gọn dưới dạng phân số tối giản hoặc dấu hai chấm." },
+          { type: "student", label: "Phần ghi công thức và tính toán học sinh phải tự viết (tỉ lệ nghỉ : co của tâm thất):", expected: ["5:3", "5/3", "0.5:0.3", "0,5:0,3"], mode: "math", hint1: "0,5 chia cho 0,3 rút gọn bỏ dấu phẩy đi.", hint2: "5 : 3 (hoặc 5/3).", modelAnswer: "Tỉ lệ nghỉ : co của tâm thất = 0,5 : 0,3 = 5 : 3." },
+          { type: "bot", text: "Bước dẫn 3: Cuối cùng, tương tự với hàng 'Tâm nhĩ' (co 0,1 giây trong chu kì 0,8 giây), em tính tỉ lệ thời gian nghỉ : thời gian co của tâm nhĩ." },
+          { type: "student", label: "Phần ghi công thức và tính toán học sinh phải tự viết (tỉ lệ nghỉ : co của tâm nhĩ):", expected: ["7:1", "7/1", "0.7:0.1", "0,7:0,1"], mode: "math", hint1: "Thời gian nghỉ của tâm nhĩ = 0,8 - 0,1 = 0,7 giây.", hint2: "0,7 : 0,1 = ?", modelAnswer: "Nghỉ = 0,8 - 0,1 = 0,7 giây → tỉ lệ nghỉ : co của tâm nhĩ = 0,7 : 0,1 = 7 : 1." }
+        ]
+      }
+    },
+
+    {
+      id: "s4",
+      order: 4,
+      name: "Chặng 4: Miễn dịch & Phòng chống bệnh tật",
+      goal: "Phân biệt 2 phòng tuyến miễn dịch (không đặc hiệu vs đặc hiệu), nhớ Lysozyme, Interferon, IgE/Histamin/Sốc phản vệ, và phân biệt bệnh tự miễn với AIDS.",
+      time: "4 phút",
+      whyFirst: "Cơ thể luôn bị vi khuẩn, virus tấn công từ bên ngoài. Hệ miễn dịch là 'đội quân bảo vệ' giúp hệ tiêu hoá, hô hấp và tuần hoàn hoạt động an toàn.",
+      eli5: "Cơ thể em là một **lâu đài**. **Phòng tuyến 1 (không đặc hiệu)** là tường thành, cổng sắt, lính gác đánh mọi kẻ lạ mặt như nhau (da, niêm mạc, dịch nhầy, nước bọt có **Lysozyme**). Khi virus lọt vào 1 ngôi nhà, nó hét lên (**tiết Interferon**) báo hàng xóm đóng cửa chặn virus. Nếu vẫn lọt qua, **Phòng tuyến 2 (đặc hiệu)** cử lính bắn tỉa nhớ mặt từng tên giặc (**tế bào B tiết kháng thể**, **tế bào T độc** diệt tế bào nhiễm). **Vaccine** giống phát tờ lệnh truy nã trước để lính nhớ mặt! Còn **dị ứng** là lính quá nhạy cảm, thấy phấn hoa vô hại cũng bắn pháo **histamin** loạn xạ.",
+      standard: `<ul>
+        <li><b>Nguyên nhân gây bệnh bên ngoài (vật lí):</b> Nhiệt độ cao, dòng điện, tia phóng xạ.</li>
+        <li><b>2 phòng tuyến miễn dịch:</b> Miễn dịch <b>không đặc hiệu</b> (có sẵn, bẩm sinh) và miễn dịch <b>đặc hiệu</b> (nhận diện riêng từng kháng nguyên).</li>
+        <li><b>Hàng rào vật lí & hoá học:</b> Da, niêm mạc, lông, dịch nhầy (khí quản/phế quản), nước mắt, nước tiểu, enzyme <b>Lysozyme</b> trong nước bọt diệt vi khuẩn. (4 con đường mầm bệnh xâm nhập chính trên hình 12.1).</li>
+        <li><b>Interferon:</b> Chất do tế bào nhiễm virus tiết ra để kích thích tế bào bên cạnh ức chế sự sinh sản của virus.</li>
+        <li><b>Cơ quan tạo bạch cầu:</b> <b>Tuyến ức và tuỷ xương</b>.</li>
+        <li><b>Kháng nguyên:</b> Phân tử ngoại lai (protein vỏ virus, độc tố vi khuẩn...) gây đáp ứng miễn dịch đặc hiệu. Trên hình 12.2, phân tử kháng nguyên gắn đặc hiệu với <b>3</b> loại kháng thể (tương ứng 3 epitope khác nhau).</li>
+        <li><b>Miễn dịch đặc hiệu:</b>
+          <ul>
+            <li><b>Dịch thể:</b> Tế bào B → tương bào tiết <b>kháng thể</b> + tế bào B nhớ.</li>
+            <li><b>Tế bào:</b> Tế bào T độc tiêu diệt trực tiếp tế bào nhiễm (KHÔNG tiết IgG!).</li>
+          </ul>
+        </li>
+        <li><b>Vaccine:</b> Chủ động tạo đáp ứng miễn dịch & tế bào nhớ để lần sau phản ứng nhanh, mạnh hơn.</li>
+        <li><b>Dị ứng & Sốc phản vệ:</b> Dị nguyên → lần 1 tạo IgE gắn dưỡng bào → lần 2 gắn lại làm giải phóng <b>histamin</b>. Giải phóng histamin ồ ạt trên diện rộng gây <b>sốc phản vệ</b>.</li>
+        <li><b>Bệnh tự miễn vs AIDS:</b> Bệnh tự miễn là hệ miễn dịch rối loạn tự tấn công tế bào của chính cơ thể. AIDS do virus HIV phá huỷ tế bào <b>T hỗ trợ</b> (không phải B nhớ!).</li>
+      </ul>`,
+      figure: SVGS.allergy,
+      figureDesc: "Sơ đồ phản ứng dị ứng ở người: lần 1 dị nguyên tạo kháng thể IgE gắn lên dưỡng bào; lần 2 gắn lại giải phóng histamin gây ngứa, khó thở, sốc phản vệ.",
+      traps: [
+        "Đề lừa: 'Virus HIV phá huỷ tế bào B nhớ' → SAI! HIV tấn công tế bào T hỗ trợ (T helper).",
+        "Đề lừa: 'Tế bào T độc tiết kháng thể IgG' → SAI! Kháng thể do tương bào (từ tế bào B) tiết ra."
+      ],
+      extraExamples: [
+        { title: "Bối cảnh 1 (Bảo vệ chung cư)", text: "Bác bảo vệ cổng thấy ai lạ cũng chặn (miễn dịch không đặc hiệu). Còn đội truy nã có ảnh riêng từng tên trộm (miễn dịch đặc hiệu).", link: "Ứng với Câu 9 & Câu 34 Phần I." },
+        { title: "Bối cảnh 2 (Hàng xóm báo cháy)", text: "Nhà bị virus đột nhập liền hét lên 'Interferon!' để các nhà bên cạnh khoá cửa lại không cho virus lây sang.", link: "Ứng với Câu 12 Phần I." },
+        { title: "Bối cảnh 3 (Báo động nhầm)", text: "Ăn tôm hay ngửi phấn hoa vốn vô hại nhưng cơ thể lại tưởng kẻ địch nguy hiểm, xịt cả tấn histamin ra gây nổi mẩn, khó thở.", link: "Ứng với dị ứng và sốc phản vệ (Câu 33, 36 Phần I & Câu 3 Phần II)." }
+      ],
+      questions: [
+        {
+          id: "s4q1", type: "mcq",
+          text: "Trong hàng rào bảo vệ vật lí và hoá học ở người, enzyme nào trong nước bọt có tác dụng tiêu diệt vi khuẩn xâm nhập qua đường tiêu hoá?",
+          options: ["Amylase.", "Pepsin.", "Lysozyme.", "Lipase."],
+          answer: 2,
+          hints: ["Amylase cắt tinh bột, Pepsin cắt đạm, Lipase cắt mỡ.", "Tên bắt đầu bằng chữ L."],
+          explain: "Đáp án C (Lysozyme) đúng vì đây là enzyme diệt khuẩn có trong nước bọt và nước mắt."
+        },
+        {
+          id: "s4q2", type: "mcq",
+          text: "Khi cơ thể người bị nhiễm virus, các tế bào nhiễm virus tiết ra chất nào để kích thích các tế bào bên cạnh ức chế sự sinh sản của virus?",
+          options: ["Histamin.", "Interferon.", "Kháng thể IgE.", "Bổ thể."],
+          answer: 1,
+          hints: ["Nhớ ẩn dụ nhà bị đột nhập hét lên báo hàng xóm!", "Bắt đầu bằng chữ I."],
+          explain: "Đáp án B (Interferon) đúng. Histamin và IgE liên quan đến phản ứng dị ứng."
+        },
+        {
+          id: "s4q3", type: "mcq",
+          text: "Trong hệ miễn dịch ở người, cơ quan nào có chức năng tạo ra các loại bạch cầu?",
+          options: ["Tuyến ức và tuỷ xương.", "Tuyến giáp và tuyến yên.", "Tuyến thượng thận và tuyến tụy.", "Tuyến nước bọt và gan."],
+          answer: 0,
+          hints: ["Bạch cầu sinh ra trong xương và trưởng thành ở một tuyến nằm trước ngực.", "Tuyến ức + tuỷ xương."],
+          explain: "Đáp án A đúng — tuỷ xương và tuyến ức là hai cơ quan lympho trung ương tạo và huấn luyện bạch cầu."
+        },
+        {
+          id: "s4q4", type: "mcq",
+          text: "Điểm khác biệt cơ bản giữa bệnh tự miễn và hội chứng suy giảm miễn dịch mắc phải (AIDS) là ở bệnh tự miễn:",
+          options: [
+            "Virus HIV tiêu diệt tế bào T hỗ trợ làm mất khả năng chống bệnh.",
+            "Các tế bào ung thư di căn vào tuỷ xương.",
+            "Hệ miễn dịch bị rối loạn, tự tấn công và huỷ hoại tế bào, cơ quan của chính cơ thể.",
+            "Cơ thể phản ứng quá mức với phấn hoa gây giải phóng histamin."
+          ],
+          answer: 2,
+          hints: ["Chữ 'tự miễn' có nghĩa là tự đánh vào chính mình!", "Chọn đáp án có 'tự tấn công tế bào của chính cơ thể'."],
+          explain: "Đáp án C đúng. A là mô tả AIDS; D là mô tả dị ứng."
+        },
+        {
+          id: "s4q5", type: "mcq",
+          text: "Sốc phản vệ xảy ra khi nào?",
+          figure: SVGS.allergy,
+          figureDesc: "Sơ đồ cơ chế dị ứng và sốc phản vệ do giải phóng histamin.",
+          options: [
+            "Khi đại thực bào tiêu diệt kháng nguyên.",
+            "Khi kháng nguyên mới bắt đầu đi vào cơ thể.",
+            "Khi dị nguyên gây giải phóng lượng lớn histamin trên diện rộng.",
+            "Khi kháng thể đang ngăn chặn kháng nguyên xâm nhập."
+          ],
+          answer: 2,
+          hints: ["Nhìn dòng chú thích dưới cùng của sơ đồ dị ứng!", "Chất hoá học gây sưng, hạ huyết áp, khó thở."],
+          explain: "Đáp án C đúng — histamin giải phóng ồ ạt trên diện rộng gây giãn mạch, tụt huyết áp, co thắt phế quản nguy hiểm."
+        }
+      ],
+      isomorphicQuestions: [
+        {
+          id: "s4iso1", type: "tf",
+          text: "Đúng hay Sai: Virus HIV xâm nhập vào cơ thể sẽ tấn công và phá huỷ tế bào B nhớ làm suy giảm miễn dịch.",
+          options: ["Đúng", "Sai"],
+          answer: 1,
+          hints: ["HIV đánh vào 'chỉ huy trưởng' T hỗ trợ, không phải B nhớ.", "Đọc kỹ tên tế bào trong câu."],
+          explain: "SAI! Virus HIV tấn công và phá huỷ tế bào T hỗ trợ (không phải tế bào B nhớ)."
+        },
+        {
+          id: "s4iso2", type: "mcq",
+          text: "Nguyên nhân bên ngoài thuộc nhóm tác nhân VẬT LÍ gây bệnh cho người và động vật là:",
+          options: ["Vi khuẩn, virus, vi nấm.", "Acid, kiềm, độc tố trong nấm.", "Nhiệt độ cao, dòng điện, tia phóng xạ.", "Đột biến gene, thoái hoá mô."],
+          answer: 2,
+          hints: ["A là sinh học, B là hoá học, D là bên trong.", "Vật lí = điện, nhiệt, phóng xạ."],
+          explain: "Đáp án C đúng."
+        }
+      ],
+      essay: {
+        id: "s4e1",
+        title: "Bài tự luận dẫn dắt: Phân biệt số phản ứng miễn dịch không đặc hiệu",
+        prompt: "Cho 4 phản ứng: (1) Tế bào lympho B tiết kháng thể; (2) Tuyến và niêm mạc tiết dịch nhầy; (3) Tạo peptide và protein kháng khuẩn; (4) Hoạt hoá tế bào lympho T độc. Có bao nhiêu phản ứng thuộc miễn dịch KHÔNG đặc hiệu?",
+        steps: [
+          { type: "bot", text: "Bước dẫn 1: Miễn dịch ĐẶC HIỆU luôn liên quan tới bộ đôi lính bắn tỉa 'lympho B' và 'lympho T độc'. Em hãy xem trong 4 ý trên, ý nào là của đội bắn tỉa đặc hiệu thì loại ra." },
+          { type: "student", label: "Phần học sinh tự viết (Nhập số của 2 ý thuộc miễn dịch đặc hiệu, ví dụ 1 và 4):", expected: ["14", "1,4", "1 và 4", "1 va 4"], mode: "keywords", hint1: "Tìm chữ lympho B và lympho T độc.", hint2: "Ý (1) và ý (4).", modelAnswer: "(1) Tế bào lympho B và (4) Tế bào lympho T độc thuộc miễn dịch đặc hiệu." },
+          { type: "bot", text: "Bước dẫn 2: Hai ý còn lại — (2) tiết dịch nhầy và (3) tạo peptide/protein kháng khuẩn — có sẵn và chống mọi mầm bệnh như nhau." },
+          { type: "student", label: "Phần học sinh tự viết (Vậy có bao nhiêu phản ứng thuộc miễn dịch KHÔNG đặc hiệu?):", expected: ["2"], mode: "exact", hint1: "Đếm số ý còn lại sau khi loại (1) và (4).", hint2: "Một chữ số: 2.", modelAnswer: "Có 2 phản ứng thuộc miễn dịch không đặc hiệu: (2) và (3)." }
+        ]
+      }
+    },
+
+    {
+      id: "s5",
+      order: 5,
+      name: "Chặng 5: Bảng so sánh & Tự luận ăn trọn điểm Phần IV",
+      goal: "Nắm chắc 2 bảng so sánh kinh điển (Hở vs Kín; Đơn vs Kép) và biết cách trả lời ngắn gọn, đúng ý 100% các câu hỏi tự luận trang 6–8.",
+      time: "4 phút",
+      whyFirst: "Đây là chặng chốt hạ để đi thi không bị mất điểm phần Tự luận (Phần IV) vốn chiếm điểm cao nhất.",
+      eli5: "Đừng học thuộc cả trang giấy dài! Hãy gom các câu tự luận thành từng **cặp đối lập** (máu giàu O₂ vs nghèo O₂, Hở vs Kín, Đơn vs Kép) và bám đúng **từ khoá ăn điểm**. Giáo viên chấm bài chỉ nhìn từ khoá chuẩn thôi!",
+      standard: `
+        <table class="cmp-table">
+          <tr><th>Nội dung</th><th>Hệ tuần hoàn HỞ (tôm, châu chấu)</th><th>Hệ tuần hoàn KÍN (cá, thú, người)</th></tr>
+          <tr><td>Đường đi của máu</td><td>Tim → động mạch → khoang cơ thể (trộn dịch mô) → tĩnh mạch → tim.</td><td>Tim → động mạch → mao mạch → tĩnh mạch → tim (luôn trong mạch kín).</td></tr>
+          <tr><td>Đặc điểm</td><td>Áp lực thấp, tốc độ chảy chậm.</td><td>Áp lực cao hoặc trung bình, tốc độ chảy nhanh.</td></tr>
+        </table>
+        <table class="cmp-table">
+          <tr><th>Nội dung</th><th>Hệ tuần hoàn ĐƠN (cá xương)</th><th>Hệ tuần hoàn KÉP (chim, thú, người)</th></tr>
+          <tr><td>Đường đi của máu</td><td>1 vòng tuần hoàn (máu qua tim 1 lần).</td><td>2 vòng: vòng phổi và vòng hệ thống (máu qua tim 2 lần).</td></tr>
+          <tr><td>Tim</td><td>2 ngăn (1 tâm nhĩ, 1 tâm thất).</td><td>4 ngăn (2 tâm nhĩ, 2 tâm thất).</td></tr>
+        </table>
+        <p><b>Từ khoá vàng các câu tự luận khác:</b></p>
+        <ul>
+          <li><b>Tĩnh mạch phổi giàu O₂ hơn tĩnh mạch chủ:</b> Vì máu từ phổi vừa trao đổi khí (nhận O₂, thải CO₂) xong nên giàu O₂; còn tĩnh mạch chủ chở máu từ các cơ quan về tim sau khi tế bào đã dùng O₂.</li>
+          <li><b>Trao đổi chất chỉ diễn ra ở mao mạch:</b> Vì mao mạch có số lượng rất lớn, diện tích tổng rộng, tốc độ máu chảy chậm nhất và thành rất mỏng (1 lớp tế bào).</li>
+          <li><b>Biện pháp giữ hệ tuần hoàn khoẻ:</b> Tập thể dục thường xuyên, ăn uống lành mạnh (hạn chế mỡ, muối), không hút thuốc lá/rượu bia, kiểm tra sức khoẻ định kì.</li>
+        </ul>
+      `,
+      figure: SVGS.bp_chart,
+      figureDesc: "Biểu đồ huyết áp giảm dần từ động mạch → mao mạch → tĩnh mạch.",
+      traps: [
+        "Viết nhầm 'tĩnh mạch phổi chứa máu nghèo O₂': Hãy nhớ mạch PHỔI luôn ngược lại — động mạch phổi đi tới phổi (nghèo O₂), tĩnh mạch phổi từ phổi về tim (giàu O₂)!"
+      ],
+      extraExamples: [
+        { title: "Bối cảnh 1 (Đường xe cao tốc vs Đường làng)", text: "Tuần hoàn kín giống đi cao tốc có làn riêng (chạy nhanh, áp lực cao). Tuần hoàn hở giống nước chảy tràn ra cánh đồng (chậm, áp lực thấp).", link: "Ứng với Câu 6a Phần IV (Bảng Hở vs Kín)." },
+        { title: "Bối cảnh 2 (Tập gym cho tim)", text: "Chạy bộ đều đặn giống tập tạ cho cơ tim: cơ tim to khoẻ hơn, mỗi nhịp bóp ra nhiều máu hơn nên lúc ngồi nghỉ tim không cần đập nhanh mà vẫn đủ máu.", link: "Ứng với Câu 3b Phần IV." },
+        { title: "Bối cảnh 3 (Xe hàng đi chợ về)", text: "Tĩnh mạch phổi giống xe vừa lấy đầy hàng (O₂) ở chợ Phổi chở về kho (Tim). Tĩnh mạch chủ là xe chở vỏ thùng rỗng (ít O₂) từ các cửa hàng về kho.", link: "Ứng với Câu 1b Phần IV." }
+      ],
+      questions: [
+        {
+          id: "s5q1", type: "mcq",
+          text: "Tại sao máu ở tĩnh mạch phổi có nồng độ O₂ cao hơn so với máu ở tĩnh mạch chủ?",
+          options: [
+            "Vì tĩnh mạch phổi nhận máu vừa trao đổi khí (lấy O₂) ở phổi trở về tim.",
+            "Vì tĩnh mạch phổi nằm gần tim hơn.",
+            "Vì tĩnh mạch chủ luôn bơm máu lên phổi.",
+            "Vì thành tĩnh mạch phổi dày hơn."
+          ],
+          answer: 0,
+          hints: ["Nhớ ví dụ chiếc xe vừa lấy hàng đầy O₂ từ chợ Phổi về!", "Phổi là nơi nạp O₂ vào máu."],
+          explain: "Đáp án A đúng. Tĩnh mạch phổi chở máu giàu O₂ từ phổi về tâm nhĩ trái; còn tĩnh mạch chủ chở máu nghèo O₂ từ cơ thể về tâm nhĩ phải."
+        },
+        {
+          id: "s5q2", type: "mcq",
+          text: "Trao đổi chất giữa máu và tế bào cơ thể chỉ diễn ra ở mao mạch vì:",
+          options: [
+            "Thành mao mạch dày nhất và áp lực máu cao nhất.",
+            "Thành mao mạch rất mỏng (1 lớp tế bào) và tốc độ máu chảy chậm nhất.",
+            "Mao mạch có nhiều van tim nhất.",
+            "Mao mạch chỉ có ở phổi."
+          ],
+          answer: 1,
+          hints: ["Muốn chất dinh dưỡng thấm qua nhanh thì thành ống phải mỏng và máu đi chậm để kịp trao đổi.", "Thành 1 lớp tế bào."],
+          explain: "Đáp án B đúng — thành mỏng 1 lớp tế bào + tổng tiết diện lớn + máu chảy chậm giúp trao đổi chất hiệu quả."
+        },
+        {
+          id: "s5q3", type: "mcq",
+          text: "Trong bảng so sánh tuần hoàn đơn (cá) và tuần hoàn kép (thú), tim của cá có mấy ngăn và tim của thú có mấy ngăn?",
+          options: ["Cá 2 ngăn – Thú 4 ngăn.", "Cá 4 ngăn – Thú 2 ngăn.", "Cá 3 ngăn – Thú 4 ngăn.", "Cả hai đều 4 ngăn."],
+          answer: 0,
+          hints: ["Loài tiến hoá càng cao tim càng nhiều ngăn.", "Cá đơn giản hơn nên ít ngăn hơn thú."],
+          explain: "Đáp án A đúng: cá (tuần hoàn đơn) có tim 2 ngăn; thú (tuần hoàn kép) có tim 4 ngăn."
+        },
+        {
+          id: "s5q4", type: "mcq",
+          text: "Phát biểu nào đúng về tác hại của thuốc lá điện tử đối với hệ hô hấp?",
+          options: [
+            "Hoàn toàn vô hại vì chỉ là hơi nước.",
+            "Giúp phổi nở rộng như tập thể dục.",
+            "Chứa nicotine gây nghiện và các hoá chất độc hại gây viêm, tổn thương phổi.",
+            "Không bao giờ ảnh hưởng đến tim mạch."
+          ],
+          answer: 2,
+          hints: ["Không có loại khói/hơi hoá chất nào an toàn cho phổi cả.", "Nicotine + hoá chất độc."],
+          explain: "Đáp án C đúng — thuốc lá điện tử vẫn chứa nicotine gây nghiện, ảnh hưởng xấu tới hệ hô hấp, tim mạch và não bộ."
+        }
+      ],
+      isomorphicQuestions: [
+        {
+          id: "s5iso1", type: "mcq",
+          text: "Trong hệ tuần hoàn KÍN, tốc độ máu chảy và áp lực máu so với hệ tuần hoàn HỞ như thế nào?",
+          options: ["Chậm hơn và thấp hơn.", "Nhanh hơn và cao hơn.", "Bằng nhau.", "Máu không chảy qua tĩnh mạch."],
+          answer: 1,
+          hints: ["Ống nước kín thì vòi phun mạnh hơn đổ ra ao.", "Cao hơn, nhanh hơn."],
+          explain: "Đáp án B đúng."
+        },
+        {
+          id: "s5iso2", type: "mcq",
+          text: "Một vận động viên chạy bộ tập luyện đều đặn nhiều tháng sẽ có thay đổi nào ở tim lúc nghỉ ngơi?",
+          options: ["Nhịp tim lúc nghỉ tăng vọt.", "Nhịp tim lúc nghỉ giảm xuống nhưng lưu lượng tim vẫn giữ nguyên.", "Thể tích tâm thu giảm một nửa.", "Tim mất hoàn toàn khả năng tự co bóp."],
+          answer: 1,
+          hints: ["Mỗi nhát bóp bơm được nhiều máu hơn nên không cần đập nhanh.", "Nhịp tim nghỉ giảm."],
+          explain: "Đáp án B đúng."
+        }
+      ],
+      essay: {
+        id: "s5e1",
+        title: "Bài tự luận dẫn dắt: Vai trò của van tim & cấu tạo mao mạch",
+        prompt: "Hãy nêu ngắn gọn: (a) Vai trò của van tim trong tuần hoàn máu. (b) Vì sao trao đổi chất chỉ diễn ra ở mao mạch?",
+        steps: [
+          { type: "bot", text: "Bước dẫn 1: Hãy tưởng tượng nếu không có các van tim thì khi tâm thất bóp mạnh, máu có thể phụt ngược trở lại tâm nhĩ." },
+          { type: "student", label: "Phần học sinh tự viết (Vậy van tim đảm bảo máu chảy theo mấy chiều?):", expected: ["mot chieu", "một chiều", "1 chieu", "1 chiều", "không chảy ngược", "khong chay nguoc"], mode: "keywords", hint1: "Từ nhĩ xuống thất, từ thất ra động mạch.", hint2: "Từ khoá: một chiều / không chảy ngược.", modelAnswer: "Van tim giúp đảm bảo máu chỉ chảy theo MỘT CHIỀU, ngăn không cho máu chảy ngược lại." },
+          { type: "bot", text: "Bước dẫn 2: Còn mao mạch là nơi trao đổi chất với tế bào nhờ đặc điểm thành mạch." },
+          { type: "student", label: "Phần học sinh tự viết (Thành mao mạch dày hay mỏng? Gồm mấy lớp tế bào?):", expected: ["mong", "mỏng", "1 lop", "1 lớp", "mot lop", "một lớp"], mode: "keywords", hint1: "Chất dinh dưỡng và O₂ phải xuyên qua được thành mạch.", hint2: "Thành rất mỏng (chỉ 1 lớp tế bào).", modelAnswer: "Thành mao mạch rất MỎNG (chỉ gồm 1 lớp tế bào) và máu chảy chậm nên chất dinh dưỡng, khí dễ dàng khuếch tán qua." }
+        ]
+      }
+    }
+  ]
+};
+
+/* =====================================================================
+   2. TRẠNG THÁI NGƯỜI DÙNG (LOCALSTORAGE)
+===================================================================== */
+const STORAGE_KEY = "tuHocMatGocSinh11CK1_v1";
+
+function defaultState() {
+  return {
+    theme: "light",
+    currentStageId: "s1",
+    showStdByStage: {},
+    extraShownCount: {},
+    stageVisited: {},
+    qProgress: {},      // { [qId]: { attempts, wrongCount, lastChoice, lastConf, lastCorrect, consecSureCorrect, isWeak } }
+    theoryWeak: {},     // { [stageId]: { checked: bool, note: string, updatedAt: string } }
+    qIssues: {},        // { [qId]: { stageId, stageName, qText, figureDesc, chosenText, correctText, tags:[], note, resolved: bool, updatedAt } }
+    essayState: {},     // { [essayId_stepIdx]: { value, conf, isCorrect, consecSureCorrect, isWeak, lastFeedback } }
+    userCreatedItems: [], // { id, stageId, type, prompt, answer, unsure, resolvedByAI, createdAt }
+    promptMode: "mode1"
+  };
+}
+
+let state = loadState();
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return defaultState();
+    return Object.assign(defaultState(), JSON.parse(raw));
+  } catch (e) {
+    return defaultState();
+  }
+}
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+  updateWeakBadge();
+}
+
+/* =====================================================================
+   3. TIỆN ÍCH CHUNG
+===================================================================== */
+function escapeHtml(s) {
+  return String(s ?? "").replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+}
+function toast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.remove("hidden");
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => el.classList.add("hidden"), 2300);
+}
+function toggleTheme() {
+  state.theme = state.theme === "dark" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", state.theme);
+  saveState();
+}
+document.documentElement.setAttribute("data-theme", state.theme || "light");
+
+function findQuestionById(qId) {
+  for (const st of COURSE_DATA.stages) {
+    for (const q of st.questions) if (q.id === qId) return { stage: st, q, kind: "main" };
+    for (const q of st.isomorphicQuestions) if (q.id === qId) return { stage: st, q, kind: "iso" };
+  }
+  return null;
+}
+
+function getStageStatus(st) {
+  const qs = st.questions;
+  const done = qs.filter(q => state.qProgress[q.id]?.attempts > 0).length;
+  const weak = qs.filter(q => state.qProgress[q.id]?.isWeak).length + (state.theoryWeak[st.id]?.checked ? 1 : 0);
+  if (done === 0 && !state.stageVisited[st.id]) return { label: "Chưa học", cls: "badge" };
+  if (weak > 0) return { label: "Cần ôn lại", cls: "badge badge-warn" };
+  if (done === qs.length) return { label: "Đã vững", cls: "badge badge-success" };
+  return { label: "Đang học", cls: "badge badge-primary" };
+}
+
+function countAllWeakItems() {
+  let c = 0;
+  Object.values(state.qProgress).forEach(p => { if (p && p.isWeak) c++; });
+  Object.values(state.theoryWeak).forEach(t => { if (t && t.checked) c++; });
+  Object.values(state.qIssues).forEach(i => { if (i && !i.resolved) c++; });
+  Object.values(state.essayState).forEach(e => { if (e && e.isWeak) c++; });
+  state.userCreatedItems.forEach(u => { if (u.unsure && !u.resolvedByAI) c++; });
+  return c;
+}
+function updateWeakBadge() {
+  const el = document.getElementById("weakBadge");
+  if (el) el.textContent = countAllWeakItems();
+}
+
+function switchTab(tab) {
+  ["home","stage","quick","weak","flash","userq"].forEach(t => {
+    const el = document.getElementById("tab-" + t);
+    if (el) el.classList.toggle("hidden", t !== tab);
+  });
+  document.querySelectorAll(".nav-btn").forEach(b => {
+    b.classList.toggle("active", b.dataset.tab === tab || (tab === "stage" && b.dataset.tab === "home"));
+  });
+  if (tab === "home") renderHome();
+  if (tab === "weak") renderWeak();
+  if (tab === "flash") renderFlash();
+  if (tab === "userq") renderUserQTab();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+/* =====================================================================
+   4. MÀN HÌNH CHÍNH (LỘ TRÌNH)
+===================================================================== */
+function renderHome() {
+  const totalQ = COURSE_DATA.stages.reduce((s, st) => s + st.questions.length, 0);
+  const doneQ = COURSE_DATA.stages.reduce((s, st) => s + st.questions.filter(q => state.qProgress[q.id]?.attempts > 0).length, 0);
+  const pct = totalQ ? Math.round((doneQ / totalQ) * 100) : 0;
+  const weakCount = countAllWeakItems();
+
+  let html = `
+    <div class="card">
+      <div class="row-between">
+        <div>
+          <span class="badge badge-primary">Chế độ MẤT GỐC tuyệt đối • 100% Offline</span>
+          <h1 style="margin:8px 0 4px;">${escapeHtml(COURSE_DATA.title)}</h1>
+          <div class="muted">${escapeHtml(COURSE_DATA.source)} — 5 chặng siêu ngắn, có hình vẽ SVG, chấm độ tự tin & bài tự luận dẫn dắt từng bước.</div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-warn" onclick="openQuick5()">⚡ Ôn nhanh 5 câu hay sai nhất</button>
+          <button class="btn btn-sm" onclick="exportJSON()">⬇️ Xuất JSON</button>
+          <label class="btn btn-sm" style="cursor:pointer;">⬆️ Nhập JSON<input type="file" accept=".json" style="display:none" onchange="importJSON(event)"></label>
+        </div>
+      </div>
+      <div class="progress-bar" style="margin-top:14px;"><div class="progress-fill" style="width:${pct}%"></div></div>
+      <div class="grid-3" style="margin-top:10px;">
+        <div class="stat-box"><div class="stat-num">${doneQ}/${totalQ}</div><div class="muted">Câu chính đã làm (${pct}%)</div></div>
+        <div class="stat-box"><div class="stat-num" style="color:var(--warn);">${weakCount}</div><div class="muted">Mục trong Điểm yếu</div></div>
+        <div class="stat-box"><div class="stat-num" style="color:var(--purple);">${state.userCreatedItems.length}</div><div class="muted">Câu em tự tạo</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>🗺️ Lộ trình học tuần tự từ số 0</h2>
+  `;
+  COURSE_DATA.stages.forEach(st => {
+    const status = getStageStatus(st);
+    const done = st.questions.filter(q => state.qProgress[q.id]?.attempts > 0).length;
+    html += `
+      <div class="roadmap-item">
+        <div class="row-between">
+          <div>
+            <span class="${status.cls}">${status.label}</span>
+            <span class="badge">⏱ ${escapeHtml(st.time)}</span>
+            <span class="badge">${done}/${st.questions.length} câu</span>
+            <h3 style="margin:6px 0 4px;">${escapeHtml(st.name)}</h3>
+            <div class="muted"><b>Mục tiêu:</b> ${escapeHtml(st.goal)}</div>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+            <button class="btn btn-primary btn-sm" onclick="openStage('${st.id}')">Vào học →</button>
+            <button class="btn btn-sm" onclick="toggleWhy('${st.id}')">Vì sao học chặng này trước?</button>
+          </div>
+        </div>
+        <div id="why-${st.id}" class="toggle-box hidden" style="margin-top:10px;">
+          <b>🔗 Kết nối mạch kiến thức:</b> ${escapeHtml(st.whyFirst)}
+        </div>
+      </div>
+    `;
+  });
+  html += `</div>`;
+  document.getElementById("tab-home").innerHTML = html;
+}
+function toggleWhy(id) {
+  const el = document.getElementById("why-" + id);
+  if (el) el.classList.toggle("hidden");
+}
+
+/* =====================================================================
+   5. RENDER MỘT CHẶNG HỌC
+===================================================================== */
+let activeStageId = null;
+function openStage(stageId, focusQId) {
+  activeStageId = stageId;
+  state.currentStageId = stageId;
+  state.stageVisited[stageId] = true;
+  saveState();
+  renderStage(stageId);
+  switchTab("stage");
+  if (focusQId) {
+    setTimeout(() => {
+      const target = document.getElementById("qbox-" + focusQId);
+      if (target) target.scrollIntoView({ behavior: "smooth", block: "center" });
+    }, 120);
+  }
+}
+
+function renderStage(stageId) {
+  const st = COURSE_DATA.stages.find(s => s.id === stageId);
+  if (!st) return;
+  const idx = COURSE_DATA.stages.indexOf(st);
+  const showStd = !!state.showStdByStage[st.id];
+  const shownExtra = state.extraShownCount[st.id] || 0;
+  const thWeak = state.theoryWeak[st.id] || { checked: false, note: "" };
+
+  let html = `
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap;">
+      <button class="btn btn-sm" onclick="switchTab('home')">← Về Lộ trình</button>
+      <div style="display:flex;gap:6px;">
+        ${idx > 0 ? `<button class="btn btn-sm" onclick="openStage('${COURSE_DATA.stages[idx-1].id}')">← Chặng trước</button>` : ""}
+        ${idx < COURSE_DATA.stages.length - 1 ? `<button class="btn btn-primary btn-sm" onclick="openStage('${COURSE_DATA.stages[idx+1].id}')">Chặng tiếp →</button>` : ""}
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="row-between">
+        <div>
+          <span class="badge badge-primary">Chặng ${st.order}/5 • ⏱ ${escapeHtml(st.time)}</span>
+          <h1 style="margin:6px 0 4px;">${escapeHtml(st.name)}</h1>
+          <div class="muted"><b>Mục tiêu:</b> ${escapeHtml(st.goal)}</div>
+        </div>
+        <button class="btn btn-sm" onclick="toggleStdView('${st.id}')">
+          ${showStd ? "🔄 Ẩn bản chuẩn SGK" : "📖 Bật song song Bản chuẩn SGK"}
+        </button>
+      </div>
+
+      ${st.figure ? `<div class="svg-wrap">${st.figure}<div class="muted" style="margin-top:6px;">${escapeHtml(st.figureDesc || "")}</div></div>` : ""}
+
+      <div class="${showStd ? 'grid-2' : ''}">
+        <div class="toggle-box">
+          <h4>🧸 1. Giải thích kiểu Mất gốc (ELI5)</h4>
+          <p style="margin:0;">${st.eli5}</p>
+        </div>
+        <div class="std-box ${showStd ? '' : 'hidden'}">
+          <h4>📘 2. Bản chuẩn theo đề / SGK (để đi thi)</h4>
+          <div style="font-size:0.93rem;">${st.standard}</div>
+        </div>
+      </div>
+
+      <div class="trap-box">
+        <h4>⚠️ 3. Bẫy hay sai nhất</h4>
+        <ul style="margin:4px 0 0;padding-left:20px;">
+          ${st.traps.map(t => `<li>${escapeHtml(t)}</li>`).join("")}
+        </ul>
+      </div>
+
+      <hr class="divider">
+      <h3>✨ 4. Cho thêm câu ví dụ đời thường dễ hơn</h3>
+      <div id="extra-examples-${st.id}">
+        ${st.extraExamples.slice(0, shownExtra).map((ex, i) => `
+          <div class="feedback-box" style="margin-bottom:8px;">
+            <b>Ví dụ ${i+1} — ${escapeHtml(ex.title)}:</b> ${escapeHtml(ex.text)}
+            <div class="muted" style="margin-top:4px;"><i>→ Ứng với ý nào trong bài:</i> ${escapeHtml(ex.link)}</div>
+          </div>
+        `).join("")}
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
+        ${shownExtra < st.extraExamples.length
+          ? `<button class="btn btn-primary btn-sm" onclick="showMoreExample('${st.id}')">✨ Cho em thêm 1 câu ví dụ khác (${shownExtra}/${st.extraExamples.length})</button>`
+          : `<button class="btn btn-warn btn-sm" onclick="copyMoreExamplePrompt('${st.id}')">📋 Copy prompt xin AI thêm ví dụ mới cho chặng này</button>`
+        }
+        <button class="btn btn-sm" onclick="scrollToEl('iso-zone-${st.id}')">🔄 Cho em câu luyện tập tương tự</button>
+      </div>
+
+      <hr class="divider">
+      <h3>❓ 5. Đánh dấu chỗ em chưa hiểu</h3>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px;">
+        <button class="btn btn-sm ${thWeak.checked ? 'btn-danger' : ''}" onclick="toggleTheoryWeak('${st.id}')">
+          ${thWeak.checked ? "❓ Đã đưa vào Điểm yếu (bấm để gỡ)" : "❓ Chỗ này em vẫn chưa hiểu"}
+        </button>
+      </div>
+      <textarea placeholder="Ghi lại chỗ em bị kẹt ở phần lý thuyết này (tự động lưu vào Sổ tay Điểm yếu)..." onchange="saveTheoryNote('${st.id}', this.value)">${escapeHtml(thWeak.note || "")}</textarea>
+    </div>
+
+    <div class="card">
+      <h2>🎯 Câu hỏi hiểu sâu (${st.questions.length} câu chính)</h2>
+      <div class="muted">Chọn đáp án → chọn <b>Độ tự tin</b> → bấm Kiểm tra. Trả lời đúng nhưng "Đoán mò/Hơi lờ mờ" vẫn được ghi vào Điểm yếu để ôn chắc!</div>
+      ${st.questions.map((q, i) => renderQuestionCard(st, q, i + 1)).join("")}
+    </div>
+
+    <div class="card" id="iso-zone-${st.id}">
+      <h2>🔄 Câu luyện tập tương đương / hạ độ khó</h2>
+      <div class="muted">Đổi bối cảnh nhưng giữ nguyên bản chất để chắc chắn em hiểu thật chứ không học vẹt đáp án.</div>
+      ${st.isomorphicQuestions.map((q, i) => renderQuestionCard(st, q, "LT" + (i + 1), true)).join("")}
+    </div>
+
+    <div class="card">
+      <h2>🧩 Câu tự luận xen kẽ (Bot dẫn — Em tự viết công thức & tính toán)</h2>
+      ${renderEssayBlock(st)}
+    </div>
+
+    <div class="card">
+      <h2>✍️ Tự cho câu của em (${escapeHtml(st.name)})</h2>
+      ${renderUserQForm(st.id)}
+      <div id="stage-userq-list-${st.id}" style="margin-top:12px;">
+        ${renderUserQList(st.id)}
+      </div>
+    </div>
+  `;
+  document.getElementById("tab-stage").innerHTML = html;
+}
+
+function toggleStdView(stId) {
+  state.showStdByStage[stId] = !state.showStdByStage[stId];
+  saveState();
+  renderStage(stId);
+}
+function showMoreExample(stId) {
+  const st = COURSE_DATA.stages.find(s => s.id === stId);
+  state.extraShownCount[stId] = Math.min(st.extraExamples.length, (state.extraShownCount[stId] || 0) + 1);
+  saveState();
+  renderStage(stId);
+}
+function copyMoreExamplePrompt(stId) {
+  const st = COURSE_DATA.stages.find(s => s.id === stId);
+  const p = `Mình đang học mất gốc môn Sinh học 11, chặng "${st.name}". Hãy cho mình thêm 3 ví dụ đời thường cực kỳ dễ hiểu (kiểu giải thích cho học sinh lớp 5) về nội dung chặng này và chỉ rõ mỗi ví dụ ứng với ý nào để đi thi.`;
+  copyText(p, "Đã copy prompt xin thêm ví dụ!");
+}
+function toggleTheoryWeak(stId) {
+  if (!state.theoryWeak[stId]) state.theoryWeak[stId] = { checked: false, note: "", updatedAt: "" };
+  state.theoryWeak[stId].checked = !state.theoryWeak[stId].checked;
+  state.theoryWeak[stId].updatedAt = new Date().toLocaleString("vi-VN");
+  saveState();
+  renderStage(stId);
+  toast(state.theoryWeak[stId].checked ? "Đã đưa phần lý thuyết vào Điểm yếu!" : "Đã gỡ khỏi Điểm yếu.");
+}
+function saveTheoryNote(stId, val) {
+  if (!state.theoryWeak[stId]) state.theoryWeak[stId] = { checked: true, note: "", updatedAt: "" };
+  state.theoryWeak[stId].note = val;
+  if (val.trim()) state.theoryWeak[stId].checked = true;
+  state.theoryWeak[stId].updatedAt = new Date().toLocaleString("vi-VN");
+  saveState();
+}
+function scrollToEl(id) {
+  const el = document.getElementById(id);
+  if (el) el.scrollIntoView({ behavior: "smooth" });
+}
+
+/* =====================================================================
+   6. RENDER CÂU HỎI, GỢI Ý, ĐỘ TỰ TIN & GHI VƯỚNG MẮC
+===================================================================== */
+let tempSelections = {}; // { [qId]: { choice, conf, hintLevel } }
+
+function renderQuestionCard(st, q, label, isIso = false) {
+  const prog = state.qProgress[q.id] || {};
+  const tmp = tempSelections[q.id] || { choice: prog.lastChoice ?? null, conf: prog.lastConf ?? null, hintLevel: 0 };
+  const issue = state.qIssues[q.id];
+  const answered = prog.attempts > 0 && tmp._checked;
+
+  const optsHtml = q.options.map((opt, oi) => {
+    let cls = "option-btn";
+    if (tmp.choice === oi) cls += " selected";
+    if (answered) {
+      if (oi === q.answer) cls += " correct";
+      else if (tmp.choice === oi && oi !== q.answer) cls += " wrong";
+    }
+    return `<button class="${cls}" onclick="pickOption('${q.id}', ${oi})"><b>${q.type === 'tf' ? (oi===0?'Đ':'S') : String.fromCharCode(65+oi)}.</b> ${escapeHtml(opt)}</button>`;
+  }).join("");
+
+  let fbHtml = "";
+  if (answered) {
+    const ok = tmp.choice === q.answer;
+    const solid = ok && tmp.conf === "sure";
+    fbHtml = `
+      <div class="feedback-box ${solid ? 'ok' : 'retry'}">
+        <b>${solid ? "🎉 Tuyệt vời! Em trả lời đúng và rất chắc chắn!" : ok ? "✨ Đúng rồi, nhưng vì em còn hơi lờ mờ/đoán mò nên hệ thống vẫn giữ trong Điểm yếu để em ôn lại cho chắc nhé!" : "💛 Chưa trúng lắm, thử xem giải thích hoặc 1 câu ví dụ tương tự này là nhớ ngay!"}</b>
+        <div style="margin-top:6px;">${escapeHtml(q.explain)}</div>
+        ${q.solutionFigure ? `<div class="svg-wrap" style="margin-top:8px;">${q.solutionFigure}<div class="muted">Hình chú thích lời giải</div></div>` : ""}
+        ${(!isIso && !solid && st.isomorphicQuestions.length) ? `<div style="margin-top:8px;"><button class="btn btn-sm btn-warn" onclick="scrollToEl('iso-zone-${st.id}')">🔄 Mở ngay câu luyện tập tương tự</button></div>` : ""}
+      </div>
+    `;
+  }
+
+  return `
+    <div class="q-card" id="qbox-${q.id}">
+      <div class="row-between">
+        <div>
+          <span class="badge ${isIso ? 'badge-purple' : 'badge-primary'}">Câu ${label}</span>
+          ${prog.isWeak ? `<span class="badge badge-warn">Đang trong Điểm yếu (Đúng chắc liên tiếp: ${prog.consecSureCorrect||0}/2)</span>` : ""}
+          ${q.type === 'situation' ? `<span class="badge">Tình huống</span>` : ""}
+          ${q.type === 'tf' ? `<span class="badge">Đúng / Sai</span>` : ""}
+        </div>
+        ${issue && !issue.resolved ? `<span class="badge badge-danger">📝 Có vướng mắc</span>` : ""}
+      </div>
+      <div style="font-weight:600;margin:8px 0;">${escapeHtml(q.text)}</div>
+      ${q.figure ? `<div class="svg-wrap">${q.figure}<div class="muted">${escapeHtml(q.figureDesc || "")}</div></div>` : ""}
+      <div>${optsHtml}</div>
+
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin:8px 0;">
+        <button class="btn btn-sm" onclick="showHint('${q.id}', 1)">💡 Gợi ý 1 (ẩn dụ)</button>
+        <button class="btn btn-sm" onclick="showHint('${q.id}', 2)">🔎 Gợi ý 2 (trỏ đúng ý)</button>
+      </div>
+      <div id="hint-${q.id}" class="${tmp.hintLevel > 0 ? '' : 'hidden'} feedback-box" style="margin-bottom:8px;">
+        ${tmp.hintLevel >= 1 ? `<div><b>Gợi ý 1:</b> ${escapeHtml(q.hints[0])}</div>` : ""}
+        ${tmp.hintLevel >= 2 ? `<div style="margin-top:4px;"><b>Gợi ý 2:</b> ${escapeHtml(q.hints[1])}</div>` : ""}
+      </div>
+
+      <div class="muted" style="margin-top:8px;"><b>Chọn độ tự tin trước khi chấm:</b></div>
+      <div class="conf-row">
+        <button class="conf-btn ${tmp.conf==='guess'?'active':''}" onclick="pickConf('${q.id}','guess')">🎲 Đoán mò</button>
+        <button class="conf-btn ${tmp.conf==='unsure'?'active':''}" onclick="pickConf('${q.id}','unsure')">🤔 Hơi lờ mờ</button>
+        <button class="conf-btn ${tmp.conf==='sure'?'active':''}" onclick="pickConf('${q.id}','sure')">💪 Chắc chắn</button>
+      </div>
+      <button class="btn btn-primary" onclick="checkQuestion('${q.id}')">✅ Kiểm tra đáp án</button>
+      ${fbHtml}
+
+      <div style="margin-top:10px;">
+        <button class="btn btn-sm" onclick="toggleIssueDrawer('${q.id}')">📝 Ghi lại vướng mắc của em ở câu này</button>
+        <div id="issue-drawer-${q.id}" class="issue-drawer hidden">
+          ${renderIssueDrawerBody(st, q)}
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function rerenderCurrentContext() {
+  if (!document.getElementById("tab-stage").classList.contains("hidden") && activeStageId) {
+    renderStage(activeStageId);
+  } else if (!document.getElementById("tab-quick").classList.contains("hidden")) {
+    renderQuick5();
+  }
+}
+
+function pickOption(qId, oi) {
+  if (!tempSelections[qId]) tempSelections[qId] = { choice: null, conf: null, hintLevel: 0 };
+  tempSelections[qId].choice = oi;
+  tempSelections[qId]._checked = false;
+  rerenderCurrentContext();
+}
+function pickConf(qId, conf) {
+  if (!tempSelections[qId]) tempSelections[qId] = { choice: null, conf: null, hintLevel: 0 };
+  tempSelections[qId].conf = conf;
+  rerenderCurrentContext();
+}
+function showHint(qId, level) {
+  if (!tempSelections[qId]) tempSelections[qId] = { choice: null, conf: null, hintLevel: 0 };
+  tempSelections[qId].hintLevel = Math.max(tempSelections[qId].hintLevel || 0, level);
+  rerenderCurrentContext();
+}
+function checkQuestion(qId) {
+  const found = findQuestionById(qId);
+  if (!found) return;
+  const tmp = tempSelections[qId] || {};
+  if (tmp.choice === null || tmp.choice === undefined) { toast("Em chọn một đáp án trước nhé!"); return; }
+  if (!tmp.conf) { toast("Chọn độ tự tin (Đoán mò / Hơi lờ mờ / Chắc chắn) trước khi chấm nhé!"); return; }
+  const { q } = found;
+  const ok = tmp.choice === q.answer;
+  if (!state.qProgress[qId]) {
+    state.qProgress[qId] = { attempts: 0, wrongCount: 0, consecSureCorrect: 0, isWeak: false };
+  }
+  const p = state.qProgress[qId];
+  p.attempts++;
+  p.lastChoice = tmp.choice;
+  p.lastConf = tmp.conf;
+  p.lastCorrect = ok;
+  if (!ok) {
+    p.wrongCount++;
+    p.consecSureCorrect = 0;
+    p.isWeak = true;
+  } else if (tmp.conf === "sure") {
+    p.consecSureCorrect = (p.consecSureCorrect || 0) + 1;
+    if (p.consecSureCorrect >= 2) p.isWeak = false;
+  } else {
+    p.consecSureCorrect = 0;
+    p.isWeak = true;
+  }
+  tmp._checked = true;
+  tempSelections[qId] = tmp;
+  saveState();
+  rerenderCurrentContext();
+}
+
+/* Ghi lại vướng mắc theo câu */
+const ISSUE_TAGS = ["Chưa hiểu đề", "Không đọc được hình vẽ", "Rối công thức/quy tắc", "Chưa hiểu bước giải", "Dễ nhầm với câu khác"];
+
+function toggleIssueDrawer(qId) {
+  const el = document.getElementById("issue-drawer-" + qId);
+  if (el) el.classList.toggle("hidden");
+}
+function renderIssueDrawerBody(st, q) {
+  const iss = state.qIssues[q.id] || { tags: [], note: "", resolved: false };
+  return `
+    <div class="muted" style="margin-bottom:6px;">Chọn nhãn nhanh (tùy chọn):</div>
+    <div class="chip-row">
+      ${ISSUE_TAGS.map(tag => {
+        const active = (iss.tags || []).includes(tag);
+        return `<span class="chip ${active ? 'active' : ''}" onclick="toggleIssueTag('${q.id}', '${tag}')">${tag}</span>`;
+      }).join("")}
+    </div>
+    <textarea id="issue-note-${q.id}" placeholder="Ví dụ: Em không hiểu sao nhìn hình lại suy ra được bước này...">${escapeHtml(iss.note || "")}</textarea>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
+      <button class="btn btn-primary btn-sm" onclick="saveIssue('${st.id}', '${q.id}')">💾 Lưu vướng mắc</button>
+      ${state.qIssues[q.id] ? `<button class="btn btn-success btn-sm" onclick="resolveIssue('${q.id}')">✅ Đã hiểu rõ vướng mắc này</button>` : ""}
+      ${state.qIssues[q.id] ? `<button class="btn btn-danger btn-sm" onclick="deleteIssue('${q.id}')">🗑 Xoá</button>` : ""}
+    </div>
+  `;
+}
+function toggleIssueTag(qId, tag) {
+  if (!state.qIssues[qId]) {
+    const f = findQuestionById(qId);
+    state.qIssues[qId] = { stageId: f.stage.id, stageName: f.stage.name, qText: f.q.text, figureDesc: f.q.figureDesc || "", tags: [], note: "", resolved: false, updatedAt: new Date().toLocaleString("vi-VN") };
+  }
+  const arr = state.qIssues[qId].tags || [];
+  const i = arr.indexOf(tag);
+  if (i >= 0) arr.splice(i, 1); else arr.push(tag);
+  state.qIssues[qId].tags = arr;
+  saveState();
+  rerenderCurrentContext();
+  const d = document.getElementById("issue-drawer-" + qId);
+  if (d) d.classList.remove("hidden");
+}
+function saveIssue(stId, qId) {
+  const f = findQuestionById(qId);
+  const noteEl = document.getElementById("issue-note-" + qId);
+  const note = noteEl ? noteEl.value.trim() : "";
+  const prog = state.qProgress[qId] || {};
+  const chosenText = (prog.lastChoice !== undefined && prog.lastChoice !== null) ? f.q.options[prog.lastChoice] : "(chưa chọn)";
+  const correctText = f.q.options[f.q.answer];
+  const prevTags = state.qIssues[qId]?.tags || [];
+  state.qIssues[qId] = {
+    stageId: stId, stageName: f.stage.name, qText: f.q.text,
+    figureDesc: f.q.figureDesc || "", chosenText, correctText,
+    tags: prevTags, note, resolved: false, updatedAt: new Date().toLocaleString("vi-VN")
+  };
+  saveState();
+  toast("Đã lưu vướng mắc vào Sổ tay Điểm yếu!");
+  rerenderCurrentContext();
+}
+function resolveIssue(qId) {
+  if (state.qIssues[qId]) {
+    state.qIssues[qId].resolved = true;
+    saveState();
+    toast("Đã đánh dấu hiểu rõ vướng mắc!");
+    rerenderCurrentContext();
+    if (!document.getElementById("tab-weak").classList.contains("hidden")) renderWeak();
+  }
+}
+function deleteIssue(qId) {
+  delete state.qIssues[qId];
+  saveState();
+  toast("Đã xoá vướng mắc.");
+  rerenderCurrentContext();
+  if (!document.getElementById("tab-weak").classList.contains("hidden")) renderWeak();
+}
+
+/* =====================================================================
+   7. CÂU TỰ LUẬN XEN KẼ (BOT DẪN — HỌC SINH TỰ VIẾT)
+===================================================================== */
+function renderEssayBlock(st) {
+  const es = st.essay;
+  if (!es) return `<div class="muted">Chặng này không có bài tự luận xen kẽ.</div>`;
+  let unlocked = true;
+  let html = `
+    <h3>${escapeHtml(es.title)}</h3>
+    <p>${escapeHtml(es.prompt)}</p>
+    ${es.figure ? `<div class="svg-wrap">${es.figure}<div class="muted">${escapeHtml(es.figureDesc || "")}</div></div>` : ""}
+  `;
+  es.steps.forEach((step, idx) => {
+    const key = `${es.id}_${idx}`;
+    const saved = state.essayState[key] || {};
+    if (step.type === "bot") {
+      if (unlocked) {
+        html += `<div class="bot-step"><b>🤖 Lời giải do bot cung cấp:</b> ${escapeHtml(step.text)}</div>`;
+      } else {
+        html += `<div class="bot-step" style="opacity:0.45;"><b>🔒 Bước dẫn bị khoá:</b> Hoàn thành ô tự viết phía trên để mở tiếp nhé!</div>`;
+      }
+    } else {
+      if (unlocked) {
+        html += `
+          <div class="student-step">
+            <div style="font-weight:700;margin-bottom:6px;">✍️ ${escapeHtml(step.label)}</div>
+            <div class="math-bar">
+              ${["×","÷","²","√","π","=","(",")","+","-","/",":"].map(sym => `<button class="math-key" type="button" onclick="insertSym('es-in-${key}','${sym}')">${sym}</button>`).join("")}
+            </div>
+            <input type="text" id="es-in-${key}" value="${escapeHtml(saved.value || "")}" placeholder="Tự gõ công thức / phép tính / ý trả lời của em tại đây...">
+            <div style="display:flex;gap:6px;flex-wrap:wrap;margin:8px 0;">
+              <button class="btn btn-sm" onclick="alert('Gợi ý 1: ${escapeHtml(step.hint1).replace(/'/g,"\\'")}')">💡 Gợi ý 1</button>
+              <button class="btn btn-sm" onclick="alert('Gợi ý 2: ${escapeHtml(step.hint2).replace(/'/g,"\\'")}')">🔎 Gợi ý 2</button>
+            </div>
+            <div class="conf-row">
+              <button class="conf-btn ${saved.conf==='guess'?'active':''}" onclick="setEssayConf('${key}','guess','${st.id}')">🎲 Đoán mò</button>
+              <button class="conf-btn ${saved.conf==='unsure'?'active':''}" onclick="setEssayConf('${key}','unsure','${st.id}')">🤔 Hơi lờ mờ</button>
+              <button class="conf-btn ${saved.conf==='sure'?'active':''}" onclick="setEssayConf('${key}','sure','${st.id}')">💪 Chắc chắn</button>
+            </div>
+            <button class="btn btn-primary btn-sm" onclick="checkEssayStep('${st.id}','${es.id}',${idx})">✅ Kiểm tra bước này</button>
+            ${saved.lastFeedback ? `<div class="feedback-box ${saved.isCorrect && saved.conf==='sure' ? 'ok' : 'retry'}" style="margin-top:8px;">
+              <div><b>${saved.lastFeedback}</b></div>
+              <div style="margin-top:4px;"><i>Đáp án mẫu:</i> ${escapeHtml(step.modelAnswer)}</div>
+            </div>` : ""}
+          </div>
+        `;
+      } else {
+        html += `<div class="student-step" style="opacity:0.45;">🔒 Ô tự viết đang khoá — hãy hoàn thành bước phía trên trước.</div>`;
+      }
+      if (!saved.checked) unlocked = false;
+    }
+  });
+  return html;
+}
+function insertSym(inputId, sym) {
+  const el = document.getElementById(inputId);
+  if (!el) return;
+  const start = el.selectionStart || el.value.length;
+  el.value = el.value.slice(0, start) + sym + el.value.slice(start);
+  el.focus();
+}
+function setEssayConf(key, conf, stId) {
+  if (!state.essayState[key]) state.essayState[key] = {};
+  state.essayState[key].conf = conf;
+  const el = document.getElementById("es-in-" + key);
+  if (el) state.essayState[key].value = el.value;
+  saveState();
+  renderStage(stId);
+}
+function normalizeMath(s) {
+  return String(s || "").toLowerCase()
+    .replace(/\s+/g, "")
+    .replace(/,/g, ".")
+    .replace(/×/g, "*")
+    .replace(/÷/g, "/")
+    .replace(/\^2/g, "²");
+}
+function checkEssayStep(stId, esId, stepIdx) {
+  const st = COURSE_DATA.stages.find(s => s.id === stId);
+  const step = st.essay.steps[stepIdx];
+  const key = `${esId}_${stepIdx}`;
+  const val = (document.getElementById("es-in-" + key)?.value || "").trim();
+  if (!val) { toast("Em tự viết câu trả lời vào ô trước nhé!"); return; }
+  if (!state.essayState[key]) state.essayState[key] = {};
+  const saved = state.essayState[key];
+  if (!saved.conf) { toast("Chọn độ tự tin trước khi kiểm tra nhé!"); return; }
+  saved.value = val;
+  saved.checked = true;
+  saved.stageId = stId;
+  saved.stageName = st.name;
+  saved.prompt = st.essay.prompt;
+  saved.stepLabel = step.label;
+  saved.modelAnswer = step.modelAnswer;
+
+  let ok = false;
+  if (step.mode === "exact" || step.mode === "math") {
+    const nv = normalizeMath(val);
+    ok = step.expected.some(e => nv.includes(normalizeMath(e)));
+  } else {
+    const lv = val.toLowerCase();
+    ok = step.expected.some(e => lv.includes(e.toLowerCase()));
+  }
+  saved.isCorrect = ok;
+  if (!ok) {
+    saved.consecSureCorrect = 0;
+    saved.isWeak = true;
+    saved.lastFeedback = "Chưa khớp lắm với đáp án mẫu — xem lại phần đối chiếu rồi thử sửa nhé!";
+  } else if (saved.conf === "sure") {
+    saved.consecSureCorrect = (saved.consecSureCorrect || 0) + 1;
+    if (saved.consecSureCorrect >= 2) saved.isWeak = false;
+    saved.lastFeedback = "🎉 Chuẩn rồi! Đã mở tiếp bước sau.";
+  } else {
+    saved.consecSureCorrect = 0;
+    saved.isWeak = true;
+    saved.lastFeedback = "✨ Đúng rồi! (Vẫn lưu Điểm yếu vì em chưa bấm Chắc chắn).";
+  }
+  saveState();
+  renderStage(stId);
+}
+
+/* =====================================================================
+   8. ÔN NHANH 5 CÂU HAY SAI NHẤT
+===================================================================== */
+function openQuick5() {
+  switchTab("quick");
+  renderQuick5();
+}
+function renderQuick5() {
+  const all = [];
+  COURSE_DATA.stages.forEach(st => st.questions.forEach(q => {
+    const p = state.qProgress[q.id] || {};
+    const score = (p.wrongCount || 0) * 3 + (p.isWeak ? 5 : 0) + (p.attempts ? 0 : 1);
+    all.push({ st, q, score });
+  }));
+  all.sort((a, b) => b.score - a.score);
+  const top5 = all.slice(0, 5);
+  let html = `
+    <div class="card">
+      <div class="row-between">
+        <div>
+          <h2>⚡ Ôn nhanh 5 câu cần chú ý nhất</h2>
+          <div class="muted">Ưu tiên các câu em đã sai nhiều lần hoặc đang nằm trong Sổ tay Điểm yếu.</div>
+        </div>
+        <button class="btn btn-sm" onclick="switchTab('home')">← Về Lộ trình</button>
+      </div>
+    </div>
+  `;
+  top5.forEach((item, i) => {
+    html += renderQuestionCard(item.st, item.q, `Nhanh ${i+1}`);
+  });
+  document.getElementById("tab-quick").innerHTML = html;
+}
+
+/* =====================================================================
+   9. NGƯỜI HỌC TỰ CHO CÂU (TẠO / SỬA / XOÁ / FLASHCARD)
+===================================================================== */
+function renderUserQForm(defaultStageId) {
+  return `
+    <div class="grid-2">
+      <div>
+        <label class="muted">Chặng liên quan:</label>
+        <select id="uq-stage-${defaultStageId}">
+          ${COURSE_DATA.stages.map(s => `<option value="${s.id}" ${s.id===defaultStageId?'selected':''}>${escapeHtml(s.name)}</option>`).join("")}
+        </select>
+      </div>
+      <div>
+        <label class="muted">Loại câu muốn tạo:</label>
+        <select id="uq-type-${defaultStageId}">
+          <option value="Ví dụ đời thường">Ví dụ đời thường</option>
+          <option value="Câu hỏi tự kiểm tra">Câu hỏi tự kiểm tra (MCQ/Đúng-Sai)</option>
+          <option value="Câu khẳng định để nhớ nhanh">Câu khẳng định để nhớ nhanh</option>
+        </select>
+      </div>
+    </div>
+    <div style="margin-top:8px;">
+      <label class="muted">Nội dung câu tự đặt:</label>
+      <textarea id="uq-prompt-${defaultStageId}" placeholder="Thử kể 1 tình huống ngoài đời giống kiến thức này..."></textarea>
+    </div>
+    <div style="margin-top:8px;">
+      <label class="muted">Đáp án / Giải thích theo cách hiểu của bản thân:</label>
+      <textarea id="uq-ans-${defaultStageId}" placeholder="Tự giải thích ngắn gọn bằng lời của mình..."></textarea>
+    </div>
+    <label style="display:flex;align-items:center;gap:8px;margin:8px 0;cursor:pointer;">
+      <input type="checkbox" id="uq-unsure-${defaultStageId}">
+      <span>❓ Em chưa chắc câu mình đặt có đúng không (tự động đưa vào Điểm yếu)</span>
+    </label>
+    <button class="btn btn-primary btn-sm" onclick="addUserItem('${defaultStageId}')">➕ Lưu câu em tự tạo</button>
+  `;
+}
+function addUserItem(formKey) {
+  const stageId = document.getElementById(`uq-stage-${formKey}`).value;
+  const type = document.getElementById(`uq-type-${formKey}`).value;
+  const prompt = document.getElementById(`uq-prompt-${formKey}`).value.trim();
+  const answer = document.getElementById(`uq-ans-${formKey}`).value.trim();
+  const unsure = document.getElementById(`uq-unsure-${formKey}`).checked;
+  if (!prompt) { toast("Em nhập nội dung câu tự đặt nhé!"); return; }
+  state.userCreatedItems.unshift({
+    id: "u_" + Date.now(), stageId, type, prompt, answer, unsure, resolvedByAI: false,
+    createdAt: new Date().toLocaleString("vi-VN")
+  });
+  saveState();
+  toast("Đã lưu câu tự tạo & tạo thẻ Flashcard riêng!");
+  if (formKey === "global") renderUserQTab();
+  else renderStage(activeStageId);
+}
+function deleteUserItem(id) {
+  state.userCreatedItems = state.userCreatedItems.filter(x => x.id !== id);
+  saveState();
+  if (!document.getElementById("tab-userq").classList.contains("hidden")) renderUserQTab();
+  else if (activeStageId) renderStage(activeStageId);
+}
+function markUserItemVerified(id) {
+  const it = state.userCreatedItems.find(x => x.id === id);
+  if (it) { it.resolvedByAI = true; saveState(); toast("Đã đánh dấu AI kiểm chứng & hiểu rõ!"); renderWeak(); }
+}
+function renderUserQList(filterStageId) {
+  const list = filterStageId ? state.userCreatedItems.filter(x => x.stageId === filterStageId) : state.userCreatedItems;
+  if (!list.length) return `<div class="muted">Chưa có câu nào tự tạo ở mục này.</div>`;
+  return list.map(u => {
+    const stName = COURSE_DATA.stages.find(s => s.id === u.stageId)?.name || "";
+    return `
+      <div class="feedback-box" style="margin-bottom:8px;">
+        <div class="row-between">
+          <div>
+            <span class="badge badge-purple">⭐ Câu em tự tạo • ${escapeHtml(u.type)}</span>
+            <span class="badge">${escapeHtml(stName)}</span>
+            ${u.unsure && !u.resolvedByAI ? `<span class="badge badge-warn">❓ Chưa chắc đúng</span>` : ""}
+          </div>
+          <button class="btn btn-sm btn-danger" onclick="deleteUserItem('${u.id}')">Xoá</button>
+        </div>
+        <div style="margin-top:6px;"><b>Nội dung:</b> ${escapeHtml(u.prompt)}</div>
+        ${u.answer ? `<div class="muted" style="margin-top:4px;"><b>Giải thích:</b> ${escapeHtml(u.answer)}</div>` : ""}
+      </div>
+    `;
+  }).join("");
+}
+function renderUserQTab() {
+  document.getElementById("tab-userq").innerHTML = `
+    <div class="card">
+      <h2>✍️ Kho câu em tự tạo</h2>
+      <div class="muted">Toàn bộ câu em đặt được tự động lưu offline và biến thành thẻ Flashcard để ôn lại.</div>
+      <div style="margin-top:12px;">${renderUserQForm("global")}</div>
+    </div>
+    <div class="card">
+      <h3>Danh sách đã tạo (${state.userCreatedItems.length})</h3>
+      ${renderUserQList(null)}
+    </div>
+  `;
+}
+
+/* =====================================================================
+   10. SỔ TAY ĐIỂM YẾU & TẠO PROMPT VÁ LỖ HỔNG (3 CHẾ ĐỘ)
+===================================================================== */
+function renderWeak() {
+  const weakQs = Object.entries(state.qProgress).filter(([_, p]) => p.isWeak);
+  const weakTh = Object.entries(state.theoryWeak).filter(([_, t]) => t.checked);
+  const openIssues = Object.entries(state.qIssues).filter(([_, i]) => !i.resolved);
+  const weakEssays = Object.entries(state.essayState).filter(([_, e]) => e.isWeak);
+  const unsureUser = state.userCreatedItems.filter(u => u.unsure && !u.resolvedByAI);
+
+  const stageRows = COURSE_DATA.stages.map(st => {
+    const qs = st.questions;
+    const att = qs.filter(q => state.qProgress[q.id]?.attempts > 0).length;
+    const ok = qs.filter(q => state.qProgress[q.id]?.lastCorrect && state.qProgress[q.id]?.lastConf === "sure").length;
+    const wr = qs.reduce((s, q) => s + (state.qProgress[q.id]?.wrongCount || 0), 0);
+    const rate = att ? Math.round((ok / att) * 100) : 0;
+    return `<tr><td>${escapeHtml(st.name)}</td><td>${att}/${qs.length}</td><td>${rate}%</td><td>${wr}</td></tr>`;
+  }).join("");
+
+  const promptText = buildWeakPrompt(state.promptMode || "mode1");
+
+  document.getElementById("tab-weak").innerHTML = `
+    <div class="card">
+      <h2>📓 Sổ tay Điểm yếu</h2>
+      <div class="muted">Một câu/bước yếu chỉ được gỡ khi em làm lại <b>ĐÚNG liên tiếp 2 lần với mức độ Chắc chắn</b>. Riêng vướng mắc theo câu chỉ gỡ khi em tự bấm <i>Đã hiểu rõ</i>.</div>
+      <table class="cmp-table" style="margin-top:10px;">
+        <tr><th>Chặng</th><th>Đã làm</th><th>Tỉ lệ chắc đúng</th><th>Số lần sai</th></tr>
+        ${stageRows}
+      </table>
+    </div>
+
+    <div class="card">
+      <h3>🛠️ Tạo Prompt Vá Lỗ Hổng (Copy gửi AI)</h3>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0;">
+        <button class="btn btn-sm ${state.promptMode==='mode1'?'btn-primary':''}" onclick="setPromptMode('mode1')">Chế độ 1: Giảng lại từ số 0 & chấm câu em tạo</button>
+        <button class="btn btn-sm ${state.promptMode==='mode2'?'btn-primary':''}" onclick="setPromptMode('mode2')">Chế độ 2: Tạo file HTML ôn tập mới</button>
+        <button class="btn btn-sm ${state.promptMode==='mode3'?'btn-primary':''}" onclick="setPromptMode('mode3')">Chế độ 3: Đóng vai Gia sư hỏi ngược</button>
+      </div>
+      <textarea id="promptOut" style="min-height:170px;font-family:monospace;font-size:0.86rem;">${escapeHtml(promptText)}</textarea>
+      <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-primary" onclick="copyText(document.getElementById('promptOut').value, 'Đã copy Prompt Vá Lỗ Hổng!')">📋 Copy Prompt</button>
+        <span class="muted" style="align-self:center;">(Nếu trình duyệt chặn clipboard, em bấm vào ô trên chọn Ctrl+A → Ctrl+C)</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>📝 Vướng mắc theo từng câu hỏi (${openIssues.length})</h3>
+      ${openIssues.length ? openIssues.map(([qId, iss]) => `
+        <div class="feedback-box retry" style="margin-bottom:8px;">
+          <div class="row-between">
+            <b>${escapeHtml(iss.stageName)}</b>
+            <div style="display:flex;gap:6px;">
+              <button class="btn btn-sm" onclick="openStage('${iss.stageId}','${qId}')">↩ Nhảy về câu</button>
+              <button class="btn btn-success btn-sm" onclick="resolveIssue('${qId}')">✅ Đã hiểu rõ vướng mắc này</button>
+            </div>
+          </div>
+          <div style="margin-top:4px;"><b>Câu hỏi:</b> ${escapeHtml(iss.qText)}</div>
+          <div class="muted"><b>Nhãn:</b> ${(iss.tags||[]).join(", ") || "Không gắn"} | <b>Ghi chú:</b> ${escapeHtml(iss.note)}</div>
+        </div>
+      `).join("") : `<div class="muted">Chưa có vướng mắc nào đang mở.</div>`}
+    </div>
+
+    <div class="card">
+      <h3>🎯 Câu hỏi đang yếu / đoán mò (${weakQs.length})</h3>
+      ${weakQs.length ? weakQs.map(([qId, p]) => {
+        const f = findQuestionById(qId);
+        if (!f) return "";
+        return `<div class="feedback-box" style="margin-bottom:8px;">
+          <div class="row-between">
+            <b>${escapeHtml(f.stage.name)}</b>
+            <button class="btn btn-sm btn-primary" onclick="openStage('${f.stage.id}','${qId}')">Làm lại →</button>
+          </div>
+          <div>${escapeHtml(f.q.text)}</div>
+          <div class="muted">Đã chọn: ${escapeHtml(f.q.options[p.lastChoice] || "")} | Đúng: ${escapeHtml(f.q.options[f.q.answer])} | Đúng chắc liên tiếp: ${p.consecSureCorrect||0}/2</div>
+        </div>`;
+      }).join("") : `<div class="muted">Tuyệt vời! Chưa có câu nào trong danh sách yếu.</div>`}
+    </div>
+
+    <div class="card">
+      <h3>❓ Lý thuyết em đánh dấu chưa hiểu (${weakTh.length})</h3>
+      ${weakTh.length ? weakTh.map(([stId, t]) => {
+        const st = COURSE_DATA.stages.find(s => s.id === stId);
+        return `<div class="feedback-box" style="margin-bottom:8px;"><b>${escapeHtml(st?.name || stId)}:</b> ${escapeHtml(t.note || "(không có ghi chú)")}</div>`;
+      }).join("") : `<div class="muted">Chưa có mục lý thuyết nào được đánh dấu chưa hiểu.</div>`}
+    </div>
+
+    <div class="card">
+      <h3>🧩 Bước tự luận xen kẽ đang yếu (${weakEssays.length})</h3>
+      ${weakEssays.length ? weakEssays.map(([k, e]) => `
+        <div class="feedback-box" style="margin-bottom:8px;">
+          <b>${escapeHtml(e.stageName || "")}</b> — ${escapeHtml(e.stepLabel || "")}
+          <div class="muted">Em viết: "${escapeHtml(e.value || "")}" | Đáp án mẫu: ${escapeHtml(e.modelAnswer || "")}</div>
+        </div>
+      `).join("") : `<div class="muted">Chưa có bước tự luận nào bị sai hoặc đoán mò.</div>`}
+    </div>
+
+    <div class="card">
+      <h3>⭐ Câu em tự đặt chưa chắc đúng (${unsureUser.length})</h3>
+      ${unsureUser.length ? unsureUser.map(u => `
+        <div class="feedback-box" style="margin-bottom:8px;">
+          <div class="row-between">
+            <b>[${escapeHtml(u.type)}]</b>
+            <button class="btn btn-success btn-sm" onclick="markUserItemVerified('${u.id}')">Đã được AI kiểm chứng & hiểu rõ</button>
+          </div>
+          <div>${escapeHtml(u.prompt)}</div>
+          ${u.answer ? `<div class="muted">Giải thích của em: ${escapeHtml(u.answer)}</div>` : ""}
+        </div>
+      `).join("") : `<div class="muted">Không có câu tự đặt nào đang chờ kiểm chứng.</div>`}
+    </div>
+  `;
+}
+
+function setPromptMode(m) {
+  state.promptMode = m;
+  saveState();
+  renderWeak();
+}
+
+function buildWeakPrompt(mode) {
+  const weakQs = Object.entries(state.qProgress).filter(([_, p]) => p.isWeak).map(([qId, p]) => {
+    const f = findQuestionById(qId);
+    if (!f) return "";
+    return `- [${f.stage.name}] Câu: "${f.q.text}"${f.q.figureDesc ? ` (Hình: ${f.q.figureDesc})` : ""} | Em chọn: "${f.q.options[p.lastChoice] || ""}" | Đáp án đúng: "${f.q.options[f.q.answer]}"`;
+  }).filter(Boolean).join("\n");
+
+  const weakTh = Object.entries(state.theoryWeak).filter(([_, t]) => t.checked).map(([stId, t]) => {
+    const st = COURSE_DATA.stages.find(s => s.id === stId);
+    return `- [${st?.name || stId}] Ghi chú: ${t.note || "(chưa ghi rõ)"}`;
+  }).join("\n");
+
+  const issues = Object.entries(state.qIssues).filter(([_, i]) => !i.resolved).map(([_, i]) =>
+    `- [${i.stageName}] Câu: "${i.qText}"${i.figureDesc ? ` (Hình: ${i.figureDesc})` : ""} | Nhãn: ${(i.tags||[]).join(", ")} | Vướng mắc của em: "${i.note}"`
+  ).join("\n");
+
+  const essays = Object.entries(state.essayState).filter(([_, e]) => e.isWeak).map(([_, e]) =>
+    `- [${e.stageName}] Bước: "${e.stepLabel}" | Em tự viết: "${e.value}" | Đáp án mẫu: "${e.modelAnswer}"`
+  ).join("\n");
+
+  const userQs = state.userCreatedItems.filter(u => u.unsure && !u.resolvedByAI).map(u =>
+    `- [${u.type}] "${u.prompt}" | Giải thích của em: "${u.answer}"`
+  ).join("\n");
+
+  const body = `Dưới đây là tổng hợp các lỗ hổng của mình khi ôn Sinh học 11 (Ôn tập CK1):
+1. CÂU HỎI SAI / ĐOÁN MÒ:\n${weakQs || "(không có)"}
+2. LÝ THUYẾT CHƯA HIỂU:\n${weakTh || "(không có)"}
+3. VƯỚNG MẮC THEO TỪNG CÂU:\n${issues || "(không có)"}
+4. BƯỚC TỰ LUẬN TỰ VIẾT SAI:\n${essays || "(không có)"}
+5. CÂU TỰ ĐẶT CẦN AI CHẤM:\n${userQs || "(không có)"}`;
+
+  if (mode === "mode1") {
+    return `Bạn là gia sư chuyên dạy người mất gốc tuyệt đối. Hãy giảng lại thật chậm, cực dễ hiểu (kiểu lớp 5 kèm ví dụ đời thường) và vẽ lại sơ đồ minh họa nếu cần cho toàn bộ các điểm yếu dưới đây. Đồng thời hãy chấm giúp các câu mình tự đặt xem đúng bản chất chưa:\n\n${body}`;
+  }
+  if (mode === "mode2") {
+    return `Hãy tạo tiếp cho mình MỘT FILE HTML DUY NHẤT (chạy 100% offline, giữ nguyên toàn bộ tính năng Confidence Check, SVG minh họa, ô ghi vướng mắc theo câu, bài tự luận xen kẽ và Prompt Vá Lỗ Hổng) CHỈ tập trung ôn đúng những điểm yếu và vướng mắc dưới đây, kèm kho câu hỏi tương đương mới hoàn toàn, và tự động xuất thẳng thành file .html tải về:\n\n${body}`;
+  }
+  return `Hãy đóng vai gia sư kiểm tra từng câu một (hỏi 1 câu -> chờ mình trả lời hoặc tự đặt 1 ví dụ -> sửa lỗi -> mới hỏi tiếp) và ưu tiên xoáy sâu đúng các vướng mắc dưới đây để kiểm chứng mình đã hiểu thật chưa:\n\n${body}`;
+}
+
+function copyText(txt, msg) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(() => toast(msg)).catch(() => fallbackCopy(txt, msg));
+  } else {
+    fallbackCopy(txt, msg);
+  }
+}
+function fallbackCopy(txt, msg) {
+  const ta = document.createElement("textarea");
+  ta.value = txt;
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand("copy"); toast(msg); } catch (e) { toast("Hãy bôi đen và nhấn Ctrl+C để copy!"); }
+  document.body.removeChild(ta);
+}
+
+/* =====================================================================
+   11. FLASHCARD (LỌC: TẤT CẢ / ĐIỂM YẾU / CÂU EM TỰ TẠO)
+===================================================================== */
+let fcFilter = "all";
+let fcIndex = 0;
+let fcFlipped = false;
+
+function getFlashcards() {
+  const cards = [];
+  if (fcFilter === "all" || fcFilter === "weak") {
+    COURSE_DATA.stages.forEach(st => st.questions.forEach(q => {
+      const isWeak = !!state.qProgress[q.id]?.isWeak;
+      if (fcFilter === "all" || isWeak) {
+        cards.push({ badge: isWeak ? "⚠️ Điểm yếu" : st.name, front: q.text, back: `${q.options[q.answer]}\n\n${q.explain}`, fig: q.figure || "" });
+      }
+    }));
+  }
+  if (fcFilter === "all" || fcFilter === "user") {
+    state.userCreatedItems.forEach(u => {
+      cards.push({ badge: `⭐ Câu em tự tạo (${u.type})`, front: u.prompt, back: u.answer || "(Chưa ghi giải thích)", fig: "" });
+    });
+  }
+  return cards;
+}
+function renderFlash() {
+  const cards = getFlashcards();
+  if (fcIndex >= cards.length) fcIndex = 0;
+  const cur = cards[fcIndex];
+  document.getElementById("tab-flash").innerHTML = `
+    <div class="card">
+      <div class="row-between">
+        <h2>🃏 Flashcard ôn nhanh</h2>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button class="btn btn-sm ${fcFilter==='all'?'btn-primary':''}" onclick="fcFilter='all';fcIndex=0;fcFlipped=false;renderFlash();">Tất cả</button>
+          <button class="btn btn-sm ${fcFilter==='weak'?'btn-primary':''}" onclick="fcFilter='weak';fcIndex=0;fcFlipped=false;renderFlash();">Điểm yếu</button>
+          <button class="btn btn-sm ${fcFilter==='user'?'btn-primary':''}" onclick="fcFilter='user';fcIndex=0;fcFlipped=false;renderFlash();">⭐ Câu em tự tạo</button>
+        </div>
+      </div>
+      ${cur ? `
+        <div class="muted" style="margin-top:6px;">Thẻ ${fcIndex+1}/${cards.length} — bấm vào thẻ để lật mặt sau</div>
+        <div class="flashcard ${fcFlipped?'flipped':''}" onclick="fcFlipped=!fcFlipped;renderFlash();">
+          <div class="fc-inner">
+            <div class="fc-face">
+              <span class="badge badge-primary" style="width:fit-content;margin-bottom:10px;">${escapeHtml(cur.badge)}</span>
+              <div style="font-size:1.1rem;font-weight:700;">${escapeHtml(cur.front)}</div>
+            </div>
+            <div class="fc-face fc-back">
+              <span class="badge badge-success" style="width:fit-content;margin-bottom:10px;">Mặt sau (Giải thích)</span>
+              <div style="white-space:pre-line;">${escapeHtml(cur.back)}</div>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;justify-content:space-between;margin-top:10px;">
+          <button class="btn" onclick="fcIndex=(fcIndex-1+${cards.length})%${cards.length};fcFlipped=false;renderFlash();">← Thẻ trước</button>
+          <button class="btn btn-primary" onclick="fcIndex=(fcIndex+1)%${cards.length};fcFlipped=false;renderFlash();">Thẻ tiếp →</button>
+        </div>
+      ` : `<div class="muted" style="margin-top:14px;">Không có thẻ nào trong mục lọc này.</div>`}
+    </div>
+  `;
+}
+
+/* =====================================================================
+   12. XUẤT / NHẬP JSON
+===================================================================== */
+function exportJSON() {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "tien-do-sinh-hoc-11-ck1.json";
+  a.click();
+  toast("Đã xuất file tiến độ JSON!");
+}
+function importJSON(evt) {
+  const file = evt.target.files?.[0];
+  if (!file) return;
+  const r = new FileReader();
+  r.onload = e => {
+    try {
+      const obj = JSON.parse(e.target.result);
+      state = Object.assign(defaultState(), obj);
+      saveState();
+      renderHome();
+      toast("Đã nhập tiến độ JSON thành công!");
+    } catch (err) {
+      toast("File JSON không hợp lệ!");
+    }
+  };
+  r.readAsText(file, "utf-8");
+}
+
+/* Khởi động */
+updateWeakBadge();
+renderHome();
+</script>
+</body>
+</html>
